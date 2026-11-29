@@ -2,9 +2,10 @@ import { Route, Routes } from 'react-router'
 import Layout from './components/layout/Layout'
 import Content1 from './pages/Content1'
 import Error from './pages/Error'
-import LoginPage from './modules/socle/auth/LoginPage'
-import RoleList from './modules/socle/RoleList'
-import RolePermission from './modules/socle/RolePermission'
+import LoginPage from './pages/modules/socle/auth/LoginPage'
+import RoleList from './pages/modules/socle/RoleList'
+import RolePermission from './pages/modules/socle/RolePermission'
+import UtilisateurForm from './pages/modules/socle/UtilisateurForm'
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
         <Route index element={<Content1 />} />
         <Route path="roles" element={<RoleList />} />
         <Route path="roles/:idRole/permissions" element={<RolePermission />} />
+        <Route path="utilisateurs/creer" element={<UtilisateurForm />} />
       </Route>
 
       {/* "*" pour indiquer une route inconnue */}
