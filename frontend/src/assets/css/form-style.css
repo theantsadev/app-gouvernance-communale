@@ -1,0 +1,104 @@
+/* Formulaire générique : smartphone d'abord, desktop à partir de 768px */
+
+.form {
+    display: grid;
+    gap: 1.25rem;
+    width: min(100%, 36rem);
+}
+
+/* Groupe de champs (fieldset + legend) */
+.form-section {
+    display: grid;
+    gap: 1rem;
+    min-width: 0; /* un fieldset ne doit pas dépasser la largeur de l'écran */
+    margin: 0;
+    padding: 1rem 1.25rem 1.25rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.5rem;
+    background: #fff;
+}
+
+.form-section legend {
+    padding: 0 0.5rem;
+    font-weight: 600;
+    color: #172554;
+}
+
+/* Un champ : libellé, saisie, message d'erreur */
+.form-champ {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.form-champ label {
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.form-champ input,
+.form-champ select {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #94a3b8;
+    border-radius: 0.35rem;
+    background: #fff;
+    font: inherit;
+}
+
+.form-champ input:focus,
+.form-champ select:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: 1px;
+}
+
+/* Champ en erreur (aria-invalid est posé par Input et Select) */
+.form-champ input[aria-invalid="true"],
+.form-champ select[aria-invalid="true"] {
+    border-color: #b91c1c;
+}
+
+.form-obligatoire,
+.form-erreur,
+.form-erreur-champ {
+    color: #b91c1c;
+}
+
+.form-erreur-champ {
+    font-size: 0.875rem;
+}
+
+/* Erreur générale, non liée à un champ */
+.form-erreur {
+    margin: 0 0 1rem;
+    padding: 0.75rem;
+    border-radius: 0.35rem;
+    background: #fef2f2;
+}
+
+.form-bouton {
+    width: 100%;
+    min-height: 2.75rem;
+    border: 0;
+    border-radius: 0.35rem;
+    background: #1d4ed8;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.form-bouton:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+@media (min-width: 768px) {
+    /* Desktop : bouton à sa taille naturelle, aligné à gauche */
+    .form-bouton {
+        width: auto;
+        justify-self: start;
+        padding: 0 1.5rem;
+    }
+}
