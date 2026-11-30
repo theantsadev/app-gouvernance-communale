@@ -11,13 +11,14 @@ type FormEntiteProps<T extends Record<string, string>> = {
     envoyer: (saisie: T) => Promise<void>;
     libelleBouton: string;
     libelleBoutonEnCours: string;
+    valeursDepart?: Partial<T>;   // valeurs préremplies (modification) ; absent = champs vides
 };
 
 const FormEntite = <T extends Record<string, string>>({
-    meta, envoyer, libelleBouton, libelleBoutonEnCours,
+    meta, envoyer, libelleBouton, libelleBoutonEnCours, valeursDepart,
 }: FormEntiteProps<T>) => {
     const { options } = useOptions(meta);
-    const formulaire = useFormulaire(valeursInitiales(meta), envoyer);
+    const formulaire = useFormulaire({ ...valeursInitiales(meta), ...valeursDepart }, envoyer);
 
     return (
         <Form formulaire={formulaire} libelleBouton={libelleBouton} libelleBoutonEnCours={libelleBoutonEnCours}>

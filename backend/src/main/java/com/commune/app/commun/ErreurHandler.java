@@ -13,8 +13,8 @@ public class ErreurHandler {
         int statut = switch (exception.getCode()) {
             case "FORMULAIRE_INVALIDE" -> 400;
             case "AUTH_COMPTE_DESACTIVE", "AUTO_DESACTIVATION_INTERDITE" -> 403;
-            case "UTILISATEUR_INTROUVABLE" -> 404;
-            case "COMPTE_DEJA_DESACTIVE" -> 409;
+            case "UTILISATEUR_INTROUVABLE", "AGENT_INTROUVABLE" -> 404;
+            case "COMPTE_DEJA_DESACTIVE", "AGENT_DEJA_DESACTIVE" -> 409;
             default -> 401;
         };
         return ResponseEntity.status(statut)

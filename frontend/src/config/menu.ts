@@ -13,6 +13,15 @@ export const menuPrincipal: ElementMenu[] = [
             { libelle: "Liste des utilisateurs", chemin: "/utilisateurs" },
             { libelle: "Créer un utilisateur", chemin: "/utilisateurs/creer" },
         ],
+
+    },
+
+    {
+        libelle: "Gestion des agents",
+        enfants: [
+            { libelle: "Liste des agents", chemin: "/agents" },
+            { libelle: "Créer un agent", chemin: "/agents/creer" },
+        ],
     },
 ];
 
