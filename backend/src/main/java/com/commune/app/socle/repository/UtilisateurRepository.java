@@ -1,6 +1,8 @@
 package com.commune.app.socle.repository;
 
 import com.commune.app.socle.entity.Utilisateur;
+
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.EntityGraph;
@@ -22,4 +24,8 @@ public interface UtilisateurRepository extends JpaRepository<Utilisateur, String
     String genererId();
 
     boolean existsByEmail(String email);
+
+    // Base : liste triée, avec le rôle chargé en une seule requête.
+    @EntityGraph(attributePaths = "role")
+    List<Utilisateur> findAllByOrderByNomAscPrenomAsc();
 }
