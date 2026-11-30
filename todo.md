@@ -52,7 +52,12 @@
 | RLPM013 | Développement | Socle commun | RolePermission | Appeler GET /api/socle/roles/{idRole}/permissions depuis le frontend pour alimenter la liste des permissions. | Intégration | ETU003327 | 2 | 2 | 0 | 100,00% |
 | RLPM007 | Développement | Socle commun | RolePermission | Remplacer les permissions d’un rôle, avec la protection de l’administrateur. | Métier | ETU003327 | 10 | 0 | 10 | 0,00% |
 | RLPM008 | Développement | Socle commun | RolePermission | Appel PUT /api/socle/roles/{id}/permissions et rafraîchissement du menu. | Intégration | ETU003327 | 10 | 0 | 10 | 0,00% |
-| 10 | Développement | Socle commun |  | CRUD comptes utilisateurs (USR-001) |  | ETU003327 | 480 | 0 | 480 | 0,00% |
+| USR | Développement | Socle commun |  | CRUD comptes utilisateurs (USR-001) |  | ETU003327 | 480 | 0 | 480 | 0,00% |
+| USR001 | Développement | Socle commun | UtilisateurForm | Création de la page pour la création d'utilisateur | Affichage | ETU003327 | 10 | 0 | 10 | 0,00% |
+| USR002 | Développement | Socle commun | UtilisateurForm | Création de record UtilisateurRequest (LoginRequest infoConnexion,InfoPersonelle infoPerso , String idService, String idRole) | Métier | ETU003327 | 5 | 0 | 5 | 0,00% |
+| USR003 | Développement | Socle commun | UtilisateurForm | Création de la fonction UtilisateurResponse creerUtilisateur(UtilisateurRequest requete) | Métier | ETU003327 | 20 | 0 | 20 | 0,00% |
+| USR004 | Développement | Socle commun | UtilisateurForm | Exposition sous POST /api/socle/utilisateur | Métier | ETU003327 | 5 | 0 | 5 | 0,00% |
+| USR005 | Développement | Socle commun | UtilisateurForm | Appel de POST /api/socle/utilisateur | Intégration | ETU003327 | 10 | 0 | 10 | 0,00% |
 | 11 | Développement | Socle commun |  | Référentiels : FKT, types de signalement, statuts, services (SYS-001) |  | ETU003327 | 480 | 0 | 480 | 0,00% |
 | 12 | Développement | Socle commun |  | Stockage et consultation des pièces jointes (SYS-003) |  | ETU003327 | 480 | 0 | 480 | 0,00% |
 | 13 | Développement | Socle commun |  | Fiches des agents (SIG-020) |  | ETU003327 | 480 | 0 | 480 | 0,00% |
