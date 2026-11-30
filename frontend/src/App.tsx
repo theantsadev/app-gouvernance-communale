@@ -6,6 +6,7 @@ import LoginPage from './pages/modules/socle/auth/LoginPage'
 import RoleList from './pages/modules/socle/RoleList'
 import RolePermission from './pages/modules/socle/RolePermission'
 import UtilisateurForm from './pages/modules/socle/UtilisateurForm'
+import UtilisateurList from './pages/modules/socle/UtilisateurList'
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
         <Route index element={<Content1 />} />
         <Route path="roles" element={<RoleList />} />
         <Route path="roles/:idRole/permissions" element={<RolePermission />} />
+        <Route path="utilisateurs" element={<UtilisateurList />} />
         <Route path="utilisateurs/creer" element={<UtilisateurForm />} />
       </Route>
 
