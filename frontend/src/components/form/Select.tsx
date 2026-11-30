@@ -8,7 +8,7 @@ type SelectProps = ChampBaseProps & {
     placeholder?: string;                  // texte de l'option vide
 };
 
-const Select = ({ field, label, required = false, options, placeholder = "— Choisir —" }: SelectProps) => {
+const Select = ({ field, label, required = false, options = [] as OptionSelect[], placeholder = "— Choisir —" }: SelectProps) => {
     const { champs, erreur, modifierChamp } = useFormContext();
     const message = messageDuChamp(erreur, field);
 
