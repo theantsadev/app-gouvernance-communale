@@ -3,7 +3,8 @@ import FormEntite from "../../../components/form/FormEntite";
 import { getAllRoles } from "../../../services/roleApi";
 import { creerUtilisateur } from "../../../services/utilisateurApi";
 import type { UtilisateurRequest } from "../../../types/utilisateur";
-import { defEntite } from "../../../utils/entiteMeta";
+import { defEntite, versOptionsSelect } from "../../../utils/entiteMeta";
+import { listerServices } from "../../../services/referentielApi";
 
 // Valeurs du formulaire : à plat (équivalent de l'entité)
 type UtilisateurValeurs = {
@@ -41,7 +42,7 @@ const utilisateurMeta = defEntite<UtilisateurValeurs>({
     idService: {
         label: "Service", type: "select", section: "Info société",
         required: (valeurs) => valeurs.idRole === ID_ROLE_CHEF_SERVICE,
-        source: async () => [],                  // en attendant getAllServices
+        source: async () => versOptionsSelect(await listerServices()),
     },
 
     idRole: {

@@ -1,6 +1,8 @@
 // utils/entiteMeta.ts
 import type { ChampMeta, EntiteMeta } from "../types/entiteMeta";
 import type { ChampConfig, OptionSelect, SectionConfig } from "../types/formulaire";
+import type { OptionResponse } from "../types/referentiel";
+
 
 // Ne fait que typer la méta, avec le vrai type T donné en paramètre
 export const defEntite = <T extends Record<string, string>>(meta: EntiteMeta<T>) => meta;
@@ -39,3 +41,9 @@ export const construireSections = <T extends Record<string, string>>(
             options: options[field],
         })),
     }));
+
+
+
+// Intégration : transforme les options de l'API en options de liste déroulante
+export const versOptionsSelect = (options: OptionResponse[]): OptionSelect[] =>
+    options.map((option) => ({ valeur: option.id, libelle: option.libelle }));

@@ -44,6 +44,18 @@ public class AuthException extends RuntimeException {
                 "Vous ne pouvez pas désactiver votre propre compte.");
     }
 
+    public static AuthException agentIntrouvable() {
+        return new AuthException(
+                "AGENT_INTROUVABLE",
+                "Agent introuvable.");
+    }
+
+    public static AuthException agentDejaDesactive() {
+        return new AuthException(
+                "AGENT_DEJA_DESACTIVE",
+                "Cet agent est déjà désactivé.");
+    }
+
     public String getCode() {
         return code;
     }

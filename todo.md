@@ -87,6 +87,32 @@
 | SYS006 | Développement | Socle commun | Statuts | Création des constantes de statut (8 types d'objet, 40 statuts) avec calcul de l'identifiant | Métier | ETU003327 | 20 | 0 | 20 | 0,00% |
 | 12 | Développement | Socle commun |  | Stockage et consultation des pièces jointes (SYS-003) |  | ETU003327 | 480 | 0 | 480 | 0,00% |
 | 13 | Développement | Socle commun |  | Fiches des agents (SIG-020) |  | ETU003327 | 480 | 0 | 480 | 0,00% |
+| AGT001 | Développement | Signalements | AgentList | Création de la page AgentList (Table généralisée, colonnes matricule, nom, fonction, service, FKT, disponibilité, statut) | Affichage | ETU003327 | 10 | 0 | 10 | 0,00% |
+| AGT002 | Développement | Signalements | AgentList | Ajout de la colonne d'actions avec le lien Modifier et le bouton Désactiver (visible si l'agent est actif) | Affichage | ETU003327 | 10 | 0 | 10 | 0,00% |
+| AGT003 | Développement | Signalements | useActionLigne | Création du hook useActionLigne (verrou du bouton et message d'erreur d'une action sur une ligne) | Affichage | ETU003327 | 10 | 0 | 10 | 0,00% |
+| AGT004 | Développement | Signalements | AgentForm | Création de la page AgentForm pour la création et la modification d'un agent (listes déroulantes service et FKT) | Affichage | ETU003327 | 20 | 0 | 20 | 0,00% |
+| AGT005 | Développement | Signalements | menuPrincipal | Ajout du groupe de menu Gestion des agents | Affichage | ETU003327 | 5 | 0 | 5 | 0,00% |
+| AGT006 | Développement | Signalements | Agent | Création de l'entité Agent (table AGENT) avec la méthode modifier | Métier | ETU003327 | 10 | 0 | 10 | 0,00% |
+| AGT007 | Développement | Signalements | AgentRequest | Création du record AgentRequest avec valider et normalisee | Métier | ETU003327 | 10 | 0 | 10 | 0,00% |
+| AGT008 | Développement | Signalements | AgentResponse | Création du record AgentResponse avec fromEntity | Métier | ETU003327 | 5 | 0 | 5 | 0,00% |
+| AGT009 | Développement | Signalements | OptionResponse | Création du record OptionResponse (élément de liste déroulante) | Métier | ETU003327 | 5 | 0 | 5 | 0,00% |
+| AGT010 | Développement | Signalements | ReferentielService | Création de ReferentielService : listerServices, listerFkt, findServiceActif, findFktActifOuNull | Métier | ETU003327 | 15 | 0 | 15 | 0,00% |
+| AGT011 | Développement | Signalements | AuthException | Ajout des erreurs AGENT_INTROUVABLE et AGENT_DEJA_DESACTIVE (AuthException + ErreurHandler) | Métier | ETU003327 | 5 | 0 | 5 | 0,00% |
+| AGT012 | Développement | Signalements | AgentService | Création des fonctions List<AgentResponse> listerAgents() et AgentResponse consulterAgent(String idAgent) | Métier | ETU003327 | 10 | 0 | 10 | 0,00% |
+| AGT013 | Développement | Signalements | AgentService | Création de la fonction AgentResponse creerAgent(AgentRequest requete) (matricule unique, service et FKT actifs, rollback en cas d'erreur) | Métier | ETU003327 | 15 | 0 | 15 | 0,00% |
+| AGT014 | Développement | Signalements | AgentService | Création de la fonction AgentResponse modifierAgent(String idAgent, AgentRequest requete) | Métier | ETU003327 | 15 | 0 | 15 | 0,00% |
+| AGT015 | Développement | Signalements | AgentService | Création de la fonction void desactiverAgent(String idAgent) (agent actif uniquement) | Métier | ETU003327 | 10 | 0 | 10 | 0,00% |
+| AGT016 | Développement | Signalements | AgentController | Exposition sous GET /api/socle/agent, GET /api/socle/agent/{id}, POST, PUT /{id} et PATCH /{id}/desactivation | Métier | ETU003327 | 15 | 0 | 15 | 0,00% |
+| AGT017 | Développement | Signalements | ReferentielController | Exposition sous GET /api/socle/service et GET /api/socle/fkt | Métier | ETU003327 | 5 | 0 | 5 | 0,00% |
+| AGT018 | Développement | Signalements | AgentRepository | Création des repositories AgentRepository (EntityGraph, matricule unique, genererId), ServiceCommunalRepository et FktRepository | Base | ETU003327 | 10 | 0 | 10 | 0,00% |
+| AGT019 | Développement | Signalements | SEQUENCE | Ajout de la séquence AGE dans la table SEQUENCE | Base | ETU003327 | 5 | 0 | 5 | 0,00% |
+| AGT020 | Développement | Signalements | agent | Création des types front AgentResponse, AgentRequest et OptionResponse | Intégration | ETU003327 | 5 | 0 | 5 | 0,00% |
+| AGT021 | Développement | Signalements | agentApi | Création de agentApi et referentielApi (mêmes noms de fonctions que le back) | Intégration | ETU003327 | 15 | 0 | 15 | 0,00% |
+| AGT022 | Développement | Signalements | AgentList | Appel de GET /api/socle/agent avec useChargement et de PATCH .../desactivation depuis le bouton | Intégration | ETU003327 | 10 | 0 | 10 | 0,00% |
+| AGT023 | Développement | Signalements | AgentForm | Appel de POST /api/socle/agent, PUT /api/socle/agent/{id} et des listes déroulantes | Intégration | ETU003327 | 15 | 0 | 15 | 0,00% |
+| AGT024 | Développement | Signalements | App | Ajout des routes /agents, /agents/creer et /agents/:idAgent/modifier | Intégration | ETU003327 | 5 | 0 | 5 | 0,00% |
+| AGT025 | Développement | Signalements | FormEntite | Ajout de la propriété valeursDepart à FormEntite (préremplissage pour la modification) | Affichage | ETU003327 | 10 | 0 | 10 | 0,00% |
+| AGT026 | Développement | Signalements | entiteMeta | Création de versOptionsSelect et utilisation pour les listes de services dans UtilisateurForm | Intégration | ETU003327 | 5 | 0 | 5 | 0,00% |
 | 14 | Développement | Signalements et interventions |  | Enregistrement d'un signalement avec numéro d'arrivée automatique (SIG-001) |  | ETU003327 | 960 | 0 | 960 | 0,00% |
 | 15 | Développement | Signalements et interventions |  | Visa du chef FKT (SIG-002) |  | ETU003327 | 240 | 0 | 240 | 0,00% |
 | 16 | Développement | Signalements et interventions |  | Qualification et priorisation du signalement (SIG-003) |  | ETU003327 | 480 | 0 | 480 | 0,00% |
