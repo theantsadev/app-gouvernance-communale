@@ -3,11 +3,15 @@ package com.commune.app.socle.service;
 import com.commune.app.commun.AuthException;
 import com.commune.app.socle.dto.InfoPersonnelle;
 import com.commune.app.socle.dto.LoginRequest;
+import com.commune.app.socle.dto.UtilisateurListeResponse;
 import com.commune.app.socle.dto.UtilisateurRequest;
 import com.commune.app.socle.dto.UtilisateurResponse;
 import com.commune.app.socle.entity.Role;
 import com.commune.app.socle.entity.Utilisateur;
 import com.commune.app.socle.repository.UtilisateurRepository;
+
+import java.security.SecureRandom;
+import java.util.List;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -19,6 +23,9 @@ public class UtilisateurService {
     private final UtilisateurRepository utilisateurRepository;
     private final PasswordEncoder passwordEncoder;
     private final RoleService roleService;
+    private static final String CARACTERES_MOT_DE_PASSE = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+    private static final int LONGUEUR_MOT_DE_PASSE_TEMPORAIRE = 12;
+    private final SecureRandom aleatoire = new SecureRandom();
 
     public UtilisateurService(
             UtilisateurRepository utilisateurRepository,
@@ -110,5 +117,59 @@ public class UtilisateurService {
                 idRoleAdministrateur,
                 null);
         creerUtilisateur(requete);
+    }
+
+    // Métier : liste tous les comptes avec leurs informations publiques.
+    @Transactional(readOnly = true)
+    public List<UtilisateurListeResponse> listerUtilisateurs() {
+        return utilisateurRepository.findAllByOrderByNomAscPrenomAsc()
+                .stream()
+                .map(UtilisateurListeResponse::fromEntity)
+                .toList();
+    }
+
+    // Métier : désactive un compte actif, sans jamais le supprimer.
+    @Transactional
+    public void desactiverUtilisateur(String idUtilisateur, String idUtilisateurConnecte) {
+        // Métier : contrôle complexe, un administrateur ne peut pas se verrouiller
+        // lui-même.
+        if (idUtilisateur.equals(idUtilisateurConnecte)) {
+            throw AuthException.autoDesactivationInterdite();
+        }
+        Utilisateur utilisateur = chargerUtilisateurExistant(idUtilisateur);
+        if (!utilisateur.isActif()) {
+            throw AuthException.compteDejaDesactive();
+        }
+        utilisateur.desactiver();
+
+        // Base : enregistre la désactivation.
+        utilisateurRepository.save(utilisateur);
+    }
+
+    // Métier : remplace le mot de passe par un mot de passe temporaire hashé.
+    @Transactional
+    public String reinitialiserMotDePasse(String idUtilisateur) {
+        Utilisateur utilisateur = chargerUtilisateurExistant(idUtilisateur);
+        String motDePasseTemporaire = genererMotDePasseTemporaire();
+        utilisateur.changerMotDePasseHash(passwordEncoder.encode(motDePasseTemporaire));
+
+        // Base : enregistre le nouveau hash.
+        utilisateurRepository.save(utilisateur);
+        return motDePasseTemporaire;
+    }
+
+    // Métier : centralise la recherche d'un compte ciblé par un administrateur.
+    private Utilisateur chargerUtilisateurExistant(String idUtilisateur) {
+        return utilisateurRepository.findById(idUtilisateur)
+                .orElseThrow(AuthException::utilisateurIntrouvable);
+    }
+
+    // Métier : génère 12 caractères sans les caractères ambigus (0, O, 1, l, I).
+    private String genererMotDePasseTemporaire() {
+        StringBuilder motDePasse = new StringBuilder(LONGUEUR_MOT_DE_PASSE_TEMPORAIRE);
+        for (int i = 0; i < LONGUEUR_MOT_DE_PASSE_TEMPORAIRE; i++) {
+            motDePasse.append(CARACTERES_MOT_DE_PASSE.charAt(aleatoire.nextInt(CARACTERES_MOT_DE_PASSE.length())));
+        }
+        return motDePasse.toString();
     }
 }

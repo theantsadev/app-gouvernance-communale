@@ -128,4 +128,16 @@ public class Utilisateur {
     public Role getRole() {
         return role;
     }
+
+    // Métier : désactive le compte (jamais de suppression).
+    public void desactiver() {
+        this.actif = false;
+        this.dateModification = LocalDateTime.now();
+    }
+
+    // Métier : remplace le hash du mot de passe.
+    public void changerMotDePasseHash(String nouveauHash) {
+        this.motDePasseHash = nouveauHash;
+        this.dateModification = LocalDateTime.now();
+    }
 }

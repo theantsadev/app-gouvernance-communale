@@ -26,6 +26,24 @@ public class AuthException extends RuntimeException {
                 "E-mail ou mot de passe incorrect.");
     }
 
+    public static AuthException utilisateurIntrouvable() {
+        return new AuthException(
+                "UTILISATEUR_INTROUVABLE",
+                "Utilisateur introuvable.");
+    }
+
+    public static AuthException compteDejaDesactive() {
+        return new AuthException(
+                "COMPTE_DEJA_DESACTIVE",
+                "Ce compte est déjà désactivé.");
+    }
+
+    public static AuthException autoDesactivationInterdite() {
+        return new AuthException(
+                "AUTO_DESACTIVATION_INTERDITE",
+                "Vous ne pouvez pas désactiver votre propre compte.");
+    }
+
     public String getCode() {
         return code;
     }
