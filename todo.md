@@ -79,6 +79,12 @@
 | USR023 | Développement | Socle commun | UtilisateurList | Création de desactiverUtilisateur et reinitialiserMotDePasse dans utilisateurApi et appel depuis les boutons (PATCH .../desactivation, POST .../reinitialisation-mot-de-passe) | Intégration | ETU003327 | 20 | 0 | 20 | 0,00% |
 | USR024 | Développement | Socle commun | App | Ajout de la route /utilisateurs vers UtilisateurList | Intégration | ETU003327 | 5 | 0 | 5 | 0,00% |
 | 11 | Développement | Socle commun |  | Référentiels : FKT, types de signalement, statuts, services (SYS-001) |  | ETU003327 | 480 | 0 | 480 | 0,00% |
+| SYS001 | Développement | Socle commun | Desactivable | Création de la classe mère Desactivable (champ actif, activer, desactiver) | Métier | ETU003327 | 5 | 0 | 5 | 0,00% |
+| SYS002 | Développement | Socle commun | ServiceCommunal | Création de l'entité ServiceCommunal (table SERVICE) | Métier | ETU003327 | 10 | 0 | 10 | 0,00% |
+| SYS003 | Développement | Socle commun | Fkt | Création de l'entité Fkt (table FKT, sans la limite géographique) | Métier | ETU003327 | 10 | 0 | 10 | 0,00% |
+| SYS004 | Développement | Socle commun | TypeSignalement | Création de l'entité TypeSignalement (table TYPE_SIGNALEMENT, liée au service) | Métier | ETU003327 | 10 | 0 | 10 | 0,00% |
+| SYS005 | Développement | Socle commun | Statut | Création de l'entité Statut (table STATUT) | Métier | ETU003327 | 10 | 0 | 10 | 0,00% |
+| SYS006 | Développement | Socle commun | Statuts | Création des constantes de statut (8 types d'objet, 40 statuts) avec calcul de l'identifiant | Métier | ETU003327 | 20 | 0 | 20 | 0,00% |
 | 12 | Développement | Socle commun |  | Stockage et consultation des pièces jointes (SYS-003) |  | ETU003327 | 480 | 0 | 480 | 0,00% |
 | 13 | Développement | Socle commun |  | Fiches des agents (SIG-020) |  | ETU003327 | 480 | 0 | 480 | 0,00% |
 | 14 | Développement | Signalements et interventions |  | Enregistrement d'un signalement avec numéro d'arrivée automatique (SIG-001) |  | ETU003327 | 960 | 0 | 960 | 0,00% |
