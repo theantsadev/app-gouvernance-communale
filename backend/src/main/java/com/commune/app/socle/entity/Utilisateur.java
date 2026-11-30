@@ -35,13 +35,13 @@ public class Utilisateur {
     @Column(name = "telephone", length = 30)
     private String telephone;
 
-    @Column(name = "date_creation", nullable = false)
+    @Column(name = "date_creation")
     private LocalDateTime dateCreation;
 
-    @Column(name = "date_modification", nullable = false)
+    @Column(name = "date_modification")
     private LocalDateTime dateModification;
 
-    @Column(name = "actif", nullable = false)
+    @Column(name = "actif")
     private boolean actif;
 
     @Column(name = "id_service", length = 20)
@@ -72,19 +72,17 @@ public class Utilisateur {
             String motDePasseHash,
             String nom,
             String prenom,
-            LocalDateTime dateCreation,
-            LocalDateTime dateModification,
-            boolean actif,
-            Role role) {
+            String telephone,
+            Role role,
+            String idService) {
         this.idUtilisateur = idUtilisateur;
         this.email = email;
         this.motDePasseHash = motDePasseHash;
         this.nom = nom;
         this.prenom = prenom;
-        this.dateCreation = dateCreation;
-        this.dateModification = dateModification;
-        this.actif = actif;
+        this.telephone = telephone;
         this.role = role;
+        this.idService = idService;
     }
 
     public String getIdUtilisateur() {

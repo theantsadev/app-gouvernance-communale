@@ -20,4 +20,6 @@ public interface UtilisateurRepository extends JpaRepository<Utilisateur, String
 
     @Query(value = "select generer_id('UTI')", nativeQuery = true)
     String genererId();
+
+    boolean existsByEmail(String email);
 }
