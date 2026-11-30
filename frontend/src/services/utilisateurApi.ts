@@ -5,7 +5,7 @@ import { apiFetch } from "./apiClient";
 
 //Intégration : crée un nouvel utilisateur dans le backend.
 export async function creerUtilisateur(requete: UtilisateurRequest): Promise<UtilisateurResponse> {
-    return apiFetch<UtilisateurResponse>("/api/socle/utilisateurs", {
+    return apiFetch<UtilisateurResponse>("/api/socle/utilisateur", {
         method: "POST",
         body: JSON.stringify(requete),
     });
