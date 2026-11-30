@@ -36,13 +36,13 @@ public class Utilisateur {
     private String telephone;
 
     @Column(name = "date_creation")
-    private LocalDateTime dateCreation;
+    private LocalDateTime dateCreation = LocalDateTime.now();
 
     @Column(name = "date_modification")
-    private LocalDateTime dateModification;
+    private LocalDateTime dateModification = LocalDateTime.now();
 
     @Column(name = "actif")
-    private boolean actif;
+    private boolean actif = true;
 
     @Column(name = "id_service", length = 20)
     private String idService;
