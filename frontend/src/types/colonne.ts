@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 export type Colonne<T> = {
-    cle: keyof T & string;               // attribut de l'objet à afficher
-    titre: string;                       // texte de l'en-tête
-    afficher?: (ligne: T) => ReactNode;  // rendu personnalisé (sinon valeur brute)
+    cle: (keyof T & string) | "actions";  // "actions" = colonne sans attribut, rendue par afficher
+    titre: string;
+    afficher?: (ligne: T) => ReactNode;
 };

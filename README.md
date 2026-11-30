@@ -17,6 +17,13 @@ La saisie directe par les citoyens est hors périmètre de la version 1.
 - [`docs/manuel-utilisateur.md`](./docs/manuel-utilisateur.md) : guide utilisateur.
 - [`maquettes/`](./maquettes/) : maquettes fonctionnelles.
 
+## Gestion des comptes utilisateurs
+
+La page `/utilisateurs` permet de consulter les comptes, désactiver un compte
+actif et réinitialiser son mot de passe. Le mot de passe temporaire est affiché
+une seule fois après la réinitialisation. Voir le
+[`manuel utilisateur`](./docs/manuel-utilisateur.md) pour les étapes détaillées.
+
 ## Pré-requis
 
 - Java 17

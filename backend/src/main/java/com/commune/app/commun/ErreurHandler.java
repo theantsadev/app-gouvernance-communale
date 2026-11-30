@@ -12,7 +12,9 @@ public class ErreurHandler {
     public ResponseEntity<ErreurResponse> gererAuthException(AuthException exception) {
         int statut = switch (exception.getCode()) {
             case "FORMULAIRE_INVALIDE" -> 400;
-            case "AUTH_COMPTE_DESACTIVE" -> 403;
+            case "AUTH_COMPTE_DESACTIVE", "AUTO_DESACTIVATION_INTERDITE" -> 403;
+            case "UTILISATEUR_INTROUVABLE" -> 404;
+            case "COMPTE_DEJA_DESACTIVE" -> 409;
             default -> 401;
         };
         return ResponseEntity.status(statut)
