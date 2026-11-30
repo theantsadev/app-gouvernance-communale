@@ -18,8 +18,8 @@ type UtilisateurValeurs = {
 
 // Intégration : transforme les valeurs à plat en UtilisateurRequest (un champ vide devient absent)
 const versUtilisateurRequest = (saisie: UtilisateurValeurs): UtilisateurRequest => ({
-    infoConnexion: { email: saisie.email, motDePasse: saisie.motDePasse },
-    infoPerso: { nom: saisie.nom, prenom: saisie.prenom, telephone: saisie.telephone || undefined },
+    login: { email: saisie.email, motDePasse: saisie.motDePasse },
+    infoPersonnelle: { nom: saisie.nom, prenom: saisie.prenom, telephone: saisie.telephone || undefined },
     idService: saisie.idService || undefined,
     idRole: saisie.idRole,
 });

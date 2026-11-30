@@ -1,8 +1,8 @@
 import type { LoginRequest } from "./auth";
 
 export type UtilisateurRequest = {
-    infoConnexion: LoginRequest;
-    infoPerso: {
+    login: LoginRequest;
+    infoPersonnelle: {
         nom: string;
         prenom: string;
         telephone?: string;
