@@ -58,6 +58,17 @@
 | USR003 | Développement | Socle commun | UtilisateurForm | Création de la fonction UtilisateurResponse creerUtilisateur(UtilisateurRequest requete) | Métier | ETU003327 | 20 | 0 | 20 | 0,00% |
 | USR004 | Développement | Socle commun | UtilisateurForm | Exposition sous POST /api/socle/utilisateur | Métier | ETU003327 | 5 | 0 | 5 | 0,00% |
 | USR005 | Développement | Socle commun | UtilisateurForm | Appel de POST /api/socle/utilisateur | Intégration | ETU003327 | 10 | 0 | 10 | 0,00% |
+| USR-002 | Développement | Socle commun |  | Liste des comptes utilisateurs, réinitialisation du mot de passe et désactivation de compte |  | ETU003327 | 120 | 0 | 120 | 0,00% |
+| USR006 | Développement | Socle commun | UtilisateurList | Création de la page UtilisateurList (Table généralisée, colonnes nom, e-mail, rôle, service, statut) | Affichage | ETU003327 | 10 | 0 | 10 | 0,00% |
+| USR007 | Développement | Socle commun | UtilisateurList | Ajout de la colonne d'actions avec les boutons Réinitialiser le mot de passe et Désactiver (visible si le compte est actif) | Affichage | ETU003327 | 10 | 0 | 10 | 0,00% |
+| USR008 | Développement | Socle commun | UtilisateurService | Création de la fonction List<UtilisateurResponse> listerUtilisateurs() | Métier | ETU003327 | 10 | 0 | 10 | 0,00% |
+| USR009 | Développement | Socle commun | UtilisateurService | Création de la fonction void desactiverUtilisateur(String idUtilisateur) (compte actif uniquement, rollback en cas d'erreur) | Métier | ETU003327 | 15 | 0 | 15 | 0,00% |
+| USR010 | Développement | Socle commun | UtilisateurService | Création de la fonction String reinitialiserMotDePasse(String idUtilisateur) (génération et hash du mot de passe temporaire) | Métier | ETU003327 | 20 | 0 | 20 | 0,00% |
+| USR011 | Développement | Socle commun | UtilisateurController | Exposition sous GET /api/socle/utilisateur | Métier | ETU003327 | 5 | 0 | 5 | 0,00% |
+| USR012 | Développement | Socle commun | UtilisateurController | Exposition sous PATCH /api/socle/utilisateur/{id}/desactivation | Métier | ETU003327 | 5 | 0 | 5 | 0,00% |
+| USR013 | Développement | Socle commun | UtilisateurController | Exposition sous POST /api/socle/utilisateur/{id}/reinitialisation-mot-de-passe | Métier | ETU003327 | 5 | 0 | 5 | 0,00% |
+| USR014 | Développement | Socle commun | UtilisateurList | Appel de GET /api/socle/utilisateur (listerUtilisateurs) avec useChargement | Intégration | ETU003327 | 10 | 0 | 10 | 0,00% |
+| USR015 | Développement | Socle commun | UtilisateurList | Appel de PATCH .../desactivation et de POST .../reinitialisation-mot-de-passe depuis les boutons | Intégration | ETU003327 | 20 | 0 | 20 | 0,00% |
 | 11 | Développement | Socle commun |  | Référentiels : FKT, types de signalement, statuts, services (SYS-001) |  | ETU003327 | 480 | 0 | 480 | 0,00% |
 | 12 | Développement | Socle commun |  | Stockage et consultation des pièces jointes (SYS-003) |  | ETU003327 | 480 | 0 | 480 | 0,00% |
 | 13 | Développement | Socle commun |  | Fiches des agents (SIG-020) |  | ETU003327 | 480 | 0 | 480 | 0,00% |
