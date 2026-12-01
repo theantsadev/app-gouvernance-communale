@@ -56,6 +56,18 @@ public class AuthException extends RuntimeException {
                 "Cet agent est déjà désactivé.");
     }
 
+    public static AuthException pieceJointeIntrouvable() {
+        return new AuthException(
+                "PIECE_JOINTE_INTROUVABLE",
+                "Pièce jointe introuvable.");
+    }
+
+    public static AuthException objetIntrouvable() {
+        return new AuthException(
+                "OBJET_INTROUVABLE",
+                "L'objet auquel joindre le fichier est introuvable.");
+    }
+
     public String getCode() {
         return code;
     }

@@ -7,17 +7,15 @@ if (!apiUrl) {
     throw new Error("La variable VITE_API_URL est obligatoire.");
 }
 
-export async function apiFetch<T>(
-    chemin: string,
-    options: RequestInit = {},
-): Promise<T> {
+// Intégration : envoie la requête avec le jeton et lève l'erreur de l'API si la réponse échoue
+async function envoyerRequete(chemin: string, options: RequestInit): Promise<Response> {
+    const jeton = obtenirSession()?.token;
     const response = await fetch(`${apiUrl}${chemin}`, {
         ...options,
         headers: {
-            "Content-Type": "application/json",
-            ...(obtenirSession()?.token
-                ? { Authorization: `Bearer ${obtenirSession()?.token}` }
-                : {}),
+            // un FormData fixe lui-même son Content-Type (multipart avec sa limite)
+            ...(options.body instanceof FormData ? {} : { "Content-Type": "application/json" }),
+            ...(jeton ? { Authorization: `Bearer ${jeton}` } : {}),
             ...options.headers,
         },
     });
@@ -27,10 +25,7 @@ export async function apiFetch<T>(
     }
 
     if (response.ok) {
-        if (response.status === 204) {
-            return undefined as T;
-        }
-        return response.json() as Promise<T>;
+        return response;
     }
 
     const erreur = await response.json().catch(() => null) as ApiError | null;
@@ -41,4 +36,24 @@ export async function apiFetch<T>(
         code: "ERREUR_RESEAU",
         message: "La connexion au serveur est impossible.",
     } satisfies ApiError;
+}
+
+export async function apiFetch<T>(
+    chemin: string,
+    options: RequestInit = {},
+): Promise<T> {
+    const response = await envoyerRequete(chemin, options);
+    if (response.status === 204) {
+        return undefined as T;
+    }
+    return response.json() as Promise<T>;
+}
+
+// Intégration : télécharge un fichier avec le jeton (un simple lien ne peut pas l'envoyer)
+export async function apiFetchBlob(
+    chemin: string,
+    options: RequestInit = {},
+): Promise<Blob> {
+    const response = await envoyerRequete(chemin, options);
+    return response.blob();
 }

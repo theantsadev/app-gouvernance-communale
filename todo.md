@@ -113,6 +113,27 @@
 | AGT024 | Développement | Signalements | App | Ajout des routes /agents, /agents/creer et /agents/:idAgent/modifier | Intégration | ETU003327 | 5 | 0 | 5 | 0,00% |
 | AGT025 | Développement | Signalements | FormEntite | Ajout de la propriété valeursDepart à FormEntite (préremplissage pour la modification) | Affichage | ETU003327 | 10 | 0 | 10 | 0,00% |
 | AGT026 | Développement | Signalements | entiteMeta | Création de versOptionsSelect et utilisation pour les listes de services dans UtilisateurForm | Intégration | ETU003327 | 5 | 0 | 5 | 0,00% |
+| SYS007 | Développement | Socle commun | ChampFichier | Création du composant ChampFichier (choix du fichier, contrôle de taille, nom et taille affichés, remise à zéro) | Affichage | ETU003327 | 20 | 0 | 20 | 0,00% |
+| SYS008 | Développement | Socle commun | PiecesJointes | Création du composant PiecesJointes (tableau des pièces, ajout, boutons Télécharger et Retirer) | Affichage | ETU003327 | 20 | 0 | 20 | 0,00% |
+| SYS009 | Développement | Socle commun | fichier | Création de utils/fichier (formaterTaille, enregistrerFichier, constantes de taille et de types) | Affichage | ETU003327 | 5 | 0 | 5 | 0,00% |
+| SYS010 | Développement | Socle commun | PieceJointe | Création de l'entité PieceJointe (table PIECE_JOINTE) | Métier | ETU003327 | 10 | 0 | 10 | 0,00% |
+| SYS011 | Développement | Socle commun | TypeObjet | Création de l'énumération TypeObjet (objets attachables, table et colonne identifiant) | Métier | ETU003327 | 10 | 0 | 10 | 0,00% |
+| SYS012 | Développement | Socle commun | TypeFichier | Création de TypeFichier (détection PDF, JPEG, PNG par le contenu) | Métier | ETU003327 | 15 | 0 | 15 | 0,00% |
+| SYS013 | Développement | Socle commun | StockageFichier | Création de StockageFichier (enregistrer, lire, supprimer, contrôle du chemin) | Métier | ETU003327 | 20 | 0 | 20 | 0,00% |
+| SYS014 | Développement | Socle commun | PieceJointeResponse | Création des records PieceJointeResponse et FichierTelecharge | Métier | ETU003327 | 5 | 0 | 5 | 0,00% |
+| SYS015 | Développement | Socle commun | AuthException | Ajout des erreurs PIECE_JOINTE_INTROUVABLE, OBJET_INTROUVABLE et FICHIER_TROP_VOLUMINEUX (AuthException + ErreurHandler) | Métier | ETU003327 | 10 | 0 | 10 | 0,00% |
+| SYS016 | Développement | Socle commun | PieceJointeService | Création de la fonction PieceJointeResponse ajouterPieceJointe(...) (contrôles, objet existant, format réel, écriture, nettoyage en cas d'échec) | Métier | ETU003327 | 30 | 0 | 30 | 0,00% |
+| SYS017 | Développement | Socle commun | PieceJointeService | Création des fonctions listerPiecesJointes et FichierTelecharge telechargerPieceJointe | Métier | ETU003327 | 15 | 0 | 15 | 0,00% |
+| SYS018 | Développement | Socle commun | PieceJointeService | Création de la fonction void retirerPieceJointe(String idPieceJointe) | Métier | ETU003327 | 10 | 0 | 10 | 0,00% |
+| SYS019 | Développement | Socle commun | PieceJointeController | Exposition sous GET /api/socle/piece-jointe, POST (multipart), GET /{id}/fichier et PATCH /{id}/desactivation | Métier | ETU003327 | 20 | 0 | 20 | 0,00% |
+| SYS020 | Développement | Socle commun | PieceJointeRepository | Création de PieceJointeRepository (pièces actives d'un objet, genererId) | Base | ETU003327 | 5 | 0 | 5 | 0,00% |
+| SYS021 | Développement | Socle commun | ObjetExistenceRepository | Création de ObjetExistenceRepository (existence d'un objet par type) | Base | ETU003327 | 10 | 0 | 10 | 0,00% |
+| SYS022 | Développement | Socle commun | SEQUENCE | Ajout de la séquence PIJ dans la table SEQUENCE | Base | ETU003327 | 5 | 0 | 5 | 0,00% |
+| SYS023 | Développement | Socle commun | application.properties | Configuration multipart (10 Mo), dossier de stockage STOCKAGE_DOSSIER, ajout de stockage/ au .gitignore | Base | ETU003327 | 5 | 0 | 5 | 0,00% |
+| SYS024 | Développement | Socle commun | apiClient | Gestion du FormData (pas de Content-Type JSON) et création de apiFetchBlob | Intégration | ETU003327 | 10 | 0 | 10 | 0,00% |
+| SYS025 | Développement | Socle commun | pieceJointeApi | Création du type PieceJointeResponse et de pieceJointeApi (mêmes noms de fonctions que le back) | Intégration | ETU003327 | 15 | 0 | 15 | 0,00% |
+| SYS026 | Développement | Socle commun | PiecesJointes | Appel de la liste, de l'ajout, du téléchargement et du retrait depuis PiecesJointes | Intégration | ETU003327 | 20 | 0 | 20 | 0,00% |
+| SYS027 | Développement | Socle commun | FormEntite | Ajout de la propriété children à FormEntite (champ fichier dans un formulaire de création) | Affichage | ETU003327 | 5 | 0 | 5 | 0,00% |
 | 14 | Développement | Signalements et interventions |  | Enregistrement d'un signalement avec numéro d'arrivée automatique (SIG-001) |  | ETU003327 | 960 | 0 | 960 | 0,00% |
 | 15 | Développement | Signalements et interventions |  | Visa du chef FKT (SIG-002) |  | ETU003327 | 240 | 0 | 240 | 0,00% |
 | 16 | Développement | Signalements et interventions |  | Qualification et priorisation du signalement (SIG-003) |  | ETU003327 | 480 | 0 | 480 | 0,00% |
