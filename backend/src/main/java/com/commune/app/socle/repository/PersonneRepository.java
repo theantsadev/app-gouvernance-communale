@@ -11,10 +11,13 @@ public interface PersonneRepository extends JpaRepository<Personne, String> {
 
     @Query("""
             select p from Personne p
-            where lower(p.nom) like lower(:motif) escape '!'
-               or lower(coalesce(p.prenom, '')) like lower(:motif) escape '!'
-               or lower(coalesce(p.telephone, '')) like lower(:motif) escape '!'
-            order by p.nom asc, p.prenom asc
+            where p.type = 'PERSONNE'
+              and (
+                  lower(p.nom) like lower(:motif) escape '!'
+                  or lower(coalesce(p.prenom, '')) like lower(:motif) escape '!'
+                  or lower(coalesce(p.telephone, '')) like lower(:motif) escape '!'
+              )
+            order by p.nom asc, p.prenom asc, p.idPersonne asc
             """)
     List<Personne> rechercher(@Param("motif") String motif, Pageable pageable);
 

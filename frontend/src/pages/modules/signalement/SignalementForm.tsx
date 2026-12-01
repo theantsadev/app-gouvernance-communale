@@ -1,45 +1,36 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import FormEntite from "../../../components/form/FormEntite";
 import ChampFichier from "../../../components/form/ChampFichier";
-import { listerFkt, listerServices } from "../../../services/referentielApi";
+import FormEntite from "../../../components/form/FormEntite";
+import { ajouterPieceJointe } from "../../../services/pieceJointeApi";
+import { listerCanaux, listerFkt, listerServices } from "../../../services/referentielApi";
+import { creerSignalement } from "../../../services/signalementApi";
 import type { EntiteMeta } from "../../../types/entiteMeta";
-import type { OptionSelect } from "../../../types/formulaire";
+import type { DemandeurRequest, SignalementRequest, SignalementResponse } from "../../../types/signalement";
 import { versOptionsSelect } from "../../../utils/entiteMeta";
+import DemandeursSelection from "./DemandeursSelection";
 import "../../../assets/css/signalement-style.css";
 
 type SignalementValeurs = {
-    nomDemandeur: string;
-    prenomDemandeur: string;
-    telephoneDemandeur: string;
     objet: string;
-    idCanal: string;
     description: string;
-    idFkt: string;
-    idService: string;
     quartier: string;
     lot: string;
     dateLettre: string;
     dateReception: string;
+    idFkt: string;
+    idService: string;
+    idCanal: string;
 };
 
-const optionsCanaux: OptionSelect[] = [
-    { valeur: "LETTRE", libelle: "Lettre" },
-    { valeur: "APPEL", libelle: "Appel" },
-    { valeur: "CONSTAT", libelle: "Constat" },
-];
-
 const signalementMeta: EntiteMeta<SignalementValeurs> = {
-    nomDemandeur: { label: "Nom", autoComplete: "family-name", section: "Demandeur" },
-    prenomDemandeur: { label: "Prénom", autoComplete: "given-name", section: "Demandeur" },
-    telephoneDemandeur: { label: "Téléphone", type: "tel", autoComplete: "tel", section: "Demandeur" },
     objet: { label: "Objet", section: "Description du problème" },
     idCanal: {
         label: "Canal de réception",
         type: "select",
         required: true,
         section: "Description du problème",
-        source: async () => optionsCanaux,
+        source: async () => versOptionsSelect(await listerCanaux()),
     },
     description: {
         label: "Description",
@@ -72,14 +63,108 @@ const signalementMeta: EntiteMeta<SignalementValeurs> = {
     },
 };
 
+const messageErreur = (cause: unknown): string => {
+    if (cause instanceof Error) {
+        return cause.message;
+    }
+    if (
+        typeof cause === "object"
+        && cause !== null
+        && "message" in cause
+        && typeof cause.message === "string"
+    ) {
+        return cause.message;
+    }
+    return "Une erreur inattendue est survenue pendant l’envoi du fichier.";
+};
+
+const versSignalementRequest = (
+    saisie: SignalementValeurs,
+    demandeurs: DemandeurRequest[],
+): SignalementRequest => ({
+    objet: saisie.objet.trim() || null,
+    description: saisie.description,
+    quartier: saisie.quartier.trim() || null,
+    lot: saisie.lot.trim() || null,
+    dateLettre: saisie.dateLettre || null,
+    dateReception: saisie.dateReception,
+    idFkt: saisie.idFkt,
+    idService: saisie.idService,
+    idCanal: saisie.idCanal,
+    demandeurs,
+});
+
+type CreationTerminee = {
+    signalement: SignalementResponse;
+    erreursPieces: string[];
+};
+
+type PhotoSaisie = {
+    cle: number;
+    fichier: File | null;
+};
+
 const SignalementForm = () => {
     const navigate = useNavigate();
+    const [demandeurs, setDemandeurs] = useState<DemandeurRequest[]>([]);
     const [lettre, setLettre] = useState<File | null>(null);
-    const [photo, setPhoto] = useState<File | null>(null);
+    const [photos, setPhotos] = useState<PhotoSaisie[]>([{ cle: 0, fichier: null }]);
+    const [prochainePhoto, setProchainePhoto] = useState(1);
+    const [creationTerminee, setCreationTerminee] = useState<CreationTerminee | null>(null);
 
-    const envoyer = async (_saisie: SignalementValeurs) => {
-        throw new Error("L’enregistrement du signalement n’est pas encore intégré.");
+    const envoyer = async (saisie: SignalementValeurs) => {
+        const signalement = await creerSignalement(versSignalementRequest(saisie, demandeurs));
+        const pieces = [
+            lettre ? { fichier: lettre, categorie: "Scan de la lettre" } : null,
+            ...photos.map(({ fichier }) => fichier
+                ? { fichier, categorie: "Photo du problème" }
+                : null),
+        ].filter((piece): piece is { fichier: File; categorie: string } => piece !== null);
+        const resultats = await Promise.allSettled(
+            pieces.map((piece) => ajouterPieceJointe(
+                "SIGNALEMENT",
+                signalement.idSignalement,
+                piece.categorie,
+                piece.fichier,
+            )),
+        );
+        const erreursPieces = resultats.flatMap((resultat, index) =>
+            resultat.status === "rejected"
+                ? [`${pieces[index].categorie} : ${messageErreur(resultat.reason)}`]
+                : []);
+        setCreationTerminee({ signalement, erreursPieces });
     };
+
+    const reinitialiser = () => {
+        setCreationTerminee(null);
+        setDemandeurs([]);
+        setLettre(null);
+        setPhotos([{ cle: 0, fichier: null }]);
+        setProchainePhoto(1);
+    };
+
+    if (creationTerminee) {
+        return (
+            <section className="signalement-page signalement-succes" aria-labelledby="signalement-succes-titre">
+                <h1 id="signalement-succes-titre">Signalement enregistré</h1>
+                <p>
+                    Numéro d’arrivée : <strong>{creationTerminee.signalement.idSignalement}</strong>
+                </p>
+                <p>Statut : Reçu</p>
+                {creationTerminee.erreursPieces.length > 0 && (
+                    <div className="form-erreur" role="alert">
+                        <p>Le signalement est enregistré, mais certaines pièces jointes n’ont pas été envoyées :</p>
+                        <ul>
+                            {creationTerminee.erreursPieces.map((erreur) => <li key={erreur}>{erreur}</li>)}
+                        </ul>
+                    </div>
+                )}
+                <button className="signalement-annuler" type="button" onClick={reinitialiser}>
+                    Créer un autre signalement
+                </button>
+            </section>
+        );
+    }
 
     return (
         <section className="signalement-page" aria-labelledby="signalement-titre">
@@ -88,17 +173,18 @@ const SignalementForm = () => {
                 <p>Renseignez les informations reçues par lettre, appel ou constat.</p>
             </header>
 
-            <div className="signalement-info" role="status">
-                La saisie est en préparation. L’enregistrement n’est pas encore activé.
-            </div>
-
             <div className="signalement-form">
                 <FormEntite
                     meta={signalementMeta}
                     envoyer={envoyer}
                     libelleBouton="Enregistrer le signalement"
                     libelleBoutonEnCours="Enregistrement..."
-                    soumissionDesactivee
+                    avantChamps={
+                        <DemandeursSelection
+                            demandeurs={demandeurs}
+                            modifierDemandeurs={setDemandeurs}
+                        />
+                    }
                 >
                     <section className="signalement-fichiers" aria-labelledby="signalement-fichiers-titre">
                         <h2 id="signalement-fichiers-titre">Pièces jointes</h2>
@@ -110,14 +196,40 @@ const SignalementForm = () => {
                                 fichier={lettre}
                                 onChange={setLettre}
                             />
-                            <ChampFichier
-                                field="photo"
-                                label="Photo du problème"
-                                accept="image/*"
-                                fichier={photo}
-                                onChange={setPhoto}
-                            />
+                            {photos.map(({ cle, fichier }, index) => (
+                                <div key={cle}>
+                                    <ChampFichier
+                                        field={`photo-${cle}`}
+                                        label={`Photo du problème ${index + 1}`}
+                                        accept="image/*"
+                                        fichier={fichier}
+                                        onChange={(nouveauFichier) => setPhotos((actuelles) =>
+                                            actuelles.map((actuelle) =>
+                                                actuelle.cle === cle
+                                                    ? { ...actuelle, fichier: nouveauFichier }
+                                                    : actuelle))}
+                                    />
+                                    {photos.length > 1 && (
+                                        <button
+                                            type="button"
+                                            onClick={() => setPhotos((actuelles) =>
+                                                actuelles.filter((actuelle) => actuelle.cle !== cle))}
+                                        >
+                                            Retirer cette photo
+                                        </button>
+                                    )}
+                                </div>
+                            ))}
                         </div>
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setPhotos((actuelles) => [...actuelles, { cle: prochainePhoto, fichier: null }]);
+                                setProchainePhoto((cle) => cle + 1);
+                            }}
+                        >
+                            Ajouter une autre photo
+                        </button>
                     </section>
                     <button className="signalement-annuler" type="button" onClick={() => navigate("/")}>
                         Annuler
