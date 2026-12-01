@@ -68,6 +68,24 @@ public class AuthException extends RuntimeException {
                 "L'objet auquel joindre le fichier est introuvable.");
     }
 
+    public static AuthException canalIntrouvable() {
+        return new AuthException(
+                "CANAL_INTROUVABLE",
+                "Canal de réception introuvable ou désactivé.");
+    }
+
+    public static AuthException personneIntrouvable() {
+        return new AuthException(
+                "PERSONNE_INTROUVABLE",
+                "Demandeur introuvable.");
+    }
+
+    public static AuthException permissionRefusee() {
+        return new AuthException(
+                "PERMISSION_REFUSEE",
+                "Vous n'avez pas la permission d'effectuer cette action.");
+    }
+
     public String getCode() {
         return code;
     }
