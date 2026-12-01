@@ -1,0 +1,115 @@
+.signalement-page {
+    width: min(100%, 58rem);
+    margin: 0 auto;
+}
+
+.signalement-entete {
+    margin-bottom: 1.25rem;
+}
+
+.signalement-entete h1 {
+    margin-bottom: 0.4rem;
+    color: #172554;
+}
+
+.signalement-entete p {
+    margin: 0;
+    color: #475569;
+}
+
+.signalement-info {
+    margin: 0 0 1.25rem;
+    padding: 0.75rem 1rem;
+    border-left: 4px solid #2563eb;
+    border-radius: 0.25rem;
+    background: #eff6ff;
+    color: #1e3a8a;
+}
+
+.signalement-form > .form {
+    display: grid;
+    gap: 1.25rem;
+    width: 100%;
+    max-width: none;
+}
+
+.signalement-form .form-section,
+.signalement-fichiers {
+    padding: 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.5rem;
+    background: #fff;
+}
+
+.signalement-form .form-section legend,
+.signalement-fichiers h2 {
+    color: #172554;
+    font-weight: 600;
+}
+
+.signalement-fichiers h2 {
+    margin: 0 0 1rem;
+    font-size: 1rem;
+}
+
+.signalement-grille {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+.signalement-annuler {
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid #94a3b8;
+    border-radius: 0.35rem;
+    background: #fff;
+    color: #1e293b;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.signalement-form .form-bouton,
+.signalement-annuler {
+    width: 100%;
+}
+
+@media (min-width: 640px) {
+    .signalement-form > .form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .signalement-form .form-section,
+    .signalement-fichiers,
+    .signalement-form .form-erreur {
+        grid-column: 1 / -1;
+    }
+
+    .signalement-form .form-section,
+    .signalement-fichiers {
+        padding: 1.25rem;
+    }
+
+    .signalement-grille {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .signalement-form .form-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .signalement-form .form-bouton,
+    .signalement-annuler {
+        width: auto;
+        padding: 0 1.5rem;
+    }
+
+    .signalement-annuler {
+        justify-self: end;
+    }
+
+    .signalement-form .form-bouton {
+        justify-self: start;
+    }
+}

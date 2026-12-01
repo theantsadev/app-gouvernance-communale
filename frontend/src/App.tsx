@@ -9,6 +9,7 @@ import UtilisateurForm from './pages/modules/socle/UtilisateurForm'
 import UtilisateurList from './pages/modules/socle/UtilisateurList'
 import AgentList from './pages/modules/socle/AgentList'
 import AgentForm from './pages/modules/socle/AgentForm'
+import SignalementForm from './pages/modules/signalement/SignalementForm'
 
 export default function App() {
   return (
@@ -28,6 +29,7 @@ export default function App() {
         <Route path="agents" element={<AgentList />} />
         <Route path="agents/creer" element={<AgentForm />} />
         <Route path="agents/:idAgent/modifier" element={<AgentForm />} />
+        <Route path="signalements/creer" element={<SignalementForm />} />
       </Route>
 
       {/* "*" pour indiquer une route inconnue */}
