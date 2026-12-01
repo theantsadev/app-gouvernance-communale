@@ -24,6 +24,13 @@ actif et réinitialiser son mot de passe. Le mot de passe temporaire est affich�
 une seule fois après la réinitialisation. Voir le
 [`manuel utilisateur`](./docs/manuel-utilisateur.md) pour les étapes détaillées.
 
+## Signalements
+
+La page `/signalements/creer` prépare la saisie d'un signalement (SIG-001) à
+partir des maquettes. Cette première étape couvre uniquement l'affichage :
+l'enregistrement est désactivé jusqu'à l'intégration des règles métier et de
+l'API. Les listes de FKT et services utilisent les référentiels existants.
+
 ## Pré-requis
 
 - Java 17

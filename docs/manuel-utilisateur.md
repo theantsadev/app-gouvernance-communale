@@ -26,3 +26,13 @@ désactiver son propre compte.
 
 > La restriction de ces opérations par rôle ou permission doit être ajoutée
 > avant d'exposer cette page à des utilisateurs non-administrateurs.
+
+## Enregistrer un signalement
+
+L'écran **Gestion des signalements → Créer un signalement** est en cours de
+réalisation. Il présente les champs du demandeur, la description, la
+localisation administrative, les dates et les pièces jointes. Les référentiels
+de FKT et de service sont chargés depuis l'application.
+
+À ce stade, le bouton **Enregistrer le signalement** est désactivé : aucune
+donnée saisie sur cet écran n'est enregistrée.
