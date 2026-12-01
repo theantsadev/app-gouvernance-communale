@@ -95,5 +95,7 @@ INSERT INTO ROLE_PERMISSION (id_role, id_permission) VALUES
 -- Statuts. id_statut = type_objet + '_' + code. modifiable = faux : l'objet est verrouille.
 
 INSERT INTO CANAL (id_canal, libelle) VALUES
-   ('LETTRE', 'Lettre');
+   ('LETTRE', 'Lettre'),
+   ('APPEL', 'Appel'),
+   ('CONSTAT', 'Constat');
 -- =====================================================================
