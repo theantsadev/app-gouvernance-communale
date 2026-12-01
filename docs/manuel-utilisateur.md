@@ -32,7 +32,8 @@ désactiver son propre compte.
 L'écran **Gestion des signalements → Créer un signalement** est en cours de
 réalisation. Il présente les champs du demandeur, la description, la
 localisation administrative, les dates et les pièces jointes. Les référentiels
-de FKT et de service sont chargés depuis l'application.
+de FKT et de service sont chargés depuis l'application. La validation métier
+est préparée, mais le schéma et les routes de l'API ne sont pas encore intégrés.
 
 À ce stade, le bouton **Enregistrer le signalement** est désactivé : aucune
 donnée saisie sur cet écran n'est enregistrée.

@@ -27,9 +27,9 @@ une seule fois après la réinitialisation. Voir le
 ## Signalements
 
 La page `/signalements/creer` prépare la saisie d'un signalement (SIG-001) à
-partir des maquettes. Cette première étape couvre uniquement l'affichage :
-l'enregistrement est désactivé jusqu'à l'intégration des règles métier et de
-l'API. Les listes de FKT et services utilisent les référentiels existants.
+partir des maquettes. L'affichage et la couche métier de création sont en place;
+l'enregistrement reste désactivé jusqu'à l'intégration du schéma SQL et des
+routes API. Les listes de FKT et services utilisent les référentiels existants.
 
 ## Pré-requis
 
