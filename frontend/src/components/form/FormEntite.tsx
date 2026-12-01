@@ -1,4 +1,5 @@
 // components/form/FormEntite.tsx
+import type { ReactNode } from "react";
 import { useFormulaire } from "../../hooks/useFormulaire";
 import { useOptions } from "../../hooks/useOptions";
 import type { EntiteMeta } from "../../types/entiteMeta";
@@ -11,11 +12,12 @@ type FormEntiteProps<T extends Record<string, string>> = {
     envoyer: (saisie: T) => Promise<void>;
     libelleBouton: string;
     libelleBoutonEnCours: string;
-    valeursDepart?: Partial<T>;   // valeurs préremplies (modification) ; absent = champs vides
+    valeursDepart?: Partial<T>;
+    children?: ReactNode;   // valeurs préremplies (modification) ; absent = champs vides
 };
 
 const FormEntite = <T extends Record<string, string>>({
-    meta, envoyer, libelleBouton, libelleBoutonEnCours, valeursDepart,
+    meta, envoyer, libelleBouton, libelleBoutonEnCours, valeursDepart, children
 }: FormEntiteProps<T>) => {
     const { options } = useOptions(meta);
     const formulaire = useFormulaire({ ...valeursInitiales(meta), ...valeursDepart }, envoyer);
@@ -23,6 +25,7 @@ const FormEntite = <T extends Record<string, string>>({
     return (
         <Form formulaire={formulaire} libelleBouton={libelleBouton} libelleBoutonEnCours={libelleBoutonEnCours}>
             <FormChamps sections={construireSections(meta, options)} />
+            {children}
         </Form>
     );
 };
