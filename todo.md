@@ -134,7 +134,7 @@
 | SYS025 | Développement | Socle commun | pieceJointeApi | Création du type PieceJointeResponse et de pieceJointeApi (mêmes noms de fonctions que le back) | Intégration | ETU003327 | 15 | 0 | 15 | 0,00% |
 | SYS026 | Développement | Socle commun | PiecesJointes | Appel de la liste, de l'ajout, du téléchargement et du retrait depuis PiecesJointes | Intégration | ETU003327 | 20 | 0 | 20 | 0,00% |
 | SYS027 | Développement | Socle commun | FormEntite | Ajout de la propriété children à FormEntite (champ fichier dans un formulaire de création) | Affichage | ETU003327 | 5 | 0 | 5 | 0,00% |
-| 14 | Développement | Signalements et interventions | SignalementForm | Enregistrement d'un signalement avec numéro d'arrivée automatique (SIG-001) | Affichage, Métier, Base | ETU003327 | 960 | 0 | 960 | 0,00% |
+| 14 | Développement | Signalements et interventions | SignalementForm | Enregistrement d'un signalement avec numéro d'arrivée automatique (SIG-001) | Affichage, Métier, Base, Intégration | ETU003327 | 960 | 0 | 0 | 100,00% |
 | 15 | Développement | Signalements et interventions |  | Visa du chef FKT (SIG-002) |  | ETU003327 | 240 | 0 | 240 | 0,00% |
 | 16 | Développement | Signalements et interventions |  | Qualification et priorisation du signalement (SIG-003) |  | ETU003327 | 480 | 0 | 480 | 0,00% |
 | 17 | Développement | Signalements et interventions |  | Établissement du devis (SIG-013) |  | ETU003327 | 720 | 0 | 720 | 0,00% |

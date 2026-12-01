@@ -26,11 +26,11 @@ une seule fois après la réinitialisation. Voir le
 
 ## Signalements
 
-La page `/signalements/creer` prépare la saisie d'un signalement (SIG-001) à
-partir des maquettes. L'affichage, la couche métier de création et les
-évolutions SQL sont en place; l'enregistrement reste désactivé jusqu'à
-l'intégration des routes API. Les listes de FKT et services utilisent les
-référentiels existants.
+La page `/signalements/creer` permet d'enregistrer un signalement (SIG-001) :
+elle attribue un numéro d'arrivée, associe les demandeurs et enregistre les
+pièces jointes avec l'API commune. Elle utilise les référentiels existants pour
+les canaux, les FKT et les services. Pour une base déjà créée, appliquer la
+migration `sql/evolutions/2026-12-01_sig001_auteur_et_canaux.sql`.
 
 ## Pré-requis
 
