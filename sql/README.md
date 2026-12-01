@@ -43,6 +43,11 @@ psql -v ON_ERROR_STOP=1 -d gouvernance_communale -f sql/evolutions/2026-11-12_aj
 La migration de `SESSION_AUTHENTIFICATION` est idempotente : elle ne recrée
 pas la table lorsque le schéma initial la contient déjà.
 
+La migration `2026-12-01_sig001_auteur_et_canaux.sql` récupère l'auteur des
+signalements existants depuis `HISTORIQUE_ACTION`. Elle s'arrête explicitement
+si un signalement n'a pas d'action historique permettant de retrouver son
+auteur; attribuez alors un utilisateur avant de la relancer.
+
 Depuis une session `psql`, utiliser un chemin absolu entre guillemets :
 
 ```text
