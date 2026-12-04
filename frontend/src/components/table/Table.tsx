@@ -6,7 +6,7 @@ import Thead from "./Thead";
 type TableProps<T> = {
     colonnes: Colonne<T>[];
     lignes: T[];
-    obtenirCle: (ligne: T) => string;
+    obtenirCle: (ligne: T,index: number|null) => string;
     messageVide?: string;
 };
 

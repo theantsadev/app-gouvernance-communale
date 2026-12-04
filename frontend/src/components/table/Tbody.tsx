@@ -5,7 +5,7 @@ import Trow from "./Trow";
 type TbodyProps<T> = {
     colonnes: Colonne<T>[];
     lignes: T[];
-    obtenirCle: (ligne: T) => string;
+    obtenirCle: (ligne: T, index: number | null) => string;
     messageVide: string;
 };
 
@@ -23,8 +23,8 @@ const Tbody = <T,>({ colonnes, lignes, obtenirCle, messageVide }: TbodyProps<T>)
 
     return (
         <tbody>
-            {lignes.map((ligne) => (
-                <Trow key={obtenirCle(ligne)} colonnes={colonnes} ligne={ligne} />
+            {lignes.map((ligne, index) => (
+                <Trow key={obtenirCle(ligne, index)} colonnes={colonnes} ligne={ligne} index={index} />
             ))}
         </tbody>
     );
