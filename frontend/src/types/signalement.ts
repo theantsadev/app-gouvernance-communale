@@ -1,22 +1,16 @@
 export type PersonneResponse = {
     idPersonne: string;
     nom: string;
-    prenom: string | null;
-    telephone: string | null;
+    prenom: string;
+    telephone?: string;
 };
 
 export type DemandeurRequest =
-    | {
-        idPersonne: string;
-        nom?: string;
-        prenom?: string | null;
-        telephone?: string | null;
-    }
-    | {
-        idPersonne: null;
+    {
+        idPersonne?: string;
         nom: string;
-        prenom: string | null;
-        telephone: string | null;
+        prenom: string;
+        telephone?: string;
     };
 
 export type SignalementRequest = {
