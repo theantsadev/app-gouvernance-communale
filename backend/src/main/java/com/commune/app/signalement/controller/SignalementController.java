@@ -27,14 +27,12 @@ public class SignalementController {
     }
 
     @GetMapping("/personnes")
-    @PreAuthorize("hasAuthority('voir:coordonnees_personne')")
     public ResponseEntity<List<PersonneResponse>> rechercherPersonnes(
             @RequestParam String recherche) {
         return ResponseEntity.ok(signalementService.rechercherPersonnes(recherche));
     }
 
     @PostMapping
-    @PreAuthorize("hasAuthority('creer:signalement')")
     public ResponseEntity<SignalementResponse> creerSignalement(
             @RequestBody SignalementRequest requete,
             @AuthenticationPrincipal CustomUserDetails utilisateur) {

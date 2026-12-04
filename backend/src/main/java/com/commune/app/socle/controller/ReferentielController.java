@@ -35,7 +35,6 @@ public class ReferentielController {
 
     // Intégration : exposition des canaux actifs.
     @GetMapping("/canal")
-    @PreAuthorize("hasAuthority('voir:signalement')")
     public ResponseEntity<List<OptionResponse>> listerCanaux() {
         return ResponseEntity.ok(referentielService.listerCanaux());
     }

@@ -66,7 +66,8 @@ public class ReferentielService {
                         "idService"));
     }
 
-    // Métier : recherche un FKT actif (facultatif, null si aucun FKT n'est demandé).
+    // Métier : recherche un FKT actif (facultatif, null si aucun FKT n'est
+    // demandé).
     public Fkt findFktActifOuNull(String idFkt) {
         if (idFkt == null) {
             return null;
