@@ -6,6 +6,7 @@ import com.commune.app.socle.service.ReferentielService;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -30,5 +31,11 @@ public class ReferentielController {
     @GetMapping("/fkt")
     public ResponseEntity<List<OptionResponse>> listerFkt() {
         return ResponseEntity.ok(referentielService.listerFkt());
+    }
+
+    // Intégration : exposition des canaux actifs.
+    @GetMapping("/canal")
+    public ResponseEntity<List<OptionResponse>> listerCanaux() {
+        return ResponseEntity.ok(referentielService.listerCanaux());
     }
 }

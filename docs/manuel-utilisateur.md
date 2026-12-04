@@ -26,3 +26,19 @@ désactiver son propre compte.
 
 > La restriction de ces opérations par rôle ou permission doit être ajoutée
 > avant d'exposer cette page à des utilisateurs non-administrateurs.
+
+## Enregistrer un signalement
+
+1. Ouvrez **Gestion des signalements → Créer un signalement**.
+2. Facultativement, recherchez un demandeur existant par nom ou téléphone, ou
+   ajoutez une nouvelle personne. Vous pouvez ajouter plusieurs demandeurs.
+3. Renseignez le canal de réception, la description, le FKT, le service chargé
+   du traitement et la date de réception. L'objet, le quartier, le lot et la
+   date de la lettre sont facultatifs.
+4. Facultativement, joignez le scan de la lettre et une ou plusieurs photos.
+5. Sélectionnez **Enregistrer le signalement**. Après validation, l'écran
+   confirme l'enregistrement et affiche le numéro d'arrivée attribué.
+
+Si une pièce jointe échoue après l'enregistrement, l'écran affiche les fichiers
+concernés : le signalement lui-même reste enregistré et ne doit pas être soumis
+une seconde fois.

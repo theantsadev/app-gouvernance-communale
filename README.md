@@ -24,6 +24,14 @@ actif et réinitialiser son mot de passe. Le mot de passe temporaire est affich�
 une seule fois après la réinitialisation. Voir le
 [`manuel utilisateur`](./docs/manuel-utilisateur.md) pour les étapes détaillées.
 
+## Signalements
+
+La page `/signalements/creer` permet d'enregistrer un signalement (SIG-001) :
+elle attribue un numéro d'arrivée, associe les demandeurs et enregistre les
+pièces jointes avec l'API commune. Elle utilise les référentiels existants pour
+les canaux, les FKT et les services. Pour une base déjà créée, appliquer la
+migration `sql/evolutions/2026-12-01_sig001_auteur_et_canaux.sql`.
+
 ## Pré-requis
 
 - Java 17

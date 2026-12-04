@@ -21,7 +21,7 @@ export type Formulaire<T extends Record<string, string>> = {
 
 export type TypeChamp =
     | "text" | "email" | "password" | "tel" | "select"
-    | "date" | "datetime-local" | "number" | "checkbox" | "textarea";
+    | "date" | "datetime-local" | "number" | "checkbox" | "textarea" | "hidden";
 
 export type ChampConfig<T extends Record<string, string>> = {
     field: keyof T & string;

@@ -13,17 +13,27 @@ type FormEntiteProps<T extends Record<string, string>> = {
     libelleBouton: string;
     libelleBoutonEnCours: string;
     valeursDepart?: Partial<T>;
+    avantChamps?: ReactNode;
     children?: ReactNode;   // valeurs préremplies (modification) ; absent = champs vides
+    soumissionDesactivee?: boolean;
 };
 
 const FormEntite = <T extends Record<string, string>>({
-    meta, envoyer, libelleBouton, libelleBoutonEnCours, valeursDepart, children
+    meta, envoyer, libelleBouton, libelleBoutonEnCours, valeursDepart, avantChamps, children,
+    soumissionDesactivee = false
 }: FormEntiteProps<T>) => {
-    const { options } = useOptions(meta);
+    const { options, erreur } = useOptions(meta);
     const formulaire = useFormulaire({ ...valeursInitiales(meta), ...valeursDepart }, envoyer);
 
     return (
-        <Form formulaire={formulaire} libelleBouton={libelleBouton} libelleBoutonEnCours={libelleBoutonEnCours}>
+        <Form
+            formulaire={formulaire}
+            libelleBouton={libelleBouton}
+            libelleBoutonEnCours={libelleBoutonEnCours}
+            soumissionDesactivee={soumissionDesactivee}
+        >
+            {erreur && <p className="form-erreur" role="alert">{erreur.message}</p>}
+            {avantChamps}
             <FormChamps sections={construireSections(meta, options)} />
             {children}
         </Form>

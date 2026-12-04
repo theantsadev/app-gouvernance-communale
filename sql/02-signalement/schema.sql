@@ -24,7 +24,10 @@ CREATE TABLE SIGNALEMENT (
    id_service          VARCHAR(20) NOT NULL REFERENCES SERVICE(id_service),   -- service qui traite
    id_urgence          VARCHAR(20) REFERENCES URGENCE(id_urgence),            -- remplis à la qualification
    id_type_signalement VARCHAR(20) REFERENCES TYPE_SIGNALEMENT(id_type_signalement),
-   id_canal            VARCHAR(20) NOT NULL REFERENCES CANAL(id_canal)
+   id_canal            VARCHAR(20) NOT NULL REFERENCES CANAL(id_canal),
+   id_utilisateur      VARCHAR(20) NOT NULL,
+   CONSTRAINT fk_signalement_utilisateur
+      FOREIGN KEY (id_utilisateur) REFERENCES UTILISATEUR(id_utilisateur)
 );
 
 CREATE TABLE SIGNALEMENT_PERSONNE (

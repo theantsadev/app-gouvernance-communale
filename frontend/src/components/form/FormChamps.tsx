@@ -31,6 +31,7 @@ const composants: Record<TypeChamp, ComponentType<any>> = {
     select: Select,
     checkbox: Checkbox,
     textarea: Textarea,
+    hidden : Input
 };
 
 const FormChamps = <T extends Record<string, string>>({ sections }: { sections: SectionConfig<T>[] }) => {

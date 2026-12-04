@@ -9,10 +9,11 @@ type FormProps<T extends Record<string, string>> = {
     libelleBouton: string;
     libelleBoutonEnCours: string;
     children: ReactNode;                   // les sections et leurs champs
+    soumissionDesactivee?: boolean;
 };
 
 const Form = <T extends Record<string, string>>({
-    formulaire, libelleBouton, libelleBoutonEnCours, children,
+    formulaire, libelleBouton, libelleBoutonEnCours, children, soumissionDesactivee = false,
 }: FormProps<T>) => {
     const { champs, erreur, envoiEnCours, modifierChamp, soumettre } = formulaire;
     const contexte: FormulaireContexte = {
@@ -23,13 +24,16 @@ const Form = <T extends Record<string, string>>({
 
     return (
         <FormContext value={contexte}>
-            <form className="form" onSubmit={soumettre}>
+            <form
+                className="form"
+                onSubmit={soumissionDesactivee ? (event) => event.preventDefault() : soumettre}
+            >
                 {/* Erreur générale : celle qui n'est liée à aucun champ */}
                 {erreur && !erreur.champ && <p className="form-erreur" role="alert">{erreur.message}</p>}
 
                 {children}
 
-                <button className="form-bouton" type="submit" disabled={envoiEnCours}>
+                <button className="form-bouton" type="submit" disabled={envoiEnCours || soumissionDesactivee}>
                     {envoiEnCours ? libelleBoutonEnCours : libelleBouton}
                 </button>
             </form>

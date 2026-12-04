@@ -11,6 +11,7 @@
 
 CREATE INDEX idx_signalement_similaire ON SIGNALEMENT (id_fkt, lot, date_reception);   -- alerte « signalement similaire »
 CREATE INDEX idx_signalement_service   ON SIGNALEMENT (id_service, id_statut);          -- périmètre du chef de service
+CREATE INDEX idx_signalement_auteur    ON SIGNALEMENT (id_utilisateur);
 CREATE INDEX idx_signalement_reception ON SIGNALEMENT (date_reception);
 CREATE INDEX idx_signalement_point     ON SIGNALEMENT USING GIST (point);
 CREATE INDEX idx_fkt_geom              ON FKT USING GIST (geom);

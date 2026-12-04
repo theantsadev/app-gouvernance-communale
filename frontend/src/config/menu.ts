@@ -23,6 +23,13 @@ export const menuPrincipal: ElementMenu[] = [
             { libelle: "Créer un agent", chemin: "/agents/creer" },
         ],
     },
+
+    {
+        libelle: "Gestion des signalements",
+        enfants: [
+            { libelle: "Créer un signalement", chemin: "/signalements/creer" },
+        ],
+    },
 ];
 
 // Vrai si l'élément ou l'un de ses descendants correspond à l'adresse courante
