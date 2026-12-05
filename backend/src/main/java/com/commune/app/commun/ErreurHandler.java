@@ -18,7 +18,7 @@ public class ErreurHandler {
                     "PIECE_JOINTE_INTROUVABLE", "OBJET_INTROUVABLE",
                     "CANAL_INTROUVABLE", "PERSONNE_INTROUVABLE" ->
                 404;
-            case "COMPTE_DEJA_DESACTIVE", "AGENT_DEJA_DESACTIVE" -> 409;
+            case "COMPTE_DEJA_DESACTIVE", "AGENT_DEJA_DESACTIVE", "VISA_DEJA_ENREGISTRE" -> 409;
             default -> 401;
         };
         return ResponseEntity.status(statut)
