@@ -1,3 +1,5 @@
+import type { PointGeographique } from "./point";
+
 export type PersonneResponse = {
     idPersonne: string;
     nom: string;
@@ -24,6 +26,7 @@ export type SignalementRequest = {
     idService: string;
     idCanal: string;
     demandeurs: DemandeurRequest[];
+    point: PointGeographique | null;
 };
 
 export type SignalementResponse = {
@@ -44,9 +47,16 @@ export type SignalementResponse = {
     demandeurs: PersonneResponse[];
     libelleStatut: string;
     modifiable: boolean;
+    libelleFkt: string;
+    libelleService: string;
+    libelleCanal: string;
     idTypeSignalement: string | null;
+    libelleTypeSignalement: string | null;
     idUrgence: string | null;
+    libelleUrgence: string | null;
     idRisques: string[];
+    libellesRisques: string[];
+    point: PointGeographique | null;
 };
 
 

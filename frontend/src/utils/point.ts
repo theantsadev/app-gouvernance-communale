@@ -1,15 +1,12 @@
 import type { PointGeographique } from "../types/point";
 
+// Intégration : convertit une valeur de formulaire en chaîne latitude,longitude.
+export const pointVersTexte = (point: PointGeographique | null): string =>
+    point ? `${point.latitude.toFixed(6)},${point.longitude.toFixed(6)}` : "";
+
 export const texteVersPoint = (texte: string): PointGeographique | null => {
-    const coordonnees = texte.split(",");
-    if (coordonnees.length !== 2 || coordonnees.some((coordonnee) => coordonnee.trim() === "")) return null;
-
-    const latitude = Number(coordonnees[0]);
-    const longitude = Number(coordonnees[1]);
-    if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return null;
-
-    return { latitude, longitude };
+    const parties = texte.split(",");
+    if (parties.length !== 2) return null;
+    const [latitude, longitude] = parties.map(Number);
+    return Number.isFinite(latitude) && Number.isFinite(longitude) ? { latitude, longitude } : null;
 };
-
-export const pointVersTexte = (point: PointGeographique): string =>
-    `${point.latitude},${point.longitude}`;

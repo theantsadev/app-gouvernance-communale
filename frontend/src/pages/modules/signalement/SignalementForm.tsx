@@ -8,6 +8,7 @@ import { creerSignalement } from "../../../services/signalementApi";
 import type { EntiteMeta } from "../../../types/entiteMeta";
 import type { DemandeurRequest, SignalementRequest, SignalementResponse } from "../../../types/signalement";
 import { versOptionsSelect } from "../../../utils/entiteMeta";
+import { texteVersPoint } from "../../../utils/point";
 import DemandeursSelection from "./DemandeursSelection";
 import "../../../assets/css/signalement-style.css";
 
@@ -94,6 +95,7 @@ const versSignalementRequest = (
     idService: saisie.idService,
     idCanal: saisie.idCanal,
     demandeurs,
+    point: texteVersPoint(saisie.point),
 });
 
 type CreationTerminee = {
