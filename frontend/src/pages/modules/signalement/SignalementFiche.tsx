@@ -1,0 +1,123 @@
+import { Link, useLocation, useParams } from "react-router";
+import Carte from "../../../components/carte/Carte";
+import Fiche from "../../../components/fiche/Fiche";
+import PiecesJointes from "../../../components/pieceJointe/PiecesJointes";
+import { useChargement } from "../../../hooks/useChargement";
+import { listerVisas } from "../../../services/visaApi";
+import { consulterSignalement } from "../../../services/signalementApi";
+import type { SignalementResponse } from "../../../types/signalement";
+import type { VisaResponse } from "../../../types/visa";
+import type { SectionFiche } from "../../../types/fiche";
+import { formaterDate, formaterDateHeure } from "../../../utils/date";
+
+const sectionsSignalement = (visaFkt: VisaResponse | undefined): SectionFiche<SignalementResponse>[] => [
+    {
+        titre: "Réception",
+        champs: [
+            { cle: "idSignalement", libelle: "Numéro d'arrivée" },
+            { cle: "libelleStatut", libelle: "Statut" },
+            { cle: "dateReception", libelle: "Date de réception", afficher: (s) => formaterDate(s.dateReception) },
+            { cle: "dateLettre", libelle: "Date de la lettre", afficher: (s) => s.dateLettre ? formaterDate(s.dateLettre) : null },
+            { cle: "libelleCanal", libelle: "Canal" },
+            { cle: "dateCreation", libelle: "Enregistré le", afficher: (s) => formaterDateHeure(s.dateCreation) },
+        ],
+    },
+    {
+        titre: "Demande",
+        champs: [
+            { cle: "objet", libelle: "Objet" },
+            { cle: "description", libelle: "Description" },
+            {
+                cle: "demandeurs",
+                libelle: "Demandeurs",
+                afficher: (s) => s.demandeurs.length === 0 ? null : (
+                    <ul>
+                        {s.demandeurs.map((demandeur) => (
+                            <li key={demandeur.idPersonne}>
+                                {demandeur.prenom} {demandeur.nom}
+                                {demandeur.telephone ? ` — ${demandeur.telephone}` : ""}
+                            </li>
+                        ))}
+                    </ul>
+                ),
+            },
+        ],
+    },
+    {
+        titre: "Localisation",
+        champs: [
+            { cle: "libelleFkt", libelle: "Fokontany" },
+            { cle: "quartier", libelle: "Quartier" },
+            { cle: "lot", libelle: "Lot" },
+            { cle: "point", libelle: "Point", afficher: (s) => s.point ? <Carte point={s.point} hauteur="16rem" /> : null },
+        ],
+    },
+    {
+        titre: "Traitement",
+        champs: [
+            { cle: "libelleService", libelle: "Service" },
+            { cle: "libelleTypeSignalement", libelle: "Type de signalement" },
+            { cle: "libelleUrgence", libelle: "Urgence" },
+            { cle: "libellesRisques", libelle: "Risques", afficher: (s) => s.libellesRisques.length > 0 ? s.libellesRisques.join(", ") : null },
+            {
+                cle: "visaFkt",
+                libelle: "Visa du chef FKT",
+                afficher: () => visaFkt
+                    ? `${visaFkt.signataireNom}${visaFkt.signataireFonction ? `, ${visaFkt.signataireFonction}` : ""} — ${formaterDateHeure(visaFkt.dateVisa)} (${visaFkt.mode === "PAPIER" ? "papier" : "électronique"})`
+                    : "Non visé",
+            },
+        ],
+    },
+];
+
+type ChargementFicheProps = {
+    idSignalement: string;
+};
+
+const ChargementFiche = ({ idSignalement }: ChargementFicheProps) => {
+    const { donnees: signalement, chargement, erreur } = useChargement(
+        () => consulterSignalement(idSignalement), null, [idSignalement]);
+    const { donnees: visas, chargement: chargementVisas, erreur: erreurVisas } =
+        useChargement<VisaResponse[]>(() => listerVisas("SIGNALEMENT", idSignalement), []);
+    const location = useLocation();
+    const avertissement = location.state?.avertissement;
+    const erreurChargement = erreur ?? erreurVisas;
+
+    if (erreurChargement) return <p role="alert">{erreurChargement.message}</p>;
+    if (chargement || chargementVisas || !signalement) return <p>Chargement...</p>;
+
+    const visaFkt = visas.find((visa) => visa.typeVisa === "VISA_FKT");
+    const actions = signalement.modifiable && (
+        <>
+            {!visaFkt && <Link className="btn" to={`/signalements/${idSignalement}/viser-fkt`}>Viser FKT</Link>}
+            <Link className="btn" to={`/signalements/${idSignalement}/qualifier`}>
+                {signalement.idTypeSignalement !== null ? "Requalifier" : "Qualifier"}
+            </Link>
+        </>
+    );
+
+    return (
+        <>
+            {avertissement && <p role="status">{avertissement}</p>}
+            <Fiche
+                titre={`Signalement ${signalement.idSignalement}`}
+                donnees={signalement}
+                sections={sectionsSignalement(visaFkt)}
+                actions={actions}
+            />
+            <PiecesJointes
+                typeObjet="SIGNALEMENT"
+                idObjet={signalement.idSignalement}
+                categorie="Scan de lettre"
+            />
+        </>
+    );
+};
+
+const SignalementFiche = () => {
+    const { idSignalement } = useParams();
+    if (!idSignalement) return <p role="alert">Signalement introuvable.</p>;
+    return <ChargementFiche key={idSignalement} idSignalement={idSignalement} />;
+};
+
+export default SignalementFiche;
