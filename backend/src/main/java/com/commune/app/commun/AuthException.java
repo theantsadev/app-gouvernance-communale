@@ -86,6 +86,12 @@ public class AuthException extends RuntimeException {
                 "Vous n'avez pas la permission d'effectuer cette action.");
     }
 
+    public static AuthException visaDejaEnregistre() {
+        return new AuthException(
+                "VISA_DEJA_ENREGISTRE",
+                "Ce visa a déjà été enregistré.");
+    }
+
     public String getCode() {
         return code;
     }
