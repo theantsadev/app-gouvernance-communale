@@ -104,6 +104,14 @@ public class AuthException extends RuntimeException {
                 "Cet objet ne peut plus être modifié : son statut est « " + libelleStatut + " ».");
     }
 
+    public static AuthException statutIncompatible(String message) {
+        return new AuthException("STATUT_INCOMPATIBLE", message);
+    }
+
+    public static AuthException devisIntrouvable() {
+        return new AuthException("DEVIS_INTROUVABLE", "Devis introuvable.");
+    }
+
     public String getCode() {
         return code;
     }

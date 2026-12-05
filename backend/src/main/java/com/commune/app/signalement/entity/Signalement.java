@@ -191,4 +191,10 @@ public class Signalement {
     public Set<String> getIdRisques() {
         return Collections.unmodifiableSet(idRisques);
     }
+
+    // Métier : change le statut et date la modification.
+    public void changerStatut(String idStatut, LocalDateTime maintenant) {
+        this.idStatut = idStatut;
+        this.dateModification = maintenant;
+    }
 }
