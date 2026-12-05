@@ -31,6 +31,9 @@ elle attribue un numéro d'arrivée, associe les demandeurs et enregistre les
 pièces jointes avec l'API commune. Elle utilise les référentiels existants pour
 les canaux, les FKT et les services. Pour une base déjà créée, appliquer la
 migration `sql/evolutions/2026-12-01_sig001_auteur_et_canaux.sql`.
+Pour tester la qualification, charger manuellement les données d'exemple des
+types, urgences et risques avec `sql/01-socle/donnees-test.sql`. Ce script n'est
+pas exécuté par l'orchestrateur de la base.
 
 ## Pré-requis
 
