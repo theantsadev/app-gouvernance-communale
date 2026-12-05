@@ -42,3 +42,11 @@ désactiver son propre compte.
 Si une pièce jointe échoue après l'enregistrement, l'écran affiche les fichiers
 concernés : le signalement lui-même reste enregistré et ne doit pas être soumis
 une seconde fois.
+
+## Qualifier un signalement
+
+Depuis la fiche d'un signalement modifiable, sélectionnez **Qualifier** pour
+choisir le type correspondant au service, le niveau d'urgence et les risques.
+Les choix proposés proviennent des référentiels configurés pour le service.
+Dans une base de test, des valeurs d'exemple peuvent être chargées par
+l'administrateur avant les essais.

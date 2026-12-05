@@ -48,6 +48,17 @@ signalements existants depuis `HISTORIQUE_ACTION`. Elle s'arrête explicitement
 si un signalement n'a pas d'action historique permettant de retrouver son
 auteur; attribuez alors un utilisateur avant de la relancer.
 
+## Données de test des signalements
+
+Après l'initialisation de la base, les données de test des types de signalement,
+des urgences et des risques peuvent être ajoutées manuellement :
+
+```text
+psql -v ON_ERROR_STOP=1 -d gouvernance_communale -f sql/01-socle/donnees-test.sql
+```
+
+Ce fichier n'est pas exécuté par `gouvernance_communale.sql`.
+
 Depuis une session `psql`, utiliser un chemin absolu entre guillemets :
 
 ```text
