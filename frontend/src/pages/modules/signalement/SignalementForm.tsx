@@ -8,6 +8,7 @@ import { creerSignalement } from "../../../services/signalementApi";
 import type { EntiteMeta } from "../../../types/entiteMeta";
 import type { DemandeurRequest, SignalementRequest, SignalementResponse } from "../../../types/signalement";
 import { versOptionsSelect } from "../../../utils/entiteMeta";
+import { texteVersPoint } from "../../../utils/point";
 import DemandeursSelection from "./DemandeursSelection";
 import "../../../assets/css/signalement-style.css";
 
@@ -16,6 +17,7 @@ type SignalementValeurs = {
     description: string;
     quartier: string;
     lot: string;
+    point: string;
     dateLettre: string;
     dateReception: string;
     idFkt: string;
@@ -54,6 +56,7 @@ const signalementMeta: EntiteMeta<SignalementValeurs> = {
     },
     quartier: { label: "Quartier", section: "Localisation et service" },
     lot: { label: "Lot", section: "Localisation et service" },
+    point: { label: "Point", type: "point", section: "Localisation" },
     dateLettre: { label: "Date de la lettre", type: "date", section: "Dates et pièces jointes" },
     dateReception: {
         label: "Date de réception",
@@ -92,6 +95,7 @@ const versSignalementRequest = (
     idService: saisie.idService,
     idCanal: saisie.idCanal,
     demandeurs,
+    point: texteVersPoint(saisie.point),
 });
 
 type CreationTerminee = {

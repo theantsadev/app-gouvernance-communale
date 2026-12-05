@@ -23,4 +23,13 @@ public interface PersonneRepository extends JpaRepository<Personne, String> {
 
     @Query(value = "select generer_id('PER')", nativeQuery = true)
     String genererId();
+
+    // Base : demandeurs d'un signalement, triés par nom.
+    @Query(value = """
+            select p.* from PERSONNE p
+            join SIGNALEMENT_PERSONNE sp on sp.id_personne = p.id_personne
+            where sp.id_signalement = :idSignalement and sp.role = 'DEMANDEUR'
+            order by p.nom, p.prenom
+            """, nativeQuery = true)
+    List<Personne> findDemandeursDuSignalement(@Param("idSignalement") String idSignalement);
 }

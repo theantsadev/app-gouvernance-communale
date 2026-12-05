@@ -6,6 +6,7 @@ import Input from "./Input";
 import Select from "./Select";
 import Checkbox from "./Checkbox";
 import Textarea from "./TextArea";
+import ChampCarte from "./ChampCarte";
 
 
 // Props passées à tous les composants de champ
@@ -31,7 +32,8 @@ const composants: Record<TypeChamp, ComponentType<any>> = {
     select: Select,
     checkbox: Checkbox,
     textarea: Textarea,
-    hidden : Input
+    hidden : Input,
+    point: ChampCarte
 };
 
 const FormChamps = <T extends Record<string, string>>({ sections }: { sections: SectionConfig<T>[] }) => {

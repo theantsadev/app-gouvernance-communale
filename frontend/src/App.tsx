@@ -10,7 +10,9 @@ import UtilisateurList from './pages/modules/socle/UtilisateurList'
 import AgentList from './pages/modules/socle/AgentList'
 import AgentForm from './pages/modules/socle/AgentForm'
 import SignalementForm from './pages/modules/signalement/SignalementForm'
+import SignalementFiche from './pages/modules/signalement/SignalementFiche'
 import SignalementVisaFkt from './pages/modules/signalement/SignalementVisaFkt'
+import SignalementQualification from './pages/modules/signalement/SignalementQualification'
 
 export default function App() {
   return (
@@ -31,7 +33,9 @@ export default function App() {
         <Route path="agents/creer" element={<AgentForm />} />
         <Route path="agents/:idAgent/modifier" element={<AgentForm />} />
         <Route path="signalements/creer" element={<SignalementForm />} />
+        <Route path="signalements/:idSignalement" element={<SignalementFiche />} />
         <Route path="signalements/:idSignalement/viser-fkt" element={<SignalementVisaFkt />} />
+        <Route path="signalements/:idSignalement/qualifier" element={<SignalementQualification />} />
       </Route>
 
       {/* "*" pour indiquer une route inconnue */}
