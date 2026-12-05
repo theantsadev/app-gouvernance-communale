@@ -15,12 +15,12 @@ export async function creerSignalement(requete: SignalementRequest): Promise<Sig
 
 //Intégration : récupère un signalement.
 export async function consulterSignalement(idSignalement: string): Promise<SignalementResponse> {
-    return apiFetch<SignalementResponse>(`/api/signalement/signalement/${idSignalement}`);
+    return apiFetch<SignalementResponse>(`/api/signalement/${idSignalement}`);
 }
 
 //Intégration : qualifie (ou requalifie) un signalement.
 export async function qualifierSignalement(idSignalement: string, requete: QualificationRequest): Promise<void> {
-    return apiFetch<void>(`/api/signalement/signalement/${idSignalement}/qualification`, {
+    return apiFetch<void>(`/api/signalement/${idSignalement}/qualification`, {
         method: "PUT",
         body: JSON.stringify(requete),
     });
