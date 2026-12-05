@@ -136,6 +136,22 @@
 | SYS027 | Développement | Socle commun | FormEntite | Ajout de la propriété children à FormEntite (champ fichier dans un formulaire de création) | Affichage | ETU003327 | 5 | 0 | 5 | 0,00% |
 | 14 | Développement | Signalements et interventions | SignalementForm | Enregistrement d'un signalement avec numéro d'arrivée automatique (SIG-001) | Affichage, Métier, Base, Intégration | ETU003327 | 960 | 0 | 0 | 100,00% |
 | 15 | Développement | Signalements et interventions |  | Visa du chef FKT (SIG-002) |  | ETU003327 | 240 | 0 | 240 | 0,00% |
+| VIS001 | Développement | Socle commun | ChampModeEtScan | Création du composant ChampModeEtScan (mode papier ou électronique, scan obligatoire si papier), partagé avec la page de décision | Affichage | ETU003327 | 20 | 0 | 20 | 0,00% |
+| VIS002 | Développement | Socle commun | PageVisa | Création de la page généralisée PageVisa (nom et fonction du signataire, date, mode, boutons Annuler et Viser) | Affichage | ETU003327 | 25 | 0 | 25 | 0,00% |
+| VIS003 | Développement | Socle commun | date | Création de utils/date (maintenantPourInput) | Affichage | ETU003327 | 5 | 0 | 5 | 0,00% |
+| VIS004 | Développement | Socle commun | ModeSaisie | Création de ModeSaisie, TypeVisa et de la classe Temps (heure de la commune) | Métier | ETU003327 | 15 | 0 | 15 | 0,00% |
+| VIS005 | Développement | Socle commun | Visa | Création de l'entité Visa (table VISA) et ajout de VISA dans TypeObjet | Métier | ETU003327 | 10 | 0 | 10 | 0,00% |
+| VIS006 | Développement | Socle commun | VisaRequest | Création du record VisaRequest avec valider, normalisee et lecture de la date | Métier | ETU003327 | 20 | 0 | 20 | 0,00% |
+| VIS007 | Développement | Socle commun | VisaResponse | Création du record VisaResponse avec fromEntity | Métier | ETU003327 | 5 | 0 | 5 | 0,00% |
+| VIS008 | Développement | Socle commun | RegleVisa | Création de l'interface RegleVisa (conditions propres à chaque type de visa) | Métier | ETU003327 | 5 | 0 | 5 | 0,00% |
+| VIS009 | Développement | Socle commun | VisaService | Création de la fonction VisaResponse enregistrerVisa(VisaRequest requete, MultipartFile fichier, String idUtilisateur) (objet existant, visa unique, scan papier rattaché au visa, rollback en cas d'erreur) | Métier | ETU003327 | 40 | 0 | 40 | 0,00% |
+| VIS010 | Développement | Socle commun | VisaService | Création de la fonction List<VisaResponse> listerVisas(String typeObjet, String idObjet) | Métier | ETU003327 | 10 | 0 | 10 | 0,00% |
+| VIS011 | Développement | Socle commun | AuthException | Ajout de l'erreur VISA_DEJA_ENREGISTRE (AuthException + ErreurHandler) | Métier | ETU003327 | 5 | 0 | 5 | 0,00% |
+| VIS012 | Développement | Socle commun | VisaController | Exposition sous POST /api/socle/visa (multipart) et GET /api/socle/visa | Métier | ETU003327 | 15 | 0 | 15 | 0,00% |
+| VIS013 | Développement | Socle commun | VisaRepository | Création de VisaRepository (visa existant, liste par objet, genererId) | Base | ETU003327 | 10 | 0 | 10 | 0,00% |
+| VIS014 | Développement | Socle commun | visaApi | Création des types visa et saisie et de visaApi (mêmes noms de fonctions que le back) | Intégration | ETU003327 | 15 | 0 | 15 | 0,00% |
+| VIS015 | Développement | Socle commun | PageVisa | Appel de POST /api/socle/visa en multipart depuis PageVisa | Intégration | ETU003327 | 10 | 0 | 10 | 0,00% |
+| VIS016 | Développement | Signalements et interventions | SignalementVisaFkt | Création de la page SignalementVisaFkt (visa FKT d'un signalement) et de sa route | Intégration | ETU003327 | 10 | 0 | 10 | 0,00% |
 | 16 | Développement | Signalements et interventions |  | Qualification et priorisation du signalement (SIG-003) |  | ETU003327 | 480 | 0 | 480 | 0,00% |
 | 17 | Développement | Signalements et interventions |  | Établissement du devis (SIG-013) |  | ETU003327 | 720 | 0 | 720 | 0,00% |
 | 18 | Développement | Signalements et interventions |  | Validation du devis par le maire et décision de la Finance (SIG-014, SIG-015) |  | ETU003327 | 480 | 0 | 480 | 0,00% |
