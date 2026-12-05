@@ -155,6 +155,17 @@
 | VIS016 | Développement | Signalements et interventions | SignalementVisaFkt | Création de la page SignalementVisaFkt (visa FKT d'un signalement) et de sa route | Intégration | ETU003327 | 10 | 0 | 10 | 0,00% |
 | 16 | Développement | Signalements et interventions |  | Qualification et priorisation du signalement (SIG-003) |  | ETU003327 | 480 | 0 | 480 | 0,00% |
 | 17 | Développement | Signalements et interventions |  | Établissement du devis (SIG-013) |  | ETU003327 | 720 | 0 | 720 | 0,00% |
+| DVS006 | Développement | Signalements et interventions | Devis | Création des entités Devis (OneToMany cascade sur ses lignes, total calculé) et DevisLigne (montant calculé en BigDecimal) | Métier | ETU003327 | 25 | 0 | 25 | 0,00% |
+| DVS007 | Développement | Signalements et interventions | DevisRequest | Création des records DevisRequest et DevisLigneRequest (valider, normalisee, limites de montants, date) | Métier | ETU003327 | 30 | 0 | 30 | 0,00% |
+| DVS008 | Développement | Signalements et interventions | DevisResponse | Création des records DevisResponse et DevisLigneResponse avec fromEntity | Métier | ETU003327 | 10 | 0 | 10 | 0,00% |
+| DVS009 | Développement | Signalements et interventions | Signalement | Ajout de la méthode changerStatut à Signalement | Métier | ETU003327 | 5 | 0 | 5 | 0,00% |
+| DVS010 | Développement | Signalements et interventions | AuthException | Ajout des erreurs STATUT_INCOMPATIBLE et DEVIS_INTROUVABLE (AuthException + ErreurHandler) | Métier | ETU003327 | 10 | 0 | 10 | 0,00% |
+| DVS011 | Développement | Signalements et interventions | DevisService | Création de la fonction DevisResponse etablirDevis(DevisRequest requete, String idUtilisateur, String idServiceUtilisateur) (signalement verrouillé, qualifié, pas de devis en cours, version, soumis au maire, statut du signalement, historique, rollback en cas d'erreur) | Métier | ETU003327 | 50 | 0 | 50 | 0,00% |
+| DVS012 | Développement | Signalements et interventions | DevisService | Création des fonctions consulterDevis et listerDevis (périmètre du service) | Métier | ETU003327 | 20 | 0 | 20 | 0,00% |
+| DVS013 | Développement | Signalements et interventions | DevisController | Exposition sous POST /api/signalement/devis, GET /{id} et GET ?idSignalement= | Métier | ETU003327 | 15 | 0 | 15 | 0,00% |
+| DVS014 | Développement | Signalements et interventions | DevisRepository | Création de DevisRepository (dernier devis, liste par signalement, genererId DEV et DVL) | Base | ETU003327 | 15 | 0 | 15 | 0,00% |
+| DVS015 | Développement | Signalements et interventions | SignalementRepository | Ajout de findPourModification (verrou pessimiste du signalement) | Base | ETU003327 | 5 | 0 | 5 | 0,00% |
+| DVS016 | Développement | Signalements et interventions | devis | Mise à jour des types devis front (lignes, statut, modifiable) | Intégration | ETU003327 | 5 | 0 | 5 | 0,00% |
 | 18 | Développement | Signalements et interventions |  | Validation du devis par le maire et décision de la Finance (SIG-014, SIG-015) |  | ETU003327 | 480 | 0 | 480 | 0,00% |
 | 19 | Développement | Signalements et interventions |  | Ordre de mission avec numéro automatique et visa du maire (SIG-007, SIG-008) |  | ETU003327 | 720 | 0 | 720 | 0,00% |
 | 20 | Développement | Signalements et interventions |  | Planification d'une intervention et affectation des agents (SIG-009) |  | ETU003327 | 720 | 0 | 720 | 0,00% |

@@ -16,9 +16,9 @@ public class ErreurHandler {
             case "AUTH_COMPTE_DESACTIVE", "AUTO_DESACTIVATION_INTERDITE", "PERMISSION_REFUSEE" -> 403;
             case "UTILISATEUR_INTROUVABLE", "AGENT_INTROUVABLE",
                     "PIECE_JOINTE_INTROUVABLE", "OBJET_INTROUVABLE",
-                    "CANAL_INTROUVABLE", "PERSONNE_INTROUVABLE", "SIGNALEMENT_INTROUVABLE" ->
-                404;
-            case "COMPTE_DEJA_DESACTIVE", "AGENT_DEJA_DESACTIVE", "VISA_DEJA_ENREGISTRE" -> 409;
+                    "DEVIS_INTROUVABLE" -> 404;
+            case "COMPTE_DEJA_DESACTIVE", "AGENT_DEJA_DESACTIVE", "VISA_DEJA_ENREGISTRE",
+                    "OBJET_VERROUILLE", "STATUT_INCOMPATIBLE" -> 409;
             default -> 401;
         };
         return ResponseEntity.status(statut)

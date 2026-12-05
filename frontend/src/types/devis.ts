@@ -11,7 +11,15 @@ export type DevisRequest = {
     lignes: DevisLigneRequest[];
 };
 
-// Intégration : réponse à aligner avec le contrat du back.
+export type DevisLigneResponse = {
+    idDevisLigne: string;
+    designation: string;
+    unite: string;
+    quantite: number;
+    prixUnitaire: number;
+    montant: number;
+};
+
 export type DevisResponse = {
     idDevis: string;
     idSignalement: string;
@@ -20,4 +28,7 @@ export type DevisResponse = {
     dateEtablissement: string;
     idStatut: string;
     libelleStatut: string;
+    modifiable: boolean;
+    idUtilisateur: string;
+    lignes: DevisLigneResponse[];
 };
