@@ -5,7 +5,7 @@ import FormEntite from "../../../components/form/FormEntite";
 import { enregistrerVisa } from "../../../services/visaApi";
 import type { ApiError } from "../../../types/api";
 import type { ModeSaisie } from "../../../types/saisie";
-import type { TypeVisa } from "../../../types/visa";
+import type { TypeVisa } from "./../../../types/visa";
 import { maintenantPourInput } from "../../../utils/date";
 import { defEntite } from "../../../utils/entiteMeta";
 
