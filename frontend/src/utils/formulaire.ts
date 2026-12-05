@@ -19,3 +19,8 @@ export const valeurDuChamp = (champs: Record<string, string>, field: string) => 
     }
     return champs[field];
 };
+
+
+// Intégration : erreur de saisie détectée à l'écran, au même format que celles de l'API
+export const erreurChamp = (champ: string, message: string) =>
+    ({ code: "FORMULAIRE_INVALIDE", message, champ }) satisfies ApiError;

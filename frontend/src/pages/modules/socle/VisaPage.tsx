@@ -3,11 +3,11 @@ import { useNavigate } from "react-router";
 import ChampModeEtScan from "../../../components/form/ChampModeEtScan";
 import FormEntite from "../../../components/form/FormEntite";
 import { enregistrerVisa } from "../../../services/visaApi";
-import type { ApiError } from "../../../types/api";
 import type { ModeSaisie } from "../../../types/saisie";
 import type { TypeVisa } from "./../../../types/visa";
 import { maintenantPourInput } from "../../../utils/date";
 import { defEntite } from "../../../utils/entiteMeta";
+import { erreurChamp } from "../../../utils/formulaire";
 
 type PageVisaProps = {
     typeVisa: TypeVisa;          // ex. "VISA_FKT"
@@ -30,9 +30,6 @@ const visaMeta = defEntite<VisaValeurs>({
     dateVisa: { label: "Date du visa", type: "datetime-local", required: true },
 });
 
-// Intégration : erreur de saisie locale, au même format que celles de l'API
-const erreurChamp = (champ: string, message: string) =>
-    ({ code: "FORMULAIRE_INVALIDE", message, champ }) satisfies ApiError;
 
 const PageVisa = ({ typeVisa, idObjet, titre, libelleBouton, cheminRetour }: PageVisaProps) => {
     const navigate = useNavigate();

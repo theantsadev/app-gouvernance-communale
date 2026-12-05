@@ -13,6 +13,7 @@ import SignalementForm from './pages/modules/signalement/SignalementForm'
 import SignalementFiche from './pages/modules/signalement/SignalementFiche'
 import SignalementVisaFkt from './pages/modules/signalement/SignalementVisaFkt'
 import SignalementQualification from './pages/modules/signalement/SignalementQualification'
+import SignalementDevisForm from './pages/modules/signalement/SignalementDevisForm'
 
 export default function App() {
   return (
@@ -36,6 +37,7 @@ export default function App() {
         <Route path="signalements/:idSignalement" element={<SignalementFiche />} />
         <Route path="signalements/:idSignalement/viser-fkt" element={<SignalementVisaFkt />} />
         <Route path="signalements/:idSignalement/qualifier" element={<SignalementQualification />} />
+        <Route path="signalements/:idSignalement/devis/creer" element={<SignalementDevisForm />} />
       </Route>
 
       {/* "*" pour indiquer une route inconnue */}
