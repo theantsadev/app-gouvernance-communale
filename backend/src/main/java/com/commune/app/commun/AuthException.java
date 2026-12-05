@@ -92,6 +92,18 @@ public class AuthException extends RuntimeException {
                 "Ce visa a déjà été enregistré.");
     }
 
+    public static AuthException signalementIntrouvable() {
+        return new AuthException(
+                "SIGNALEMENT_INTROUVABLE",
+                "Signalement introuvable.");
+    }
+
+    public static AuthException objetVerrouille(String libelleStatut) {
+        return new AuthException(
+                "OBJET_VERROUILLE",
+                "Cet objet ne peut plus être modifié : son statut est « " + libelleStatut + " ».");
+    }
+
     public String getCode() {
         return code;
     }

@@ -1,11 +1,18 @@
 package com.commune.app.signalement.entity;
 
+import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.Table;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "SIGNALEMENT")
@@ -147,5 +154,41 @@ public class Signalement {
 
     public String getIdUtilisateur() {
         return idUtilisateur;
+    }
+
+    @ElementCollection(fetch = FetchType.LAZY)
+    @CollectionTable(name = "SIGNALEMENT_RISQUE", joinColumns = @JoinColumn(name = "id_signalement"))
+    @Column(name = "id_risque", length = 20)
+    private Set<String> idRisques = new HashSet<>();
+
+    // Métier : enregistre la qualification ; la modification passe toujours par
+    // cette méthode.
+    public void qualifier(
+            String idTypeSignalement,
+            String idUrgence,
+            Set<String> nouveauxIdRisques,
+            String idStatutApres,
+            LocalDateTime maintenant) {
+        this.idTypeSignalement = idTypeSignalement;
+        this.idUrgence = idUrgence;
+        // modification en place : seules les lignes qui changent touchent
+        // SIGNALEMENT_RISQUE
+        this.idRisques.retainAll(nouveauxIdRisques);
+        this.idRisques.addAll(nouveauxIdRisques);
+        this.idStatut = idStatutApres;
+        this.dateModification = maintenant;
+    }
+
+    public String getIdTypeSignalement() {
+        return idTypeSignalement;
+    }
+
+    public String getIdUrgence() {
+        return idUrgence;
+    }
+
+    // Métier : lecture seule, toute modification passe par qualifier.
+    public Set<String> getIdRisques() {
+        return Collections.unmodifiableSet(idRisques);
     }
 }

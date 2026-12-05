@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.commune.app.commun.AuthException;
+import com.commune.app.commun.PointGeographique;
 import java.time.LocalDate;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -22,7 +23,8 @@ class SignalementRequestTest {
                 "",
                 "",
                 "",
-                List.of());
+                List.of(),
+                null);
 
         AuthException exception = assertThrows(AuthException.class, requete::valider);
 
@@ -50,7 +52,8 @@ class SignalementRequestTest {
                 " FKT-1 ",
                 " EHA ",
                 " LETTRE ",
-                null);
+                null,
+                new PointGeographique(-18.9137, 47.5361));
 
         SignalementRequest normalisee = requete.normalisee();
 
@@ -60,5 +63,26 @@ class SignalementRequestTest {
         assertEquals(null, normalisee.lot());
         assertEquals("FKT-1", normalisee.idFkt());
         assertEquals(List.of(), normalisee.demandeurs());
+        assertEquals(new PointGeographique(-18.9137, 47.5361), normalisee.point());
+    }
+
+    @Test
+    void refuseUneLatitudeHorsLimites() {
+        SignalementRequest requete = new SignalementRequest(
+                null,
+                "Description",
+                null,
+                null,
+                null,
+                LocalDate.of(2026, 11, 2),
+                "FKT-1",
+                "EHA",
+                "LETTRE",
+                List.of(),
+                new PointGeographique(-91.0, 47.0));
+
+        AuthException exception = assertThrows(AuthException.class, requete::valider);
+
+        assertEquals("point", exception.getChamp());
     }
 }

@@ -1,6 +1,7 @@
 package com.commune.app.signalement.dto;
 
 import com.commune.app.commun.AuthException;
+import com.commune.app.commun.PointGeographique;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -14,7 +15,8 @@ public record SignalementRequest(
         String idFkt,
         String idService,
         String idCanal,
-        List<DemandeurRequest> demandeurs) {
+        List<DemandeurRequest> demandeurs,
+        PointGeographique point) {
 
     public void valider() {
         exiger(description, "La description", "description");
@@ -23,6 +25,9 @@ public record SignalementRequest(
         exiger(idCanal, "Le canal de réception", "idCanal");
         if (dateReception == null) {
             throw AuthException.formulaire("La date de réception est obligatoire.", "dateReception");
+        }
+        if (point != null) {
+            point.valider("point");
         }
         facultatif(quartier, 50, "Le quartier", "quartier");
 
@@ -49,7 +54,8 @@ public record SignalementRequest(
                 idCanal.trim(),
                 demandeurs == null
                         ? List.of()
-                        : demandeurs.stream().map(DemandeurRequest::normalisee).toList());
+                        : demandeurs.stream().map(DemandeurRequest::normalisee).toList(),
+                point);
     }
 
     private static void exiger(String valeur, String libelle, String champ) {

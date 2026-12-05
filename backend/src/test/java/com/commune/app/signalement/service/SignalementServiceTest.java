@@ -8,17 +8,20 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import com.commune.app.commun.AuthException;
+import com.commune.app.commun.PointGeographique;
 import com.commune.app.signalement.dto.DemandeurRequest;
 import com.commune.app.signalement.dto.SignalementRequest;
 import com.commune.app.signalement.dto.SignalementResponse;
 import com.commune.app.signalement.entity.Signalement;
 import com.commune.app.signalement.entity.SignalementPersonne;
 import com.commune.app.signalement.repository.SignalementPersonneRepository;
+import com.commune.app.signalement.repository.SignalementPointRepository;
 import com.commune.app.signalement.repository.SignalementRepository;
 import com.commune.app.socle.entity.Canal;
 import com.commune.app.socle.entity.Fkt;
 import com.commune.app.socle.entity.Personne;
 import com.commune.app.socle.entity.ServiceCommunal;
+import com.commune.app.socle.entity.Statut;
 import com.commune.app.socle.repository.PersonneRepository;
 import com.commune.app.socle.service.HistoriqueActionService;
 import com.commune.app.socle.service.ReferentielService;
@@ -40,6 +43,9 @@ class SignalementServiceTest {
     private SignalementPersonneRepository signalementPersonneRepository;
 
     @Mock
+    private SignalementPointRepository signalementPointRepository;
+
+    @Mock
     private PersonneRepository personneRepository;
 
     @Mock
@@ -55,6 +61,7 @@ class SignalementServiceTest {
         signalementService = new SignalementService(
                 signalementRepository,
                 signalementPersonneRepository,
+                signalementPointRepository,
                 personneRepository,
                 referentielService,
                 historiqueActionService);
@@ -68,9 +75,17 @@ class SignalementServiceTest {
         when(referentielService.findServiceActif("EHA"))
                 .thenReturn(new ServiceCommunal("EHA", "EHA", null));
         when(referentielService.findCanalActif("APPEL")).thenReturn(new Canal("APPEL", "Appel"));
+        when(referentielService.findStatut("SIGNALEMENT_10"))
+                .thenReturn(new Statut("SIGNALEMENT", 10, "Reçu", null, true));
+        when(referentielService.libelleFkt("FKT-1")).thenReturn("FKT 1");
+        when(referentielService.libelleService("EHA")).thenReturn("EHA");
+        when(referentielService.libelleCanal("APPEL")).thenReturn("Appel");
+        when(referentielService.libelleTypeSignalement(null)).thenReturn(null);
+        when(referentielService.libelleUrgence(null)).thenReturn(null);
+        when(referentielService.libellesRisques(java.util.Set.of())).thenReturn(List.of());
         when(personneRepository.save(any(Personne.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
-        when(signalementRepository.save(any(Signalement.class)))
+        when(signalementRepository.saveAndFlush(any(Signalement.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
         when(signalementPersonneRepository.save(any(SignalementPersonne.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
@@ -86,15 +101,21 @@ class SignalementServiceTest {
                         "FKT-1",
                         "EHA",
                         "APPEL",
-                        List.of(new DemandeurRequest(null, "Ranaivo", "Soa", "0340000000"))),
+                        List.of(new DemandeurRequest(null, "Ranaivo", "Soa", "0340000000")),
+                        new PointGeographique(-18.9137, 47.5361)),
                 "UTI-1",
                 "EHA");
 
         assertEquals("SIG-2026-0001", reponse.idSignalement());
         assertEquals("SIGNALEMENT_10", reponse.idStatut());
+        assertEquals("Reçu", reponse.libelleStatut());
+        assertEquals("FKT 1", reponse.libelleFkt());
         assertEquals("UTI-1", reponse.idUtilisateur());
         assertEquals("PER-00001", reponse.demandeurs().get(0).idPersonne());
         verify(signalementPersonneRepository).save(any(SignalementPersonne.class));
+        verify(signalementPointRepository).enregistrer(
+                "SIG-2026-0001",
+                new PointGeographique(-18.9137, 47.5361));
         verify(historiqueActionService).enregistrer(
                 "SIGNALEMENT",
                 "SIG-2026-0001",
@@ -117,7 +138,8 @@ class SignalementServiceTest {
                 "FKT-1",
                 "VOI",
                 "LETTRE",
-                List.of());
+                List.of(),
+                null);
 
         AuthException exception = assertThrows(
                 AuthException.class,

@@ -6,9 +6,9 @@ import com.commune.app.socle.service.ReferentielService;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -37,5 +37,23 @@ public class ReferentielController {
     @GetMapping("/canal")
     public ResponseEntity<List<OptionResponse>> listerCanaux() {
         return ResponseEntity.ok(referentielService.listerCanaux());
+    }
+
+    // Intégration : exposition des types de signalement actifs d'un service.
+    @GetMapping("/type-signalement")
+    public ResponseEntity<List<OptionResponse>> listerTypesSignalement(@RequestParam String idService) {
+        return ResponseEntity.ok(referentielService.listerTypesSignalement(idService));
+    }
+
+    // Intégration : exposition des urgences actives.
+    @GetMapping("/urgence")
+    public ResponseEntity<List<OptionResponse>> listerUrgences() {
+        return ResponseEntity.ok(referentielService.listerUrgences());
+    }
+
+    // Intégration : exposition des risques actifs.
+    @GetMapping("/risque")
+    public ResponseEntity<List<OptionResponse>> listerRisques() {
+        return ResponseEntity.ok(referentielService.listerRisques());
     }
 }
