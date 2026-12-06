@@ -9,7 +9,7 @@ import { maintenantPourInput } from "../../../utils/date";
 import { defEntite } from "../../../utils/entiteMeta";
 import { erreurChamp } from "../../../utils/formulaire";
 
-type PageVisaProps = {
+type VisaPageProps = {
     typeVisa: TypeVisa;          // ex. "VISA_FKT"
     idObjet: string;             // l'objet visé (signalement, descente...)
     titre: string;               // ex. "Viser le signalement"
@@ -31,7 +31,7 @@ const visaMeta = defEntite<VisaValeurs>({
 });
 
 
-const PageVisa = ({ typeVisa, idObjet, titre, libelleBouton, cheminRetour }: PageVisaProps) => {
+const VisaPage = ({ typeVisa, idObjet, titre, libelleBouton, cheminRetour }: VisaPageProps) => {
     const navigate = useNavigate();
     const [mode, setMode] = useState<ModeSaisie | "">("");
     const [fichier, setFichier] = useState<File | null>(null);
@@ -78,4 +78,4 @@ const PageVisa = ({ typeVisa, idObjet, titre, libelleBouton, cheminRetour }: Pag
     );
 };
 
-export default PageVisa;
+export default VisaPage;
