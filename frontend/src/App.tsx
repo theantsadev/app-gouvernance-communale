@@ -14,6 +14,8 @@ import SignalementFiche from './pages/modules/signalement/SignalementFiche'
 import SignalementVisaFkt from './pages/modules/signalement/SignalementVisaFkt'
 import SignalementQualification from './pages/modules/signalement/SignalementQualification'
 import SignalementDevisForm from './pages/modules/signalement/SignalementDevisForm'
+import DevisDecision from './pages/modules/signalement/DevisDecision'
+import DevisFiche from './pages/modules/signalement/DevisFiche'
 
 export default function App() {
   return (
@@ -38,6 +40,10 @@ export default function App() {
         <Route path="signalements/:idSignalement/viser-fkt" element={<SignalementVisaFkt />} />
         <Route path="signalements/:idSignalement/qualifier" element={<SignalementQualification />} />
         <Route path="signalements/:idSignalement/devis/creer" element={<SignalementDevisForm />} />
+        <Route path="devis/:idDevis" element={<DevisFiche />} />
+        <Route path="devis/:idDevis/decision-maire" element={<DevisDecision typeDecision="DECISION_DEVIS_MAIRE" />} />
+        <Route path="devis/:idDevis/decision-finance" element={<DevisDecision typeDecision="DECISION_DEVIS_FINANCE" />}
+        />
       </Route>
 
       {/* "*" pour indiquer une route inconnue */}
