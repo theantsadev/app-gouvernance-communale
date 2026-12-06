@@ -18,6 +18,7 @@ public class ErreurHandler {
                     "PIECE_JOINTE_INTROUVABLE", "OBJET_INTROUVABLE",
                     "DEVIS_INTROUVABLE" -> 404;
             case "COMPTE_DEJA_DESACTIVE", "AGENT_DEJA_DESACTIVE", "VISA_DEJA_ENREGISTRE",
+                    "DECISION_DEJA_ENREGISTREE",
                     "OBJET_VERROUILLE", "STATUT_INCOMPATIBLE" -> 409;
             default -> 401;
         };

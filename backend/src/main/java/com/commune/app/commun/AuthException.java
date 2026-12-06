@@ -92,6 +92,12 @@ public class AuthException extends RuntimeException {
                 "Ce visa a déjà été enregistré.");
     }
 
+    public static AuthException decisionDejaEnregistree() {
+        return new AuthException(
+                "DECISION_DEJA_ENREGISTREE",
+                "Cette décision a déjà été enregistrée.");
+    }
+
     public static AuthException signalementIntrouvable() {
         return new AuthException(
                 "SIGNALEMENT_INTROUVABLE",

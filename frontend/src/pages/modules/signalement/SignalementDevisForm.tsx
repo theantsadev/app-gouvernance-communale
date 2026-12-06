@@ -190,7 +190,7 @@ const DevisFormulaire = ({ idSignalement }: { idSignalement: string }) => {
         const message = validerLignes(lignes);
         if (message) throw erreurChamp("lignes", message);
 
-        await creerDevis({
+        const devis = await creerDevis({
             idSignalement,
             dateEtablissement: saisie.dateEtablissement,
             lignes: lignes.filter((ligne) => !estVide(ligne)).map((ligne) => ({
@@ -200,8 +200,8 @@ const DevisFormulaire = ({ idSignalement }: { idSignalement: string }) => {
                 prixUnitaire: versNombre(ligne.prixUnitaire),
             })),
         });
-        // Intégration : revient provisoirement à la fiche du signalement.
-        navigate(cheminFiche);
+        // Intégration : va vers la fiche du devis créé
+        navigate(`/devis/${devis.idDevis}`);
     };
 
     return (
