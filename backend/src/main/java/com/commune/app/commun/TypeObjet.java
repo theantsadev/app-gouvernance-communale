@@ -13,7 +13,8 @@ public enum TypeObjet {
     DOSSIER_PERMIS("DOSSIER_PERMIS", "id_dossier_permis"),
     CERTIFICAT_NC("CERTIFICAT_NON_CONFORMITE", "id_certificat_non_conformite"),
     SANCTION("SANCTION", "id_sanction"),
-    VISA("VISA", "id_visa");
+    VISA("VISA", "id_visa"),
+    DECISION("DECISION", "id_decision");
 
     private final String table;
     private final String colonneId;

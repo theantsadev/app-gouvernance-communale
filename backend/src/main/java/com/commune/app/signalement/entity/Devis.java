@@ -91,6 +91,11 @@ public class Devis {
         return idStatut;
     }
 
+    // Métier : change le statut du devis (validation ou refus par le maire).
+    public void changerStatut(String idStatut) {
+        this.idStatut = idStatut;
+    }
+
     public String getIdSignalement() {
         return idSignalement;
     }

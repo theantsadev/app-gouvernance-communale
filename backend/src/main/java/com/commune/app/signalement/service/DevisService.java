@@ -60,7 +60,8 @@ public class DevisService {
             throw AuthException.permissionRefusee();
         }
 
-        // Base : verrouille le signalement jusqu'à la fin de la transaction (deux devis simultanés impossibles).
+        // Base : verrouille le signalement jusqu'à la fin de la transaction (deux devis
+        // simultanés impossibles).
         Signalement signalement = signalementRepository.findPourModification(donnees.idSignalement())
                 .orElseThrow(AuthException::signalementIntrouvable);
         if (idServiceUtilisateur != null && !idServiceUtilisateur.equals(signalement.getIdService())) {
@@ -73,7 +74,8 @@ public class DevisService {
                     "Le signalement doit être « Qualifié » pour établir un devis.");
         }
 
-        // Métier : contrôle complexe, un nouveau devis n'est possible que si le dernier est refusé.
+        // Métier : contrôle complexe, un nouveau devis n'est possible que si le dernier
+        // est refusé.
         Optional<Devis> dernierDevis = devisRepository
                 .findFirstByIdSignalementOrderByVersionDesc(signalement.getIdSignalement());
         if (dernierDevis.isPresent()
@@ -82,7 +84,8 @@ public class DevisService {
         }
         int version = dernierDevis.map(devis -> devis.getVersion() + 1).orElse(1);
 
-        // Métier : crée le devis, directement soumis au maire (les montants sont recalculés ici).
+        // Métier : crée le devis, directement soumis au maire (les montants sont
+        // recalculés ici).
         List<DevisLigne> lignes = new ArrayList<>();
         for (DevisLigneRequest ligne : donnees.lignes()) {
             lignes.add(new DevisLigne(
@@ -107,7 +110,8 @@ public class DevisService {
         String idStatutApres = Statuts.Signalement.DEVIS_EN_VALIDATION.idStatut();
         signalement.changerStatut(idStatutApres, Temps.maintenant());
 
-        // Base : enregistre le devis avec ses lignes, puis le nouveau statut du signalement.
+        // Base : enregistre le devis avec ses lignes, puis le nouveau statut du
+        // signalement.
         devisRepository.save(devis);
         signalementRepository.save(signalement);
 
@@ -139,7 +143,8 @@ public class DevisService {
         return DevisResponse.fromEntity(devis, referentielService.findStatut(devis.getIdStatut()));
     }
 
-    // Métier : liste les versions de devis d'un signalement, de la plus ancienne à la plus récente.
+    // Métier : liste les versions de devis d'un signalement, de la plus ancienne à
+    // la plus récente.
     @Transactional(readOnly = true)
     public List<DevisResponse> listerDevis(String idSignalement, String idServiceUtilisateur) {
         verifierPerimetre(idSignalement, idServiceUtilisateur);
@@ -152,7 +157,8 @@ public class DevisService {
                 .toList();
     }
 
-    // Métier : un chef de service n'accède qu'aux devis des signalements de son service.
+    // Métier : un chef de service n'accède qu'aux devis des signalements de son
+    // service.
     private void verifierPerimetre(String idSignalement, String idServiceUtilisateur) {
         Signalement signalement = signalementRepository.findById(idSignalement)
                 .orElseThrow(AuthException::signalementIntrouvable);
