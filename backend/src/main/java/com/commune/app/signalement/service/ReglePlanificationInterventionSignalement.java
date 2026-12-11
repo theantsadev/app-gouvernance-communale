@@ -1,0 +1,48 @@
+package com.commune.app.signalement.service;
+
+import java.time.LocalDateTime;
+
+import com.commune.app.commun.Statuts;
+import com.commune.app.commun.TypeObjet;
+import com.commune.app.signalement.entity.Signalement;
+import com.commune.app.signalement.repository.SignalementRepository;
+import com.commune.app.socle.service.HistoriqueActionService;
+import com.commune.app.socle.service.RegleIntervention;
+
+public class ReglePlanificationInterventionSignalement implements RegleIntervention {
+    private final SignalementRepository signalementRepository;
+    private final String ACTION_PLANIFIER = "PLANIFIER_INTERVENTION_SIGNALEMENT";
+    private final HistoriqueActionService historiqueActionService;
+
+    public ReglePlanificationInterventionSignalement(SignalementRepository signalementRepository,
+            HistoriqueActionService historiqueActionService) {
+        this.signalementRepository = signalementRepository;
+        this.historiqueActionService = historiqueActionService;
+    }
+
+    @Override
+    public void appliquer(String idObjet) {
+        // Récupération du signalement
+        Signalement signalement = signalementRepository.findPourModification(idObjet)
+                .orElseThrow(() -> new RuntimeException("Signalement introuvable pour l'identifiant : " + idObjet));
+
+        if (signalement.getIdStatut() == null
+                || !Statuts.Signalement.DEPENSE_AUTORISEE.idStatut().equals(signalement.getIdStatut())) {
+            throw new RuntimeException(
+                    "Le signalement n'est pas dans un statut permettant la planification de l'intervention.");
+        }
+        signalement.changerStatut(Statuts.Signalement.INTERVENTION_PLANIFIEE.idStatut(), LocalDateTime.now());
+        signalementRepository.save(signalement);
+
+        historiqueActionService.enregistrer(idObjet, typeObjet().name(), ACTION_PLANIFIER,
+                "Planification de l'intervention pour le signalement", null,
+                Statuts.Signalement.DEPENSE_AUTORISEE.idStatut(),
+                Statuts.Signalement.INTERVENTION_PLANIFIEE.idStatut());
+
+    }
+
+    @Override
+    public TypeObjet typeObjet() {
+        return TypeObjet.SIGNALEMENT;
+    }
+}

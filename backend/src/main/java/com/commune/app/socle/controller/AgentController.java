@@ -1,5 +1,6 @@
 package com.commune.app.socle.controller;
 
+
 import com.commune.app.socle.dto.AgentRequest;
 import com.commune.app.socle.dto.AgentResponse;
 import com.commune.app.socle.service.AgentService;
@@ -14,10 +15,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/socle/agent")
+@RequestMapping("/api/socle/agents")
 public class AgentController {
 
     private final AgentService agentService;
@@ -58,4 +60,11 @@ public class AgentController {
         agentService.desactiverAgent(idAgent);
         return ResponseEntity.noContent().build();
     }
+
+     @GetMapping("/personnes")
+    public ResponseEntity<List<AgentResponse>> rechercherAgents(
+            @RequestParam String recherche) {
+        return ResponseEntity.ok(agentService.rechercherAgents(recherche));
+    }
+
 }
