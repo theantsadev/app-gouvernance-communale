@@ -16,6 +16,7 @@ import SignalementQualification from './pages/modules/signalement/SignalementQua
 import SignalementDevisForm from './pages/modules/signalement/SignalementDevisForm'
 import DevisDecision from './pages/modules/signalement/DevisDecision'
 import DevisFiche from './pages/modules/signalement/DevisFiche'
+import InterventionPlanification from './pages/modules/signalement/InterventionPlanification'
 
 export default function App() {
   return (
@@ -42,8 +43,8 @@ export default function App() {
         <Route path="signalements/:idSignalement/devis/creer" element={<SignalementDevisForm />} />
         <Route path="devis/:idDevis" element={<DevisFiche />} />
         <Route path="devis/:idDevis/decision-maire" element={<DevisDecision typeDecision="DECISION_DEVIS_MAIRE" />} />
-        <Route path="devis/:idDevis/decision-finance" element={<DevisDecision typeDecision="DECISION_DEVIS_FINANCE" />}
-        />
+        <Route path="devis/:idDevis/decision-finance" element={<DevisDecision typeDecision="DECISION_DEVIS_FINANCE" />} />
+        <Route path="interventions/:idSignalement/planifier" element={<InterventionPlanification />} />
       </Route>
 
       {/* "*" pour indiquer une route inconnue */}
