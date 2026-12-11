@@ -1,7 +1,7 @@
 import type { AgentResponse } from "./agent";
 
 export type PlanificationRequest = {
-    idObjet :string,
+    idObjet: string,
     typeObjet: string;
     datePrevue: string
     agentIds: string[];
@@ -15,6 +15,15 @@ export type PlanificationResponse = {
 
 
 export type ClotureRequest = {
+    rapport: string;
+    coutReel: number;
+    dateCloture: string;
+};
+
+export type ClotureResponse = {
+    idIntervention: string;
+    idStatut: string;
+    libelleStatut: string;
     rapport: string;
     coutReel: number;
     dateCloture: string;
