@@ -2,14 +2,15 @@ package com.commune.app.signalement.service;
 
 import java.time.LocalDateTime;
 
+import com.commune.app.commun.AuthException;
 import com.commune.app.commun.Statuts;
 import com.commune.app.commun.TypeObjet;
 import com.commune.app.signalement.entity.Signalement;
 import com.commune.app.signalement.repository.SignalementRepository;
 import com.commune.app.socle.service.HistoriqueActionService;
-import com.commune.app.socle.service.RegleIntervention;
+import com.commune.app.socle.service.ReglePlanificationIntervention;
 
-public class ReglePlanificationInterventionSignalement implements RegleIntervention {
+public class ReglePlanificationInterventionSignalement implements ReglePlanificationIntervention {
     private final SignalementRepository signalementRepository;
     private final String ACTION_PLANIFIER = "PLANIFIER_INTERVENTION_SIGNALEMENT";
     private final HistoriqueActionService historiqueActionService;
@@ -21,10 +22,14 @@ public class ReglePlanificationInterventionSignalement implements RegleIntervent
     }
 
     @Override
-    public void appliquer(String idObjet) {
+    public void planifier(String idObjet, String idUtilisateur, String idServiceUtilisateur) {
         // Récupération du signalement
         Signalement signalement = signalementRepository.findPourModification(idObjet)
                 .orElseThrow(() -> new RuntimeException("Signalement introuvable pour l'identifiant : " + idObjet));
+
+        if (idServiceUtilisateur != null && !idServiceUtilisateur.equals(signalement.getIdService())) {
+            throw AuthException.permissionRefusee();
+        }
 
         if (signalement.getIdStatut() == null
                 || !Statuts.Signalement.DEPENSE_AUTORISEE.idStatut().equals(signalement.getIdStatut())) {

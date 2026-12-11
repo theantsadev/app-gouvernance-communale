@@ -104,6 +104,12 @@ public class AuthException extends RuntimeException {
                 "Signalement introuvable.");
     }
 
+    public static AuthException interventionIntrouvable() {
+        return new AuthException(
+                "INTERVENTION_INTROUVABLE",
+                "Intervention introuvable.");
+    }
+
     public static AuthException objetVerrouille(String libelleStatut) {
         return new AuthException(
                 "OBJET_VERROUILLE",

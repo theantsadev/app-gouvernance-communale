@@ -106,6 +106,14 @@ public class Intervention {
         return idStatut;
     }
 
+    // Métier : enregistre la clôture (rapport, coût réel, date) et le nouveau statut.
+    public void cloturer(String rapport, BigDecimal coutReel, LocalDate dateCloture, String idStatutCloture) {
+        this.rapport = rapport;
+        this.coutReel = coutReel;
+        this.dateCloture = dateCloture;
+        this.idStatut = idStatutCloture;
+    }
+
     public String getIdUtilisateur() {
         return idUtilisateur;
     }
