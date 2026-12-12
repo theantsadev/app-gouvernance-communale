@@ -28,6 +28,7 @@ export const menuPrincipal: ElementMenu[] = [
         libelle: "Gestion des signalements",
         enfants: [
             { libelle: "Créer un signalement", chemin: "/signalements/creer" },
+            { libelle: "Enregistrer une descente", chemin: "/descentes/creer" },
         ],
     },
 ];

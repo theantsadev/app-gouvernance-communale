@@ -18,6 +18,7 @@ import DevisDecision from './pages/modules/signalement/DevisDecision'
 import DevisFiche from './pages/modules/signalement/DevisFiche'
 import InterventionPlanification from './pages/modules/signalement/InterventionPlanification'
 import InterventionCloture from './pages/modules/socle/InterventionCloture'
+import DescenteCreation from './pages/modules/signalement/DescenteCreation'
 
 export default function App() {
   return (
@@ -41,6 +42,7 @@ export default function App() {
 
         {/* Signalements */}
         <Route path="signalements/creer" element={<SignalementForm />} />
+        <Route path="descentes/creer" element={<DescenteCreation />} />
         <Route path="signalements/:idSignalement" element={<SignalementFiche />} />
         <Route path="signalements/:idSignalement/viser-fkt" element={<SignalementVisaFkt />} />
         <Route path="signalements/:idSignalement/qualifier" element={<SignalementQualification />} />
