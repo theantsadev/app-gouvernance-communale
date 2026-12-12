@@ -21,6 +21,7 @@ import InterventionCloture from './pages/modules/socle/InterventionCloture'
 import OrdreMissionForm from './pages/modules/signalement/OrdreMissionForm'
 import OrdreMissionFiche from './pages/modules/signalement/OrdreMissionFiche'
 import OrdreMissionDecision from './pages/modules/signalement/OrdreMissionDecision'
+import DescenteCreation from './pages/modules/signalement/DescenteCreation'
 
 export default function App() {
   return (
@@ -44,6 +45,7 @@ export default function App() {
 
         {/* Signalements */}
         <Route path="signalements/creer" element={<SignalementForm />} />
+        <Route path="descentes/creer" element={<DescenteCreation />} />
         <Route path="signalements/:idSignalement" element={<SignalementFiche />} />
         <Route path="signalements/:idSignalement/viser-fkt" element={<SignalementVisaFkt />} />
         <Route path="signalements/:idSignalement/qualifier" element={<SignalementQualification />} />
