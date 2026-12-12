@@ -4,7 +4,7 @@ import type { UtilisateurResponse } from "../types/auth";
 import { creerApiRessource } from "./resourceApi";
 
 const authApi = creerApiRessource("/api/socle/auth");
-const utilisateurApi = creerApiRessource("/api/socle/utilisateur");
+const utilisateurApi = creerApiRessource("/api/socle/utilisateurs");
 
 export type SessionValidResponse = {
     valide: boolean;

@@ -2,6 +2,8 @@ package com.commune.app.signalement.service;
 
 import java.time.LocalDateTime;
 
+import org.springframework.stereotype.Component;
+
 import com.commune.app.commun.AuthException;
 import com.commune.app.commun.Statuts;
 import com.commune.app.commun.TypeObjet;
@@ -10,6 +12,8 @@ import com.commune.app.signalement.repository.SignalementRepository;
 import com.commune.app.socle.service.HistoriqueActionService;
 import com.commune.app.socle.service.ReglePlanificationIntervention;
 
+//Métier : planification d'une intervention pour un signalement (SIG-015).
+@Component
 public class ReglePlanificationInterventionSignalement implements ReglePlanificationIntervention {
     private final SignalementRepository signalementRepository;
     private final String ACTION_PLANIFIER = "PLANIFIER_INTERVENTION_SIGNALEMENT";
@@ -40,7 +44,7 @@ public class ReglePlanificationInterventionSignalement implements ReglePlanifica
         signalementRepository.save(signalement);
 
         historiqueActionService.enregistrer(idObjet, typeObjet().name(), ACTION_PLANIFIER,
-                "Planification de l'intervention pour le signalement", null,
+                "Planification de l'intervention pour le signalement", idUtilisateur,
                 Statuts.Signalement.DEPENSE_AUTORISEE.idStatut(),
                 Statuts.Signalement.INTERVENTION_PLANIFIEE.idStatut());
 
