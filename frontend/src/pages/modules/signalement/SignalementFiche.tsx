@@ -110,7 +110,6 @@ const ChargementFiche = ({ idSignalement }: ChargementFicheProps) => {
     if (chargement || chargementVisas || chargementDevis || !signalement) return <p>Chargement...</p>;
 
     const visaFkt = visas.find((visa) => visa.typeVisa === "VISA_FKT");
-    const chemin = `signalements/${idSignalement}`;
     const peutModifier = signalement.modifiable;
     const peutEtablirDevis = signalement.idStatut === STATUTS.signalement.qualifie;
     const peutPlanifierIntervention = signalement.idStatut === STATUTS.signalement.depenseAutorisee;
@@ -119,18 +118,18 @@ const ChargementFiche = ({ idSignalement }: ChargementFicheProps) => {
             {peutModifier && (
                 <>
                     {!visaFkt && (
-                        <Link className="btn" to={`${chemin}/viser-fkt`}>Viser FKT</Link>
+                        <Link className="btn" to={`viser-fkt`}>Viser FKT</Link>
                     )}
-                    <Link className="btn" to={`${chemin}/qualifier`}>
+                    <Link className="btn" to={`qualifier`}>
                         {signalement.idTypeSignalement ? "Requalifier" : "Qualifier"}
                     </Link>
                 </>
             )}
             {peutEtablirDevis && (
-                <Link className="btn" to={`${chemin}/devis/creer`}>Établir un devis</Link>
+                <Link className="btn" to={`devis/creer`}>Établir un devis</Link>
             )}
             {peutPlanifierIntervention && (
-                <Link className="btn" to={`interventions/${idSignalement}/planifier`}>Planifier une intervention</Link>
+                <Link className="btn" to={`interventions/planifier`}>Planifier une intervention</Link>
             )}
 
         </>

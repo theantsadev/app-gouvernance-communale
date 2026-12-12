@@ -1,16 +1,12 @@
 package com.commune.app.socle.service;
 
+import com.commune.app.commun.Temps;
 import com.commune.app.socle.entity.HistoriqueAction;
 import com.commune.app.socle.repository.HistoriqueActionRepository;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
 import org.springframework.stereotype.Service;
 
 @Service
 public class HistoriqueActionService {
-
-    private static final ZoneId FUSEAU_COMMUNE = ZoneId.of("Indian/Antananarivo");
-
     private final HistoriqueActionRepository historiqueActionRepository;
 
     public HistoriqueActionService(HistoriqueActionRepository historiqueActionRepository) {
@@ -27,7 +23,7 @@ public class HistoriqueActionService {
             String idStatutApres) {
         HistoriqueAction historique = new HistoriqueAction(
                 historiqueActionRepository.genererId(),
-                LocalDateTime.now(FUSEAU_COMMUNE),
+                Temps.maintenant(),
                 typeObjet,
                 idObjet,
                 action,
