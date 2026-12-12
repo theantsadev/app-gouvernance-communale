@@ -18,6 +18,9 @@ import DevisDecision from './pages/modules/signalement/DevisDecision'
 import DevisFiche from './pages/modules/signalement/DevisFiche'
 import InterventionPlanification from './pages/modules/signalement/InterventionPlanification'
 import InterventionCloture from './pages/modules/socle/InterventionCloture'
+import OrdreMissionForm from './pages/modules/signalement/OrdreMissionForm'
+import OrdreMissionFiche from './pages/modules/signalement/OrdreMissionFiche'
+import OrdreMissionDecision from './pages/modules/signalement/OrdreMissionDecision'
 import DescenteCreation from './pages/modules/signalement/DescenteCreation'
 
 export default function App() {
@@ -56,7 +59,13 @@ export default function App() {
         {/* Interventions : planification sous le signalement, clôture sous l'intervention */}
         <Route path="signalements/:idSignalement/interventions/planifier" element={<InterventionPlanification />} />
         <Route path="interventions/:idIntervention/cloturer" element={<InterventionCloture />} />
+
+
+        <Route path="interventions/:idIntervention/ordres-mission/creer" element={<OrdreMissionForm />} />
+        <Route path="ordres-mission/:idOrdreMission" element={<OrdreMissionFiche />} />
+        <Route path="ordres-mission/:idOrdreMission/decision-maire" element={<OrdreMissionDecision />} />
       </Route>
+
 
       {/* "*" pour indiquer une route inconnue */}
       <Route path="*" element={<Error />} />

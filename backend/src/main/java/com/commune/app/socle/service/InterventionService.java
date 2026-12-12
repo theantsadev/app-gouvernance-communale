@@ -13,6 +13,7 @@ import com.commune.app.commun.Statuts;
 import com.commune.app.commun.TypeObjet;
 import com.commune.app.socle.dto.ClotureRequest;
 import com.commune.app.socle.dto.ClotureResponse;
+import com.commune.app.socle.dto.InterventionResponse;
 import com.commune.app.socle.dto.PlanificationRequest;
 import com.commune.app.socle.dto.PlanificationResponse;
 import com.commune.app.socle.entity.Agent;
@@ -155,6 +156,25 @@ public class InterventionService {
                 intervention.getRapport(),
                 intervention.getCoutReel(),
                 intervention.getDateCloture());
+    }
+
+    @Transactional(readOnly = true)
+    public InterventionResponse consulterIntervention(String idIntervention) {
+        Intervention intervention = repo.findById(idIntervention)
+                .orElseThrow(AuthException::interventionIntrouvable);
+        return InterventionResponse.fromEntity(
+                intervention,
+                referentielService.findStatut(intervention.getIdStatut()));
+    }
+
+    @Transactional(readOnly = true)
+    public List<InterventionResponse> listerInterventions(String typeObjet, String idObjet) {
+        return repo.findByTypeObjetAndIdObjetOrderByDatePrevueAsc(typeObjet, idObjet)
+                .stream()
+                .map(intervention -> InterventionResponse.fromEntity(
+                        intervention,
+                        referentielService.findStatut(intervention.getIdStatut())))
+                .toList();
     }
 
 }

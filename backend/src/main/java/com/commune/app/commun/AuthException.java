@@ -110,6 +110,12 @@ public class AuthException extends RuntimeException {
                 "Intervention introuvable.");
     }
 
+    public static AuthException ordreMissionIntrouvable() {
+        return new AuthException(
+                "ORDRE_MISSION_INTROUVABLE",
+                "Ordre de mission introuvable.");
+    }
+
     public static AuthException objetVerrouille(String libelleStatut) {
         return new AuthException(
                 "OBJET_VERROUILLE",

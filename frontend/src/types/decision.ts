@@ -1,6 +1,6 @@
 import type { ModeSaisie } from "./saisie";
 
-export type TypeDecision = "DECISION_DEVIS_MAIRE" | "DECISION_DEVIS_FINANCE";
+export type TypeDecision = "DECISION_DEVIS_MAIRE" | "DECISION_DEVIS_FINANCE" | "DECISION_ORDRE_MISSION_MAIRE";
 export type ResultatDecision = "FAVORABLE" | "DEFAVORABLE";
 
 export type DecisionRequest = {

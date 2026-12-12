@@ -28,3 +28,16 @@ export type ClotureResponse = {
     coutReel: number;
     dateCloture: string;
 };
+
+export type InterventionResponse = {
+    idIntervention: string;
+    typeObjet: string;
+    idObjet: string;
+    datePrevue: string;
+    idStatut: string;
+    libelleStatut: string;
+    rapport: string | null;
+    coutReel: number | null;
+    dateCloture: string | null;
+    agents: AgentResponse[];
+};

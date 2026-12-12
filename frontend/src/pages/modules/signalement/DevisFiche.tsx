@@ -10,11 +10,9 @@ import type { SectionFiche } from "../../../types/fiche";
 import { formaterDateHeure } from "../../../utils/date";
 import { formaterMontant } from "../../../utils/montant";
 import { STATUTS } from "../../../utils/statuts";
+import DecisionsListe from "../../../components/decision/DecisionsListe";
 
-const LIBELLES_DECISION: Record<TypeDecision, string> = {
-    DECISION_DEVIS_MAIRE: "Décision du maire",
-    DECISION_DEVIS_FINANCE: "Décision de la Finance",
-};
+
 
 // Affichage : description de la fiche devis
 const sectionsDevis = (decisions: DecisionResponse[]): SectionFiche<DevisResponse>[] => [
@@ -44,18 +42,7 @@ const sectionsDevis = (decisions: DecisionResponse[]): SectionFiche<DevisRespons
             {
                 cle: "decisions",
                 libelle: "Décisions enregistrées",
-                afficher: () => decisions.length === 0 ? "Aucune décision" : (
-                    <ul>
-                        {decisions.map((decision) => (
-                            <li key={decision.idDecision}>
-                                {LIBELLES_DECISION[decision.typeDecision]} :{" "}
-                                {decision.resultat === "FAVORABLE" ? "favorable" : "défavorable"} — {decision.decideurNom},{" "}
-                                {formaterDateHeure(decision.dateDecision)} ({decision.mode === "PAPIER" ? "papier" : "électronique"})
-                                {decision.motif ? ` — Motif : ${decision.motif}` : ""}
-                            </li>
-                        ))}
-                    </ul>
-                ),
+                afficher: () => <DecisionsListe decisions={decisions} />,
             },
         ],
     },
