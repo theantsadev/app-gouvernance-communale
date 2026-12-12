@@ -17,6 +17,7 @@ import SignalementDevisForm from './pages/modules/signalement/SignalementDevisFo
 import DevisDecision from './pages/modules/signalement/DevisDecision'
 import DevisFiche from './pages/modules/signalement/DevisFiche'
 import InterventionPlanification from './pages/modules/signalement/InterventionPlanification'
+import InterventionCloture from './pages/modules/signalement/InterventionCloture'
 
 export default function App() {
   return (
@@ -33,18 +34,26 @@ export default function App() {
         <Route path="utilisateurs/creer" element={<UtilisateurForm />} />
 
 
+        {/* Agents */}
         <Route path="agents" element={<AgentList />} />
         <Route path="agents/creer" element={<AgentForm />} />
         <Route path="agents/:idAgent/modifier" element={<AgentForm />} />
+
+        {/* Signalements */}
         <Route path="signalements/creer" element={<SignalementForm />} />
         <Route path="signalements/:idSignalement" element={<SignalementFiche />} />
         <Route path="signalements/:idSignalement/viser-fkt" element={<SignalementVisaFkt />} />
         <Route path="signalements/:idSignalement/qualifier" element={<SignalementQualification />} />
+
+        {/* Devis : création sous le signalement, le reste sous le devis */}
         <Route path="signalements/:idSignalement/devis/creer" element={<SignalementDevisForm />} />
         <Route path="devis/:idDevis" element={<DevisFiche />} />
         <Route path="devis/:idDevis/decision-maire" element={<DevisDecision typeDecision="DECISION_DEVIS_MAIRE" />} />
         <Route path="devis/:idDevis/decision-finance" element={<DevisDecision typeDecision="DECISION_DEVIS_FINANCE" />} />
-        <Route path="interventions/:idSignalement/planifier" element={<InterventionPlanification />} />
+
+        {/* Interventions : planification sous le signalement, clôture sous l'intervention */}
+        <Route path="signalements/:idSignalement/interventions/planifier" element={<InterventionPlanification />} />
+        <Route path="interventions/:idIntervention/cloturer" element={<InterventionCloture />} />
       </Route>
 
       {/* "*" pour indiquer une route inconnue */}
