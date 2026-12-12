@@ -3,6 +3,7 @@ export const STATUTS = {
     signalement: {
         qualifie: "SIGNALEMENT_20",
         devisEnValidation: "SIGNALEMENT_30",
+        depenseAutorisee: "SIGNALEMENT_40",
     },
     devis: {
         soumisAuMaire: "DEVIS_20",

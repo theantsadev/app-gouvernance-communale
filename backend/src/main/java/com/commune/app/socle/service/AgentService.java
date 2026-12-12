@@ -10,6 +10,8 @@ import com.commune.app.socle.repository.AgentRepository;
 
 import java.util.List;
 
+
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,6 +20,7 @@ public class AgentService {
 
     private final AgentRepository agentRepository;
     private final ReferentielService referentielService;
+    private static final int TAILLE_PAGE_AGENTS = 20;
 
     public AgentService(AgentRepository agentRepository, ReferentielService referentielService) {
         this.agentRepository = agentRepository;
@@ -118,5 +121,28 @@ public class AgentService {
     private Agent chargerAgentExistant(String idAgent) {
         return agentRepository.findById(idAgent)
                 .orElseThrow(AuthException::agentIntrouvable);
+    }
+
+    public List<AgentResponse> rechercherAgents(String recherche) {
+        if (recherche == null || recherche.trim().length() < 2) {
+            throw AuthException.formulaire(
+                    "Saisissez au moins deux caractères pour rechercher un agent.",
+                    "recherche");
+        }
+        if (recherche.trim().length() > 100) {
+            throw AuthException.formulaire(
+                    "La recherche ne doit pas dépasser 100 caractères.",
+                    "recherche");
+        }
+
+        String texte = recherche.trim()
+                .replace("!", "!!")
+                .replace("%", "!%")
+                .replace("_", "!_");
+        String motif = "%" + texte + "%";
+        return agentRepository.rechercher(motif, PageRequest.of(0, TAILLE_PAGE_AGENTS))
+                .stream()
+                .map(AgentResponse::fromEntity)
+                .toList();
     }
 }

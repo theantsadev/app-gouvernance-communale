@@ -8,7 +8,6 @@ import com.commune.app.signalement.service.SignalementService;
 import com.commune.app.socle.security.CustomUserDetails;
 import java.util.List;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -20,7 +19,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/signalement")
+@RequestMapping("/api/signalements")
 public class SignalementController {
 
     private final SignalementService signalementService;

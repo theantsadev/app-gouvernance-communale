@@ -1,7 +1,10 @@
-import { apiFetch } from "./apiClient";
 import type { LoginResponse } from "../types/auth";
 import { supprimerSession } from "./sessionStorage";
 import type { UtilisateurResponse } from "../types/auth";
+import { creerApiRessource } from "./resourceApi";
+
+const authApi = creerApiRessource("/api/socle/auth");
+const utilisateurApi = creerApiRessource("/api/socle/utilisateur");
 
 export type SessionValidResponse = {
     valide: boolean;
@@ -12,7 +15,7 @@ export async function login(
     email: string,
     motDePasse: string,
 ): Promise<LoginResponse> {
-    return apiFetch<LoginResponse>("/api/socle/auth/login", {
+    return authApi.fetch<LoginResponse>("login", {
         method: "POST",
         body: JSON.stringify({ email, motDePasse }),
     });
@@ -21,7 +24,7 @@ export async function login(
 // Intégration : révoque la session courante puis la supprime du navigateur.
 export async function logout(): Promise<void> {
     try {
-        await apiFetch<void>("/api/socle/auth/logout", { method: "POST" });
+        await authApi.fetch<void>("logout", { method: "POST" });
     } finally {
         supprimerSession();
     }
@@ -29,12 +32,12 @@ export async function logout(): Promise<void> {
 
 // Intégration : vérifie la session courante auprès du backend.
 export async function sessionValide(): Promise<SessionValidResponse> {
-    return apiFetch<SessionValidResponse>("/api/socle/auth/session/valid", {
+    return authApi.fetch<SessionValidResponse>("session/valid", {
         method: "POST",
     });
 }
 
 // Intégration : récupère l'utilisateur associé à la session courante.
 export async function utilisateurConnecte(): Promise<UtilisateurResponse> {
-    return apiFetch<UtilisateurResponse>("/api/socle/utilisateur/current");
+    return utilisateurApi.fetch<UtilisateurResponse>("current");
 }

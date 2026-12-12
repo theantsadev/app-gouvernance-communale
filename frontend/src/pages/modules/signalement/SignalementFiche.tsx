@@ -113,7 +113,7 @@ const ChargementFiche = ({ idSignalement }: ChargementFicheProps) => {
     const chemin = `signalements/${idSignalement}`;
     const peutModifier = signalement.modifiable;
     const peutEtablirDevis = signalement.idStatut === STATUTS.signalement.qualifie;
-
+    const peutPlanifierIntervention = signalement.idStatut === STATUTS.signalement.depenseAutorisee;
     const actions = (
         <>
             {peutModifier && (
@@ -129,6 +129,10 @@ const ChargementFiche = ({ idSignalement }: ChargementFicheProps) => {
             {peutEtablirDevis && (
                 <Link className="btn" to={`${chemin}/devis/creer`}>Établir un devis</Link>
             )}
+            {peutPlanifierIntervention && (
+                <Link className="btn" to={`interventions/${idSignalement}/planifier`}>Planifier une intervention</Link>
+            )}
+
         </>
     );
 
