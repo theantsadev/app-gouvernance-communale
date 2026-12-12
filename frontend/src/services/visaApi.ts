@@ -1,5 +1,7 @@
 import type { VisaRequest, VisaResponse } from "../types/visa";
-import { apiFetch } from "./apiClient";
+import { creerApiRessource } from "./resourceApi";
+
+const visaApi = creerApiRessource("/api/socle/visas");
 
 //Intégration : enregistre un visa, avec le scan en mode papier.
 export async function enregistrerVisa(requete: VisaRequest, fichier: File | null): Promise<VisaResponse> {
@@ -11,11 +13,11 @@ export async function enregistrerVisa(requete: VisaRequest, fichier: File | null
     donnees.append("dateVisa", requete.dateVisa);
     donnees.append("mode", requete.mode);
     if (fichier) donnees.append("fichier", fichier);
-    return apiFetch<VisaResponse>("/api/socle/visa", { method: "POST", body: donnees });
+    return visaApi.fetch<VisaResponse>("", { method: "POST", body: donnees });
 }
 
 //Intégration : récupère les visas d'un objet.
 export async function listerVisas(typeObjet: string, idObjet: string): Promise<VisaResponse[]> {
     const parametres = new URLSearchParams({ typeObjet, idObjet });
-    return apiFetch<VisaResponse[]>(`/api/socle/visa?${parametres}`);
+    return visaApi.fetch<VisaResponse[]>(`?${parametres}`);
 }

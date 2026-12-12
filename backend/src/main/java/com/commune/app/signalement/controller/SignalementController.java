@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/signalement")
+@RequestMapping("/api/signalements")
 public class SignalementController {
 
     private final SignalementService signalementService;

@@ -1,10 +1,12 @@
 import type { PieceJointeResponse } from "../types/pieceJointe";
-import { apiFetch, apiFetchBlob } from "./apiClient";
+import { creerApiRessource } from "./resourceApi";
+
+const pjApi = creerApiRessource("/api/socle/pieces-jointes");
 
 //Intégration : récupère les pièces actives d'un objet.
 export async function listerPiecesJointes(typeObjet: string, idObjet: string): Promise<PieceJointeResponse[]> {
     const parametres = new URLSearchParams({ typeObjet, idObjet });
-    return apiFetch<PieceJointeResponse[]>(`/api/socle/piece-jointe?${parametres}`);
+    return pjApi.fetch<PieceJointeResponse[]>(`?${parametres}`);
 }
 
 //Intégration : envoie un fichier lié à un objet.
@@ -19,7 +21,7 @@ export async function ajouterPieceJointe(
     donnees.append("idObjet", idObjet);
     donnees.append("categorie", categorie);
     donnees.append("fichier", fichier);
-    return apiFetch<PieceJointeResponse>("/api/socle/piece-jointe", {
+    return pjApi.fetch<PieceJointeResponse>("", {
         method: "POST",
         body: donnees,
     });
@@ -27,12 +29,12 @@ export async function ajouterPieceJointe(
 
 //Intégration : télécharge le contenu d'une pièce.
 export async function telechargerPieceJointe(idPieceJointe: string): Promise<Blob> {
-    return apiFetchBlob(`/api/socle/piece-jointe/${idPieceJointe}/fichier`);
+    return pjApi.fetchBlob(`/${idPieceJointe}/fichier`);
 }
 
 //Intégration : retire une pièce active.
 export async function retirerPieceJointe(idPieceJointe: string): Promise<void> {
-    return apiFetch<void>(`/api/socle/piece-jointe/${idPieceJointe}/desactivation`, {
+    return pjApi.fetch<void>(`/${idPieceJointe}/desactivation`, {
         method: "PATCH",
     });
 }
