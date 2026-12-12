@@ -18,7 +18,7 @@ export type DescenteSaisie = {
     heureDepart: string;
     observations: string;
     point: string;
-    agents: string;
+    idAgents: string;
 };
 
 export type DescenteFormProps = {
@@ -64,21 +64,21 @@ const TypeDescente = () => {
 
 const AgentsSelection = ({ options }: { options: OptionSelect[] }) => {
     const { champs, erreur, modifierChamp } = useFormContext();
-    const message = messageDuChamp(erreur, "agents");
-    const valeurs = champs.agents ? champs.agents.split(",") : [];
+    const message = messageDuChamp(erreur, "idAgents");
+    const valeurs = champs.idAgents ? champs.idAgents.split(",") : [];
 
     return (
         <div className="form-champ">
-            <label htmlFor="agents">Agents participants</label>
+            <label htmlFor="idAgents">Agents participants</label>
             <select
-                {...proprietesChamp("agents", message)}
-                id="agents"
-                name="agents"
+                {...proprietesChamp("idAgents", message)}
+                id="idAgents"
+                name="idAgents"
                 multiple
                 size={Math.min(Math.max(options.length, 3), 6)}
                 value={valeurs}
                 onChange={(event) => modifierChamp(
-                    "agents",
+                    "idAgents",
                     Array.from(event.currentTarget.selectedOptions, (option) => option.value).join(","),
                 )}
             >
@@ -101,7 +101,7 @@ const DescenteForm = ({ envoyer, annuler, ordresMission, agents }: DescenteFormP
         heureDepart: "",
         observations: "",
         point: "",
-        agents: "",
+        idAgents: "",
     }, envoyer);
 
     return (
