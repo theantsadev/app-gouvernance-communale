@@ -17,7 +17,7 @@ import SignalementDevisForm from './pages/modules/signalement/SignalementDevisFo
 import DevisDecision from './pages/modules/signalement/DevisDecision'
 import DevisFiche from './pages/modules/signalement/DevisFiche'
 import InterventionPlanification from './pages/modules/signalement/InterventionPlanification'
-import InterventionCloture from './pages/modules/signalement/InterventionCloture'
+import InterventionCloture from './pages/modules/socle/InterventionCloture'
 
 export default function App() {
   return (
