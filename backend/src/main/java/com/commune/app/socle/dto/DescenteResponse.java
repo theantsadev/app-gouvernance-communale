@@ -1,7 +1,9 @@
-package com.commune.app.signalement.dto;
+package com.commune.app.socle.dto;
 
 import com.commune.app.commun.PointGeographique;
-import com.commune.app.signalement.entity.Descente;
+import com.commune.app.socle.entity.Agent;
+import com.commune.app.socle.entity.Descente;
+import java.util.Comparator;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
@@ -15,11 +17,16 @@ public record DescenteResponse(
         LocalTime heureArrivee,
         LocalTime heureDepart,
         String observations,
-        PointGeographique point,
         String idOrdreMission,
-        List<String> idAgents) {
+        String idIntervention,
+        List<AgentResponse> agents,
+        PointGeographique point) {
 
-    public static DescenteResponse fromEntity(Descente descente, PointGeographique point) {
+    public static DescenteResponse fromEntity(
+            Descente descente,
+            String idIntervention,
+            PointGeographique point,
+            List<Agent> agents) {
         return new DescenteResponse(
                 descente.getIdDescente(),
                 descente.getType(),
@@ -28,8 +35,12 @@ public record DescenteResponse(
                 descente.getHeureArrivee(),
                 descente.getHeureDepart(),
                 descente.getObservations(),
-                point,
                 descente.getIdOrdreMission(),
-                descente.getIdAgents().stream().sorted().toList());
+                idIntervention,
+                agents.stream()
+                        .sorted(Comparator.comparing(Agent::getNom).thenComparing(Agent::getPrenom))
+                        .map(AgentResponse::fromEntity)
+                        .toList(),
+                point);
     }
 }

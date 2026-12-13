@@ -1,4 +1,4 @@
-package com.commune.app.signalement.entity;
+package com.commune.app.socle.entity;
 
 import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
@@ -44,7 +44,7 @@ public class Descente {
     private String idOrdreMission;
 
     @Column(name = "id_utilisateur", nullable = false, length = 20)
-    private String idUtilisateur; // Identifiant de l'utilisateur qui a enregistré la descente.
+    private String idUtilisateur;
 
     @ElementCollection(fetch = FetchType.LAZY)
     @CollectionTable(name = "DESCENTE_AGENT", joinColumns = @JoinColumn(name = "id_descente"))
@@ -109,7 +109,11 @@ public class Descente {
         return idOrdreMission;
     }
 
-    // Base : expose les identifiants des agents sans permettre leur modification directe.
+    public String getIdUtilisateur() {
+        return idUtilisateur;
+    }
+
+    // Métier : expose les identifiants des agents sans permettre leur modification directe.
     public Set<String> getIdAgents() {
         return Collections.unmodifiableSet(idAgents);
     }

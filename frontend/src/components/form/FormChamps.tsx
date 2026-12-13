@@ -1,5 +1,5 @@
 import { Fragment, type ComponentType } from "react";
-import type { ChampConfig, OptionSelect, SectionConfig, TypeChamp } from "../../types/formulaire";
+import type { ChampConfig, SectionConfig, TypeChamp } from "../../types/formulaire";
 import { useFormContext } from "./FormContext";
 import FormSection from "./FormSection";
 import Input from "./Input";
@@ -8,17 +8,6 @@ import Checkbox from "./Checkbox";
 import Textarea from "./TextArea";
 import ChampCarte from "./ChampCarte";
 
-
-// Props passées à tous les composants de champ
-type ChampProps = {
-    field: string;
-    label: string;
-    required: boolean;
-    type?: TypeChamp;
-    autoComplete?: string;
-    options?: OptionSelect[];
-    extra?: ChampConfig<Record<string, string>>["extra"];
-};
 
 // Registre : type de champ -> composant. Un nouveau type = une ligne.
 const composants: Record<TypeChamp, ComponentType<any>> = {
@@ -29,6 +18,7 @@ const composants: Record<TypeChamp, ComponentType<any>> = {
     number: Input,
     date: Input,
     "datetime-local": Input,
+    time: Input,
     select: Select,
     checkbox: Checkbox,
     textarea: Textarea,

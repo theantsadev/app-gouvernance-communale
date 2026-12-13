@@ -1,17 +1,24 @@
-import type { DescenteRequest, DescenteResponse, OrdreMissionDescenteResponse } from "../types/descente";
+import type { DescenteRequest, DescenteResponse } from "../types/descente";
+import { apiFetch } from "./apiClient";
 import { creerApiRessource } from "./resourceApi";
 
-const descentesApi = creerApiRessource("/api/descentes");
+const descentesApi = creerApiRessource("/api/socle/descentes");
 
-// Intégration : enregistre une descente.
-export async function enregistrerDescente(requete: DescenteRequest): Promise<DescenteResponse> {
+// Intégration : crée une descente de mission.
+export async function creerDescente(requete: DescenteRequest): Promise<DescenteResponse> {
     return descentesApi.fetch<DescenteResponse>("", {
         method: "POST",
         body: JSON.stringify(requete),
     });
 }
 
-// Intégration : récupère les ordres de mission visés.
-export async function listerOrdresMissionVises(): Promise<OrdreMissionDescenteResponse[]> {
-    return descentesApi.fetch<OrdreMissionDescenteResponse[]>("ordres-mission-vises");
+// Intégration : récupère une descente.
+export async function consulterDescente(idDescente: string): Promise<DescenteResponse> {
+    return descentesApi.fetch<DescenteResponse>(idDescente);
+}
+
+// Intégration : liste les descentes d'un ordre de mission.
+export async function listerDescentes(idOrdreMission: string): Promise<DescenteResponse[]> {
+    const parametres = new URLSearchParams({ idOrdreMission });
+    return apiFetch<DescenteResponse[]>(`/api/socle/descentes?${parametres}`);
 }

@@ -1,31 +1,42 @@
-package com.commune.app.signalement.dto;
+package com.commune.app.socle.dto;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 import com.commune.app.commun.AuthException;
 import com.commune.app.commun.PointGeographique;
 import com.commune.app.commun.Temps;
-import com.commune.app.commun.TypeDescente;
 
 // Métier : données saisies pour enregistrer une descente.
 public record DescenteRequest(
-        String type,
+        String idOrdreMission,
         String localite,
         String dateDescente,
         String heureArrivee,
         String heureDepart,
         String observations,
-        PointGeographique point,
-        String idOrdreMission,
-        List<String> idAgents) {
+        List<String> idAgents,
+        PointGeographique point) {
+
+    private static final DateTimeFormatter FORMAT_HEURE =
+            DateTimeFormatter.ofPattern("HH:mm", Locale.ROOT).withResolverStyle(ResolverStyle.STRICT);
 
     public void valider() {
-        TypeDescente typeDescente = TypeDescente.depuis(type);
+        if (idOrdreMission == null || idOrdreMission.isBlank()) {
+            throw AuthException.formulaire("L'ordre de mission est obligatoire.", "idOrdreMission");
+        }
+        if (idOrdreMission.trim().length() > 20) {
+            throw AuthException.formulaire(
+                    "L'identifiant de l'ordre de mission ne doit pas dépasser 20 caractères.",
+                    "idOrdreMission");
+        }
         exiger(localite, "La localité", "localite");
         if (localite.trim().length() > 150) {
             throw AuthException.formulaire("La localité ne doit pas dépasser 150 caractères.", "localite");
@@ -47,11 +58,16 @@ public record DescenteRequest(
                     "heureDepart");
         }
 
+        if (observations != null && observations.trim().length() > 2000) {
+            throw AuthException.formulaire(
+                    "Les observations ne doivent pas dépasser 2000 caractères.",
+                    "observations");
+        }
+
         if (point != null) {
             point.valider("point");
         }
 
-        validerOrdreMission(typeDescente);
         validerAgents();
     }
 
@@ -73,33 +89,19 @@ public record DescenteRequest(
 
     public DescenteRequest normalisee() {
         return new DescenteRequest(
-                TypeDescente.depuis(type).name(),
+                idOrdreMission.trim(),
                 localite.trim(),
                 dateDescente.trim(),
                 videEnNull(heureArrivee),
                 videEnNull(heureDepart),
                 videEnNull(observations),
-                point,
-                videEnNull(idOrdreMission),
-                idAgents == null ? List.of() : idAgents.stream().map(String::trim).toList());
-    }
-
-    private void validerOrdreMission(TypeDescente typeDescente) {
-        if (typeDescente == TypeDescente.MISSION && (idOrdreMission == null || idOrdreMission.isBlank())) {
-            throw AuthException.formulaire(
-                    "Un ordre de mission est obligatoire pour une descente de type mission.",
-                    "idOrdreMission");
-        }
-        if (idOrdreMission != null && idOrdreMission.trim().length() > 20) {
-            throw AuthException.formulaire(
-                    "L'identifiant de l'ordre de mission ne doit pas dépasser 20 caractères.",
-                    "idOrdreMission");
-        }
+                idAgents.stream().map(String::trim).toList(),
+                point);
     }
 
     private void validerAgents() {
-        if (idAgents == null) {
-            return;
+        if (idAgents == null || idAgents.isEmpty()) {
+            throw AuthException.formulaire("Au moins un agent présent est obligatoire.", "idAgents");
         }
         Set<String> identifiants = new HashSet<>();
         for (String idAgent : idAgents) {
@@ -117,7 +119,7 @@ public record DescenteRequest(
             return null;
         }
         try {
-            return LocalTime.parse(valeur.trim());
+            return LocalTime.parse(valeur.trim(), FORMAT_HEURE);
         } catch (DateTimeParseException exception) {
             throw AuthException.formulaire(message, champ);
         }

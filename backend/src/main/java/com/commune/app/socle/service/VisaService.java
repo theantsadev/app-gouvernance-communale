@@ -18,6 +18,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
+
 @Service
 public class VisaService {
 
@@ -26,17 +27,20 @@ public class VisaService {
     private final VisaRepository visaRepository;
     private final ObjetExistenceRepository objetExistenceRepository;
     private final PieceJointeService pieceJointeService;
+    private final List<RegleVisa> regles;
+
    
 
     public VisaService(
             VisaRepository visaRepository,
             ObjetExistenceRepository objetExistenceRepository,
-            PieceJointeService pieceJointeService
+            PieceJointeService pieceJointeService,
+            List<RegleVisa> regles
          ) {
         this.visaRepository = visaRepository;
         this.objetExistenceRepository = objetExistenceRepository;
         this.pieceJointeService = pieceJointeService;
-     
+        this.regles = regles;
     }
 
     @Transactional
@@ -62,7 +66,13 @@ public class VisaService {
             throw AuthException.visaDejaEnregistre();
         }
 
-    
+        RegleVisa regle = regles.stream()
+                .filter(candidate -> candidate.typeVisa() == typeVisa)
+                .findFirst()
+                .orElseThrow(() -> AuthException.formulaire(
+                        "Ce type de visa n'est pas encore pris en charge.",
+                        "typeVisa"));
+        regle.verifier(donnees.idObjet());
 
         LocalDateTime dateParDefaut = Temps.maintenant();
         LocalDateTime dateSaisie = requete.dateVisaAnalysee();
@@ -79,6 +89,9 @@ public class VisaService {
 
         // Base : enregistre le visa avant d'y rattacher son scan.
         visaRepository.saveAndFlush(visa);
+
+        // Métier : applique les effets du visa après son enregistrement, dans la même transaction.
+        regle.appliquer(donnees.idObjet(), idUtilisateur);
 
         // Métier : en mode papier, le scan est rattaché au visa dans la même transaction.
         if (mode == ModeSaisie.PAPIER) {

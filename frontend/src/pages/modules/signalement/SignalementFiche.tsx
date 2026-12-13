@@ -11,11 +11,16 @@ import type { SectionFiche } from "../../../types/fiche";
 import { formaterDate, formaterDateHeure } from "../../../utils/date";
 import { listerDevis } from "../../../services/devisApi";
 import type { DevisResponse } from "../../../types/devis";
+import { listerInterventions } from "../../../services/interventionApi";
+import type { InterventionResponse } from "../../../types/intervention";
 import { formaterMontant } from "../../../utils/montant";
 import { STATUTS } from "../../../utils/statuts";
-import type { ReactNode } from "react";
 
-const sectionsSignalement = (visaFkt: VisaResponse | undefined, devisListe: DevisResponse[]): SectionFiche<SignalementResponse>[] => [
+const sectionsSignalement = (
+    visaFkt: VisaResponse | undefined,
+    devisListe: DevisResponse[],
+    interventions: InterventionResponse[],
+): SectionFiche<SignalementResponse>[] => [
     {
         titre: "Réception",
         champs: [
@@ -87,6 +92,29 @@ const sectionsSignalement = (visaFkt: VisaResponse | undefined, devisListe: Devi
             },
         ],
     },
+    {
+        titre: "Interventions",
+        champs: [
+            {
+                cle: "idSignalement",
+                libelle: "Interventions",
+                afficher: () => interventions.length === 0
+                    ? "Aucune intervention"
+                    : (
+                        <ul>
+                            {interventions.map((intervention) => (
+                                <li key={intervention.idIntervention}>
+                                    <Link to={`/interventions/${intervention.idIntervention}`}>
+                                        {intervention.idIntervention}
+                                    </Link>
+                                    {" — "}{intervention.libelleStatut}{" — "}{formaterDate(intervention.datePrevue)}
+                                </li>
+                            ))}
+                        </ul>
+                    ),
+            },
+        ],
+    },
 ];
 
 type ChargementFicheProps = {
@@ -100,19 +128,22 @@ const ChargementFiche = ({ idSignalement }: ChargementFicheProps) => {
         useChargement<VisaResponse[]>(() => listerVisas("SIGNALEMENT", idSignalement), []);
     const { donnees: devisListe, chargement: chargementDevis, erreur: erreurDevis } =
         useChargement<DevisResponse[]>(() => listerDevis(idSignalement), [], [idSignalement]);
-
+    const { donnees: interventions, chargement: chargementInterventions, erreur: erreurInterventions } =
+        useChargement<InterventionResponse[]>(
+            () => listerInterventions("SIGNALEMENT", idSignalement), [], [idSignalement]);
 
     const location = useLocation();
     const avertissement = location.state?.avertissement;
-    const erreurChargement = erreur ?? erreurVisas ?? erreurDevis;
+    const erreurChargement = erreur ?? erreurVisas ?? erreurDevis ?? erreurInterventions;
 
     if (erreurChargement) return <p role="alert">{erreurChargement.message}</p>;
-    if (chargement || chargementVisas || chargementDevis || !signalement) return <p>Chargement...</p>;
+    if (chargement || chargementVisas || chargementDevis || chargementInterventions || !signalement) return <p>Chargement...</p>;
 
     const visaFkt = visas.find((visa) => visa.typeVisa === "VISA_FKT");
     const peutModifier = signalement.modifiable;
     const peutEtablirDevis = signalement.idStatut === STATUTS.signalement.qualifie;
-    const peutPlanifierIntervention = signalement.idStatut === STATUTS.signalement.depenseAutorisee;
+    const peutPlanifierIntervention = signalement.idStatut === STATUTS.signalement.depenseAutorisee
+        || (signalement.idStatut === STATUTS.signalement.qualifie && devisListe.length === 0);
     const actions = (
         <>
             {peutModifier && (
@@ -129,7 +160,7 @@ const ChargementFiche = ({ idSignalement }: ChargementFicheProps) => {
                 <Link className="btn" to={`devis/creer`}>Établir un devis</Link>
             )}
             {peutPlanifierIntervention && (
-                <Link className="btn" to={`interventions/planifier`}>Planifier une intervention</Link>
+                <Link className="btn" to={`interventions/creer`}>Planifier une intervention</Link>
             )}
 
         </>
@@ -143,7 +174,7 @@ const ChargementFiche = ({ idSignalement }: ChargementFicheProps) => {
             <Fiche
                 titre={`Signalement ${signalement.idSignalement}`}
                 donnees={signalement}
-                sections={sectionsSignalement(visaFkt, devisListe)}
+                sections={sectionsSignalement(visaFkt, devisListe, interventions)}
                 actions={actions}
             />
             <PiecesJointes
