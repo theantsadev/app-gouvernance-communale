@@ -122,7 +122,8 @@ class RegleVisaFktDescenteTest {
                 null,
                 null,
                 "ORM-2026-0001",
-                Set.of("AGT-00001"));
+                Set.of("AGT-00001"),
+                "UTI-00001");
     }
 
     private static OrdreMission ordreMission() {

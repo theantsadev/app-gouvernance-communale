@@ -33,6 +33,7 @@ import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -97,6 +98,9 @@ class DescenteServiceTest {
         assertEquals("DSC-00001", reponse.idDescente());
         assertEquals("INT-00001", reponse.idIntervention());
         assertEquals(point, reponse.point());
+        ArgumentCaptor<Descente> descenteCaptor = ArgumentCaptor.forClass(Descente.class);
+        verify(descenteRepository).saveAndFlush(descenteCaptor.capture());
+        assertEquals("UTI-00001", descenteCaptor.getValue().getIdUtilisateur());
         assertEquals(Statuts.Intervention.EN_COURS.idStatut(), intervention.getIdStatut());
         verify(regleEnregistrement).verifier("SIG-2026-0001", "UTI-00001", "SRV-01");
         verify(pointRepository).enregistrer(TypeObjet.DESCENTE, "DSC-00001", point);
