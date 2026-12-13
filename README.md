@@ -35,6 +35,14 @@ Pour tester la qualification, charger manuellement les données d'exemple des
 types, urgences et risques avec `sql/01-socle/donnees-test.sql`. Ce script n'est
 pas exécuté par l'orchestrateur de la base.
 
+## Interventions et descentes
+
+Depuis un ordre de mission visé, **Enregistrer une descente** ouvre le
+formulaire de mission. Les agents affectés à l'intervention sont présélectionnés;
+au moins un agent doit être indiqué comme présent. Après l'enregistrement, la
+fiche de descente permet de consulter les informations, le point géographique,
+les photos et le visa FKT.
+
 ## Pré-requis
 
 - Java 17

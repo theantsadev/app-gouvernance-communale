@@ -43,6 +43,24 @@ Si une pièce jointe échoue après l'enregistrement, l'écran affiche les fichi
 concernés : le signalement lui-même reste enregistré et ne doit pas être soumis
 une seconde fois.
 
+## Enregistrer une descente de mission
+
+1. Ouvrez la fiche d'un ordre de mission visé et sélectionnez
+   **Enregistrer une descente**. Un ordre qui n'est pas visé ne permet pas
+   d'accéder au formulaire.
+2. Renseignez la localité, la date, les heures éventuelles et les observations.
+   La date ne peut pas précéder celle d'émission de l'ordre. Si les deux heures
+   sont renseignées, le départ doit être après l'arrivée.
+3. Les agents de l'intervention sont cochés par défaut. Décochez ceux qui
+   n'étaient pas présents; au moins un agent doit rester sélectionné.
+4. Facultativement, placez le point de la descente sur la carte, puis
+   sélectionnez **Enregistrer la descente**.
+5. La fiche de la descente affiche les informations, les agents, le point et
+   les photos. Si aucun visa FKT n'est enregistré, sélectionnez **Viser FKT**.
+
+Le premier visa FKT d'une descente fait passer l'intervention à « Réalisée » et
+le signalement à « Intervention réalisée ».
+
 ## Qualifier un signalement
 
 Depuis la fiche d'un signalement modifiable, sélectionnez **Qualifier** pour

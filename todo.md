@@ -170,7 +170,7 @@
 | 19 | Développement | Signalements et interventions |  | Ordre de mission avec numéro automatique et visa du maire (SIG-007, SIG-008) |  | ETU003327 | 720 | 0 | 720 | 0,00% |
 | 20 | Développement | Signalements et interventions |  | Planification d'une intervention et affectation des agents (SIG-009) |  | ETU003327 | 720 | 0 | 720 | 0,00% |
 | 21 | Développement | Signalements et interventions |  | Planning de la semaine par agent et par FKT (SIG-010) |  | ETU003327 | 720 | 0 | 720 | 0,00% |
-| 22 | Développement | Signalements et interventions |  | Enregistrement d'une descente (SIG-006) |  | ETU003327 | 720 | 0 | 720 | 0,00% |
+| 22 | Développement | Signalements et interventions |  | Enregistrement d'une descente (SIG-006) |  | ETU003327 | 720 | 720 | 0 | 100,00% |
 | 23 | Développement | Signalements et interventions |  | Clôture d'une intervention avec rapport et coût réel (SIG-011) |  | ETU003327 | 720 | 0 | 720 | 0,00% |
 | 24 | Développement | Signalements et interventions |  | Suivi des statuts et historique des actions (SIG-004) |  | ETU003327 | 720 | 0 | 720 | 0,00% |
 | 25 | Développement | Signalements et interventions |  | Recherche et filtres (SIG-005) |  | ETU003327 | 480 | 0 | 480 | 0,00% |
