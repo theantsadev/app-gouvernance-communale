@@ -43,6 +43,9 @@ public class Descente {
     @Column(name = "id_ordre_mission", length = 20)
     private String idOrdreMission;
 
+    @Column(name = "id_utilisateur", nullable = false, length = 20)
+    private String idUtilisateur; // Identifiant de l'utilisateur qui a enregistré la descente.
+
     @ElementCollection(fetch = FetchType.LAZY)
     @CollectionTable(name = "DESCENTE_AGENT", joinColumns = @JoinColumn(name = "id_descente"))
     @Column(name = "id_agent", nullable = false, length = 20)
@@ -60,7 +63,8 @@ public class Descente {
             LocalTime heureDepart,
             String observations,
             String idOrdreMission,
-            Set<String> idAgents) {
+            Set<String> idAgents,
+            String idUtilisateur) {
         this.idDescente = idDescente;
         this.type = type;
         this.localite = localite;
@@ -70,6 +74,7 @@ public class Descente {
         this.observations = observations;
         this.idOrdreMission = idOrdreMission;
         this.idAgents.addAll(idAgents);
+        this.idUtilisateur = idUtilisateur;
     }
 
     public String getIdDescente() {
