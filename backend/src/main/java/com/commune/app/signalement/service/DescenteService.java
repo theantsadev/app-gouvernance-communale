@@ -81,7 +81,7 @@ public class DescenteService {
                 donnees.heureDepartAnalysee(),
                 donnees.observations(),
                 donnees.idOrdreMission(),
-                new HashSet<>(donnees.idAgents()));
+                new HashSet<>(donnees.idAgents()),idUtilisateur);
         descenteRepository.saveAndFlush(descente);
 
         PointGeographique point = donnees.point();
