@@ -106,6 +106,11 @@ public class Intervention {
         return idStatut;
     }
 
+    // Métier : change le statut de l'intervention après une action de workflow.
+    public void changerStatut(String idStatut) {
+        this.idStatut = idStatut;
+    }
+
     // Métier : enregistre la clôture (rapport, coût réel, date) et le nouveau statut.
     public void cloturer(String rapport, BigDecimal coutReel, LocalDate dateCloture, String idStatutCloture) {
         this.rapport = rapport;

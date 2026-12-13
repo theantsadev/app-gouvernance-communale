@@ -110,6 +110,12 @@ public class AuthException extends RuntimeException {
                 "Intervention introuvable.");
     }
 
+    public static AuthException descenteIntrouvable() {
+        return new AuthException(
+                "DESCENTE_INTROUVABLE",
+                "Descente introuvable.");
+    }
+
     public static AuthException ordreMissionIntrouvable() {
         return new AuthException(
                 "ORDRE_MISSION_INTROUVABLE",
