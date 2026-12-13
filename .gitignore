@@ -40,3 +40,5 @@ tools/todo-sync/vendor/
 *.log
 Thumbs.db
 Desktop.ini
+
+.github/
