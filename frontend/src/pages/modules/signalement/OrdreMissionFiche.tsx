@@ -5,11 +5,13 @@ import Table from "../../../components/table/Table";
 import { useChargement } from "../../../hooks/useChargement";
 import { listerDecisions } from "../../../services/decisionApi";
 import { consulterOrdreMission } from "../../../services/ordreMissionApi";
+import { listerDescentes } from "../../../services/descenteApi";
 import type { AgentResponse } from "../../../types/agent";
 import type { Colonne } from "../../../types/colonne";
 import type { DecisionResponse } from "../../../types/decision";
 import type { SectionFiche } from "../../../types/fiche";
 import type { OrdreMissionResponse } from "../../../types/ordreMission";
+import type { DescenteResponse } from "../../../types/descente";
 import { formaterDate } from "../../../utils/date";
 import { STATUTS } from "../../../utils/statuts";
 
@@ -20,7 +22,10 @@ const colonnesAgents: Colonne<AgentResponse>[] = [
 ];
 
 // Affichage : description de la fiche de l'ordre de mission
-const sectionsOrdre = (decisions: DecisionResponse[]): SectionFiche<OrdreMissionResponse>[] => [
+const sectionsOrdre = (
+    decisions: DecisionResponse[],
+    descentes: DescenteResponse[],
+): SectionFiche<OrdreMissionResponse>[] => [
     {
         titre: "Ordre de mission",
         champs: [
@@ -50,6 +55,27 @@ const sectionsOrdre = (decisions: DecisionResponse[]): SectionFiche<OrdreMission
         ],
     },
     {
+        titre: "Descentes",
+        champs: [
+            {
+                cle: "idOrdreMission",
+                libelle: "Descentes enregistrées",
+                afficher: () => descentes.length === 0
+                    ? "Aucune descente"
+                    : (
+                        <ul>
+                            {descentes.map((descente) => (
+                                <li key={descente.idDescente}>
+                                    <Link to={`/descentes/${descente.idDescente}`}>{descente.idDescente}</Link>
+                                    {" — "}{formaterDate(descente.dateDescente)}{" — "}{descente.localite}
+                                </li>
+                            ))}
+                        </ul>
+                    ),
+            },
+        ],
+    },
+    {
         titre: "Décisions",
         champs: [{ cle: "decisions", libelle: "Décisions enregistrées", afficher: () => <DecisionsListe decisions={decisions} /> }],
     },
@@ -60,16 +86,23 @@ const ChargementFiche = ({ idOrdreMission }: { idOrdreMission: string }) => {
         () => consulterOrdreMission(idOrdreMission), null, [idOrdreMission]);
     const { donnees: decisions, chargement: chargementDecisions, erreur: erreurDecisions } =
         useChargement<DecisionResponse[]>(() => listerDecisions("ORDRE_MISSION", idOrdreMission), [], [idOrdreMission]);
+    const { donnees: descentes, chargement: chargementDescentes, erreur: erreurDescentes } =
+        useChargement<DescenteResponse[]>(() => listerDescentes(idOrdreMission), [], [idOrdreMission]);
 
-    const erreurChargement = erreur ?? erreurDecisions;
+    const erreurChargement = erreur ?? erreurDecisions ?? erreurDescentes;
     if (erreurChargement) return <p role="alert">{erreurChargement.message}</p>;
-    if (chargement || chargementDecisions || !ordre) return <p>Chargement...</p>;
+    if (chargement || chargementDecisions || chargementDescentes || !ordre) return <p>Chargement...</p>;
 
     const actions = (
         <>
             <Link className="btn" to={`/interventions/${ordre.idIntervention}`}>Retour à l'intervention</Link>
             {ordre.idStatut === STATUTS.ordreMission.etabli && (
                 <Link className="btn" to={`/ordres-mission/${ordre.idOrdreMission}/decision-maire`}>Décision du maire</Link>
+            )}
+            {ordre.idStatut === STATUTS.ordreMission.vise && (
+                <Link className="btn" to={`/ordres-mission/${ordre.idOrdreMission}/descentes/creer`}>
+                    Enregistrer une descente
+                </Link>
             )}
         </>
     );
@@ -78,7 +111,7 @@ const ChargementFiche = ({ idOrdreMission }: { idOrdreMission: string }) => {
         <Fiche
             titre={`Ordre de mission ${ordre.idOrdreMission}`}
             donnees={ordre}
-            sections={sectionsOrdre(decisions)}
+            sections={sectionsOrdre(decisions, descentes)}
             actions={actions}
         />
     );
