@@ -25,3 +25,9 @@ export async function cloturerIntervention(idIntervention: string, requete: Clot
 export async function consulterIntervention(idIntervention: string): Promise<InterventionResponse> {
     return apiFetch<InterventionResponse>(`/api/socle/interventions/${idIntervention}`);
 }
+
+// Intégration : récupère les interventions liées à un objet.
+export async function listerInterventions(typeObjet: string, idObjet: string): Promise<InterventionResponse[]> {
+    const parametres = new URLSearchParams({ typeObjet, idObjet });
+    return apiFetch<InterventionResponse[]>(`/api/socle/interventions?${parametres}`);
+}

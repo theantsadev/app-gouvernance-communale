@@ -1,71 +1,56 @@
-import { useState } from "react";
-import { useNavigate } from "react-router";
-import type { AgentResponse } from "../../../types/agent";
-import type { DescenteRequest, DescenteResponse, OrdreMissionDescenteResponse } from "../../../types/descente";
+import { useNavigate, useParams } from "react-router";
 import { useChargement } from "../../../hooks/useChargement";
-import { enregistrerDescente } from "../../../services/descenteApi";
-import { listerAgents } from "../../../services/agentApi";
-import { listerOrdresMissionVises } from "../../../services/descenteApi";
+import { consulterOrdreMission } from "../../../services/ordreMissionApi";
+import { creerDescente } from "../../../services/descenteApi";
+import type { DescenteRequest } from "../../../types/descente";
+import type { OrdreMissionResponse } from "../../../types/ordreMission";
+import { STATUTS } from "../../../utils/statuts";
 import { texteVersPoint } from "../../../utils/point";
 import DescenteForm from "./DescenteForm";
 import type { DescenteSaisie } from "./DescenteForm";
 
-const DescenteCreation = () => {
-    const navigate = useNavigate();
-    const [descenteEnregistree, setDescenteEnregistree] = useState<DescenteResponse | null>(null);
-    const { donnees: agents, chargement: chargementAgents, erreur: erreurAgents } =
-        useChargement<AgentResponse[]>(listerAgents, []);
-    const { donnees: ordresMission, chargement: chargementOrdres, erreur: erreurOrdres } =
-        useChargement<OrdreMissionDescenteResponse[]>(listerOrdresMissionVises, []);
+const versRequete = (saisie: DescenteSaisie): DescenteRequest => ({
+    idOrdreMission: saisie.idOrdreMission,
+    localite: saisie.localite,
+    dateDescente: saisie.dateDescente,
+    heureArrivee: saisie.heureArrivee || null,
+    heureDepart: saisie.heureDepart || null,
+    observations: saisie.observations.trim() || null,
+    idAgents: saisie.idAgents.split(",").filter(Boolean),
+    point: texteVersPoint(saisie.point),
+});
 
-    const envoyer = async (saisie: DescenteSaisie) => {
-        const requete: DescenteRequest = {
-            type: saisie.type,
-            localite: saisie.localite,
-            dateDescente: saisie.dateDescente,
-            heureArrivee: saisie.heureArrivee || null,
-            heureDepart: saisie.heureDepart || null,
-            observations: saisie.observations.trim() || null,
-            point: texteVersPoint(saisie.point),
-            idOrdreMission: saisie.idOrdreMission || null,
-            idAgents: saisie.idAgents ? saisie.idAgents.split(",").filter(Boolean) : [],
-        };
-        setDescenteEnregistree(await enregistrerDescente(requete));
+const DescenteMissionCreation = ({ idOrdreMission }: { idOrdreMission: string }) => {
+    const navigate = useNavigate();
+    const { donnees: ordre, chargement, erreur } = useChargement<OrdreMissionResponse | null>(
+        () => consulterOrdreMission(idOrdreMission), null, [idOrdreMission]);
+
+    const envoyer = async (requete: DescenteRequest) => {
+        const reponse = await creerDescente(requete);
+        navigate(`/descentes/${reponse.idDescente}`);
     };
 
-    if (erreurAgents || erreurOrdres) {
-        return <p role="alert">{(erreurAgents ?? erreurOrdres)?.message}</p>;
-    }
-    if (chargementAgents || chargementOrdres) {
-        return <p>Chargement...</p>;
-    }
-    if (descenteEnregistree) {
-        return (
-            <section className="signalement-page signalement-succes" aria-labelledby="descente-succes-titre">
-                <h1 id="descente-succes-titre">Descente enregistrée</h1>
-                <p>Numéro de la descente : <strong>{descenteEnregistree.idDescente}</strong></p>
-                <button type="button" onClick={() => setDescenteEnregistree(null)}>
-                    Enregistrer une autre descente
-                </button>
-                <button type="button" onClick={() => navigate("/")}>Retour à l’accueil</button>
-            </section>
-        );
+    if (erreur) return <p role="alert">{erreur.message}</p>;
+    if (chargement || !ordre) return <p>Chargement...</p>;
+    if (ordre.idStatut !== STATUTS.ordreMission.vise) {
+        return <p role="alert">La descente ne peut être enregistrée qu'à partir d'un ordre de mission visé.</p>;
     }
 
     return (
         <DescenteForm
-            envoyer={envoyer}
-            annuler={() => navigate("/")}
-            ordresMission={ordresMission.map((ordre) => ({
-                valeur: ordre.idOrdreMission,
-                libelle: `${ordre.idOrdreMission} — ${ordre.destination}`,
-            }))}
-            agents={agents.map((agent) => ({
-                valeur: agent.idAgent,
-                libelle: `${agent.nom}${agent.prenom ? ` ${agent.prenom}` : ""}`,
-            }))}
+            envoyer={(saisie) => envoyer(versRequete(saisie))}
+            annuler={() => navigate(`/ordres-mission/${ordre.idOrdreMission}`)}
+            idOrdreMission={ordre.idOrdreMission}
+            destinationOrdreMission={ordre.destination}
+            agents={ordre.agents}
         />
     );
+};
+
+const DescenteCreation = () => {
+    const { idOrdreMission } = useParams();
+    if (!idOrdreMission) return <p role="alert">Ordre de mission introuvable.</p>;
+    return <DescenteMissionCreation key={idOrdreMission} idOrdreMission={idOrdreMission} />;
 };
 
 export default DescenteCreation;

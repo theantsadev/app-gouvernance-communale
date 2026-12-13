@@ -29,12 +29,12 @@ export async function ajouterPieceJointe(
 
 //Intégration : télécharge le contenu d'une pièce.
 export async function telechargerPieceJointe(idPieceJointe: string): Promise<Blob> {
-    return pjApi.fetchBlob(`/${idPieceJointe}/fichier`);
+    return pjApi.fetchBlob(`${idPieceJointe}/fichier`);
 }
 
 //Intégration : retire une pièce active.
 export async function retirerPieceJointe(idPieceJointe: string): Promise<void> {
-    return pjApi.fetch<void>(`/${idPieceJointe}/desactivation`, {
+    return pjApi.fetch<void>(`${idPieceJointe}/desactivation`, {
         method: "PATCH",
     });
 }

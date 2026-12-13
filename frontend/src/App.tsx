@@ -22,6 +22,9 @@ import OrdreMissionForm from './pages/modules/signalement/OrdreMissionForm'
 import OrdreMissionFiche from './pages/modules/signalement/OrdreMissionFiche'
 import OrdreMissionDecision from './pages/modules/signalement/OrdreMissionDecision'
 import DescenteCreation from './pages/modules/signalement/DescenteCreation'
+import DescenteFiche from './pages/modules/signalement/DescenteFiche'
+import DescenteVisaFkt from './pages/modules/signalement/DescenteVisaFkt'
+import InterventionFiche from './pages/modules/signalement/InterventionFiche'
 
 export default function App() {
   return (
@@ -45,7 +48,8 @@ export default function App() {
 
         {/* Signalements */}
         <Route path="signalements/creer" element={<SignalementForm />} />
-        <Route path="descentes/creer" element={<DescenteCreation />} />
+        <Route path="descentes/:idDescente" element={<DescenteFiche />} />
+        <Route path="descentes/:idDescente/viser-fkt" element={<DescenteVisaFkt />} />
         <Route path="signalements/:idSignalement" element={<SignalementFiche />} />
         <Route path="signalements/:idSignalement/viser-fkt" element={<SignalementVisaFkt />} />
         <Route path="signalements/:idSignalement/qualifier" element={<SignalementQualification />} />
@@ -57,13 +61,15 @@ export default function App() {
         <Route path="devis/:idDevis/decision-finance" element={<DevisDecision typeDecision="DECISION_DEVIS_FINANCE" />} />
 
         {/* Interventions : planification sous le signalement, clôture sous l'intervention */}
-        <Route path="signalements/:idSignalement/interventions/planifier" element={<InterventionPlanification />} />
-        <Route path="interventions/:idIntervention/cloturer" element={<InterventionCloture />} />
+        <Route path="signalements/:idSignalement/interventions/creer" element={<InterventionPlanification />} />
+        <Route path="interventions/:idIntervention" element={<InterventionFiche />} />
+        <Route path="interventions/:idIntervention/cloture" element={<InterventionCloture />} />
 
 
         <Route path="interventions/:idIntervention/ordres-mission/creer" element={<OrdreMissionForm />} />
         <Route path="ordres-mission/:idOrdreMission" element={<OrdreMissionFiche />} />
         <Route path="ordres-mission/:idOrdreMission/decision-maire" element={<OrdreMissionDecision />} />
+        <Route path="ordres-mission/:idOrdreMission/descentes/creer" element={<DescenteCreation />} />
       </Route>
 
 
