@@ -9,13 +9,13 @@ import static org.mockito.Mockito.when;
 
 import com.commune.app.commun.AuthException;
 import com.commune.app.commun.PointGeographique;
+import com.commune.app.commun.TypeObjet;
 import com.commune.app.signalement.dto.DemandeurRequest;
 import com.commune.app.signalement.dto.SignalementRequest;
 import com.commune.app.signalement.dto.SignalementResponse;
 import com.commune.app.signalement.entity.Signalement;
 import com.commune.app.signalement.entity.SignalementPersonne;
 import com.commune.app.signalement.repository.SignalementPersonneRepository;
-import com.commune.app.signalement.repository.SignalementPointRepository;
 import com.commune.app.signalement.repository.SignalementRepository;
 import com.commune.app.socle.entity.Canal;
 import com.commune.app.socle.entity.Fkt;
@@ -23,6 +23,7 @@ import com.commune.app.socle.entity.Personne;
 import com.commune.app.socle.entity.ServiceCommunal;
 import com.commune.app.socle.entity.Statut;
 import com.commune.app.socle.repository.PersonneRepository;
+import com.commune.app.socle.repository.PointRepository;
 import com.commune.app.socle.service.HistoriqueActionService;
 import com.commune.app.socle.service.ReferentielService;
 import java.time.LocalDate;
@@ -43,7 +44,7 @@ class SignalementServiceTest {
     private SignalementPersonneRepository signalementPersonneRepository;
 
     @Mock
-    private SignalementPointRepository signalementPointRepository;
+    private PointRepository pointRepository;
 
     @Mock
     private PersonneRepository personneRepository;
@@ -61,7 +62,7 @@ class SignalementServiceTest {
         signalementService = new SignalementService(
                 signalementRepository,
                 signalementPersonneRepository,
-                signalementPointRepository,
+                pointRepository,
                 personneRepository,
                 referentielService,
                 historiqueActionService);
@@ -113,7 +114,8 @@ class SignalementServiceTest {
         assertEquals("UTI-1", reponse.idUtilisateur());
         assertEquals("PER-00001", reponse.demandeurs().get(0).idPersonne());
         verify(signalementPersonneRepository).save(any(SignalementPersonne.class));
-        verify(signalementPointRepository).enregistrer(
+        verify(pointRepository).enregistrer(
+                TypeObjet.SIGNALEMENT,
                 "SIG-2026-0001",
                 new PointGeographique(-18.9137, 47.5361));
         verify(historiqueActionService).enregistrer(

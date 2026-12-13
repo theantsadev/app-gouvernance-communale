@@ -2,6 +2,7 @@ package com.commune.app.signalement.service;
 
 import com.commune.app.commun.AuthException;
 import com.commune.app.commun.Statuts;
+import com.commune.app.commun.TypeObjet;
 import com.commune.app.signalement.dto.DemandeurRequest;
 import com.commune.app.signalement.dto.LibellesSignalement;
 import com.commune.app.signalement.dto.PersonneResponse;
@@ -11,7 +12,6 @@ import com.commune.app.signalement.dto.SignalementResponse;
 import com.commune.app.signalement.entity.Signalement;
 import com.commune.app.signalement.entity.SignalementPersonne;
 import com.commune.app.signalement.repository.SignalementPersonneRepository;
-import com.commune.app.signalement.repository.SignalementPointRepository;
 import com.commune.app.signalement.repository.SignalementRepository;
 import com.commune.app.socle.entity.Personne;
 import com.commune.app.socle.entity.Risque;
@@ -21,6 +21,7 @@ import com.commune.app.socle.entity.TypeSignalement;
 import com.commune.app.socle.entity.Urgence;
 import com.commune.app.socle.service.HistoriqueActionService;
 import com.commune.app.socle.service.ReferentielService;
+import com.commune.app.socle.repository.PointRepository;
 import com.commune.app.socle.repository.PersonneRepository;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -45,7 +46,7 @@ public class SignalementService {
 
     private final SignalementRepository signalementRepository;
     private final SignalementPersonneRepository signalementPersonneRepository;
-    private final SignalementPointRepository signalementPointRepository;
+    private final PointRepository pointRepository;
     private final PersonneRepository personneRepository;
     private final ReferentielService referentielService;
     private final HistoriqueActionService historiqueActionService;
@@ -53,13 +54,13 @@ public class SignalementService {
     public SignalementService(
             SignalementRepository signalementRepository,
             SignalementPersonneRepository signalementPersonneRepository,
-            SignalementPointRepository signalementPointRepository,
+            PointRepository pointRepository,
             PersonneRepository personneRepository,
             ReferentielService referentielService,
             HistoriqueActionService historiqueActionService) {
         this.signalementRepository = signalementRepository;
         this.signalementPersonneRepository = signalementPersonneRepository;
-        this.signalementPointRepository = signalementPointRepository;
+        this.pointRepository = pointRepository;
         this.personneRepository = personneRepository;
         this.referentielService = referentielService;
         this.historiqueActionService = historiqueActionService;
@@ -104,7 +105,7 @@ public class SignalementService {
                 idUtilisateur);
         signalementRepository.saveAndFlush(signalement);
         if (donnees.point() != null) {
-            signalementPointRepository.enregistrer(signalement.getIdSignalement(), donnees.point());
+            pointRepository.enregistrer(TypeObjet.SIGNALEMENT, signalement.getIdSignalement(), donnees.point());
         }
 
         List<Personne> demandeurs = enregistrerDemandeurs(signalement, donnees.demandeurs());
@@ -193,7 +194,7 @@ public class SignalementService {
         Signalement signalement = chargerSignalementDuPerimetre(idSignalement, idServiceUtilisateur);
         Statut statut = referentielService.findStatut(signalement.getIdStatut());
         List<Personne> demandeurs = personneRepository.findDemandeursDuSignalement(idSignalement);
-        var point = signalementPointRepository.lire(idSignalement).orElse(null);
+        var point = pointRepository.lire(TypeObjet.SIGNALEMENT, idSignalement).orElse(null);
         return SignalementResponse.fromEntity(
                 signalement,
                 statut,
