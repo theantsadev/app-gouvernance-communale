@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { useNavigate } from "react-router";
 import ChampModeEtScan from "../../../components/form/ChampModeEtScan";
-import FormEntite from "../../../components/form/FormEntite";
+import FormEntite from "../../../components/ui/form/FormEntite";
 import { enregistrerDecision } from "../../../services/decisionApi";
 import type { ResultatDecision, TypeDecision } from "../../../types/decision";
 import type { ModeSaisie } from "../../../types/saisie";

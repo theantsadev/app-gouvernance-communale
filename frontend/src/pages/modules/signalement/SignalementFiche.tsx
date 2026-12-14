@@ -1,6 +1,6 @@
 import { Link, useLocation, useParams } from "react-router";
-import Carte from "../../../components/carte/Carte";
-import Fiche from "../../../components/fiche/Fiche";
+import Carte from "../../../components/ui/carte/Carte";
+import Fiche from "../../../components/ui/fiche/Fiche";
 import PiecesJointes from "../../../components/pieceJointe/PiecesJointes";
 import { useChargement } from "../../../hooks/useChargement";
 import { listerVisas } from "../../../services/visaApi";

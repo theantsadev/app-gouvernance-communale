@@ -1,9 +1,9 @@
 import { useChargement } from "../../../hooks/useChargement";
-import Table from "../../../components/table/Table";
+import Table from "../../../components/ui/table/Table";
 import type { Colonne } from "../../../types/colonne";
 import {useEffect, useState } from "react";
 
-import FormSection from "../../../components/form/FormSection";
+import FormSection from "../../../components/ui/form/FormSection";
 import type { AgentResponse } from "../../../types/agent";
 import { rechercherAgents } from "../../../services/agentApi";
 

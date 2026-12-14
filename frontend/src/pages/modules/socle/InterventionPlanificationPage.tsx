@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import FormEntite from "../../../components/form/FormEntite";
+import FormEntite from "../../../components/ui/form/FormEntite";
 import { creerPlanification } from "../../../services/interventionApi";
 import type { EntiteMeta } from "../../../types/entiteMeta";
 import type { PlanificationRequest } from "../../../types/intervention";

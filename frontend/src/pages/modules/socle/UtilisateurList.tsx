@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Table from "../../../components/table/Table";
+import Table from "../../../components/ui/table/Table";
 import { useChargement } from "../../../hooks/useChargement";
 import {
     desactiverUtilisateur,

@@ -1,5 +1,5 @@
 import { Route, Routes } from 'react-router'
-import Layout from './components/layout/Layout'
+import Layout from './components/ui/layout/Layout'
 import Content1 from './pages/Content1'
 import Error from './pages/Error'
 import LoginPage from './pages/modules/socle/auth/LoginPage'

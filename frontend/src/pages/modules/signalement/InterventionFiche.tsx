@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router";
-import Fiche from "../../../components/fiche/Fiche";
-import Table from "../../../components/table/Table";
+import Fiche from "../../../components/ui/fiche/Fiche";
+import Table from "../../../components/ui/table/Table";
 import { useChargement } from "../../../hooks/useChargement";
 import { consulterIntervention } from "../../../services/interventionApi";
 import { listerOrdresMission } from "../../../services/ordreMissionApi";

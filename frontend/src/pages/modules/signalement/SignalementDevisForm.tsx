@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import { useFormContext } from "../../../components/form/FormContext";
-import FormEntite from "../../../components/form/FormEntite";
-import Table from "../../../components/table/Table";
+import { useFormContext } from "../../../components/ui/form/FormContext";
+import FormEntite from "../../../components/ui/form/FormEntite";
+import Table from "../../../components/ui/table/Table";
 import { creerDevis } from "../../../services/devisApi";
 import type { Colonne } from "../../../types/colonne";
 import { maintenantPourInput } from "../../../utils/date";

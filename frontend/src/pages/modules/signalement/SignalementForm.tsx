@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import ChampFichier from "../../../components/form/ChampFichier";
-import FormEntite from "../../../components/form/FormEntite";
+import ChampFichier from "../../../components/ui/form/ChampFichier";
+import FormEntite from "../../../components/ui/form/FormEntite";
 import { ajouterPieceJointe } from "../../../services/pieceJointeApi";
 import { listerCanaux, listerFkt, listerServices } from "../../../services/referentielApi";
 import { creerSignalement } from "../../../services/signalementApi";

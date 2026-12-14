@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router";
 import DevisLignesTable from "../../../components/devis/DevisLignesTable";
-import Fiche from "../../../components/fiche/Fiche";
+import Fiche from "../../../components/ui/fiche/Fiche";
 import { useChargement } from "../../../hooks/useChargement";
 import { listerDecisions } from "../../../services/decisionApi";
 import { consulterDevis } from "../../../services/devisApi";

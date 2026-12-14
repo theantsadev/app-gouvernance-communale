@@ -1,5 +1,5 @@
 import { useNavigate, useParams } from "react-router";
-import FormEntite from "../../../components/form/FormEntite";
+import FormEntite from "../../../components/ui/form/FormEntite";
 import { useChargement } from "../../../hooks/useChargement";
 import { consulterAgent, creerAgent, modifierAgent } from "../../../services/agentApi";
 import { listerFkt, listerServices } from "../../../services/referentielApi";

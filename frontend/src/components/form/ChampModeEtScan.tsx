@@ -1,8 +1,8 @@
 import type { ModeSaisie } from "../../types/saisie";
 import { TYPES_PIECE_JOINTE } from "../../utils/fichier";
 import { messageDuChamp } from "../../utils/formulaire";
-import ChampFichier from "./ChampFichier";
-import { useFormContext } from "./FormContext";
+import ChampFichier from "../ui/form/ChampFichier";
+import { useFormContext } from "../ui/form/FormContext";
 
 type ChampModeEtScanProps = {
     mode: ModeSaisie | "";

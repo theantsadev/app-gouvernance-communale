@@ -1,4 +1,4 @@
-import Table from "../table/Table";
+import Table from "../ui/table/Table";
 import type { Colonne } from "../../types/colonne";
 import type { DevisLigneResponse } from "../../types/devis";
 import { formaterMontant } from "../../utils/montant";

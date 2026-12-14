@@ -1,6 +1,6 @@
-import ChampCarte from "../../../components/form/ChampCarte";
-import FormEntite from "../../../components/form/FormEntite";
-import { useFormContext } from "../../../components/form/FormContext";
+import ChampCarte from "../../../components/ui/form/ChampCarte";
+import FormEntite from "../../../components/ui/form/FormEntite";
+import { useFormContext } from "../../../components/ui/form/FormContext";
 import { defEntite } from "../../../utils/entiteMeta";
 import { messageDuChamp } from "../../../utils/formulaire";
 import type { AgentResponse } from "../../../types/agent";

@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router";
 import DecisionsListe from "../../../components/decision/DecisionsListe";
-import Fiche from "../../../components/fiche/Fiche";
-import Table from "../../../components/table/Table";
+import Fiche from "../../../components/ui/fiche/Fiche";
+import Table from "../../../components/ui/table/Table";
 import { useChargement } from "../../../hooks/useChargement";
 import { listerDecisions } from "../../../services/decisionApi";
 import { consulterOrdreMission } from "../../../services/ordreMissionApi";

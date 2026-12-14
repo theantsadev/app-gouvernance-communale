@@ -1,6 +1,6 @@
 import { Link, useNavigate, useParams } from "react-router";
-import FormEntite from "../../../components/form/FormEntite";
-import Table from "../../../components/table/Table";
+import FormEntite from "../../../components/ui/form/FormEntite";
+import Table from "../../../components/ui/table/Table";
 import { useChargement } from "../../../hooks/useChargement";
 import { consulterIntervention } from "../../../services/interventionApi";
 import { etablirOrdreMission } from "../../../services/ordreMissionApi";

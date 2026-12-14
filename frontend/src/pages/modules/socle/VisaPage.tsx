@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import ChampModeEtScan from "../../../components/form/ChampModeEtScan";
-import FormEntite from "../../../components/form/FormEntite";
+import FormEntite from "../../../components/ui/form/FormEntite";
 import { enregistrerVisa } from "../../../services/visaApi";
 import type { ModeSaisie } from "../../../types/saisie";
 import type { TypeVisa } from "./../../../types/visa";
