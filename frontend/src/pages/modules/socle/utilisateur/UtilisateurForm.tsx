@@ -1,10 +1,10 @@
 import { useNavigate } from "react-router";
-import FormEntite from "../../../components/ui/form/FormEntite";
-import { getAllRoles } from "../../../services/roleApi";
-import { creerUtilisateur } from "../../../services/utilisateurApi";
-import type { UtilisateurRequest } from "../../../types/utilisateur";
-import { defEntite, versOptionsSelect } from "../../../utils/entiteMeta";
-import { listerServices } from "../../../services/referentielApi";
+import FormEntite from "../../../../components/ui/form/FormEntite";
+import { getAllRoles } from "../../../../services/roleApi";
+import { creerUtilisateur } from "../../../../services/utilisateurApi";
+import type { UtilisateurRequest } from "../../../../types/utilisateur";
+import { defEntite, versOptionsSelect } from "../../../../utils/entiteMeta";
+import { listerServices } from "../../../../services/referentielApi";
 
 // Valeurs du formulaire : à plat (équivalent de l'entité)
 type UtilisateurValeurs = {

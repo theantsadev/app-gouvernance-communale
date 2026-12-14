@@ -1,12 +1,12 @@
 import { useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import FormEntite from "../../../components/ui/form/FormEntite";
-import { useChargement } from "../../../hooks/useChargement";
-import { listerRisques, listerTypesSignalement, listerUrgences } from "../../../services/referentielApi";
-import { consulterSignalement, qualifierSignalement } from "../../../services/signalementApi";
-import type { OptionResponse } from "../../../types/referentiel";
-import type { SignalementResponse } from "../../../types/signalement";
-import { defEntite, versOptionsSelect } from "../../../utils/entiteMeta";
+import FormEntite from "../../../../components/ui/form/FormEntite";
+import { useChargement } from "../../../../hooks/useChargement";
+import { listerRisques, listerTypesSignalement, listerUrgences } from "../../../../services/referentielApi";
+import { consulterSignalement, qualifierSignalement } from "../../../../services/signalementApi";
+import type { OptionResponse } from "../../../../types/referentiel";
+import type { SignalementResponse } from "../../../../types/signalement";
+import { defEntite, versOptionsSelect } from "../../../../utils/entiteMeta";
 
 type QualificationValeurs = {
     idTypeSignalement: string;

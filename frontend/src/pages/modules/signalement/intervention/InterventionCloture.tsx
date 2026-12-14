@@ -1,9 +1,9 @@
 import { useNavigate, useParams } from "react-router";
-import FormEntite from "../../../components/ui/form/FormEntite";
-import { cloturerIntervention } from "../../../services/interventionApi";
-import type { EntiteMeta } from "../../../types/entiteMeta";
-import { aujourdhuiPourInput } from "../../../utils/date";
-import { erreurChamp } from "../../../utils/formulaire";
+import FormEntite from "../../../../components/ui/form/FormEntite";
+import { cloturerIntervention } from "../../../../services/interventionApi";
+import type { EntiteMeta } from "../../../../types/entiteMeta";
+import { aujourdhuiPourInput } from "../../../../utils/date";
+import { erreurChamp } from "../../../../utils/formulaire";
 
 type ClotureValeurs = {
     rapport: string;

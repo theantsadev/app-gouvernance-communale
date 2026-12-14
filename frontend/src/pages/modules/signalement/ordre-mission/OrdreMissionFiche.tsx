@@ -1,19 +1,19 @@
 import { Link, useParams } from "react-router";
-import DecisionsListe from "../../../components/decision/DecisionsListe";
-import Fiche from "../../../components/ui/fiche/Fiche";
-import Table from "../../../components/ui/table/Table";
-import { useChargement } from "../../../hooks/useChargement";
-import { listerDecisions } from "../../../services/decisionApi";
-import { consulterOrdreMission } from "../../../services/ordreMissionApi";
-import { listerDescentes } from "../../../services/descenteApi";
-import type { AgentResponse } from "../../../types/agent";
-import type { Colonne } from "../../../types/colonne";
-import type { DecisionResponse } from "../../../types/decision";
-import type { SectionFiche } from "../../../types/fiche";
-import type { OrdreMissionResponse } from "../../../types/ordreMission";
-import type { DescenteResponse } from "../../../types/descente";
-import { formaterDate } from "../../../utils/date";
-import { STATUTS } from "../../../utils/statuts";
+import DecisionsListe from "../../../../components/decision/DecisionsListe";
+import Fiche from "../../../../components/ui/fiche/Fiche";
+import Table from "../../../../components/ui/table/Table";
+import { useChargement } from "../../../../hooks/useChargement";
+import { listerDecisions } from "../../../../services/decisionApi";
+import { consulterOrdreMission } from "../../../../services/ordreMissionApi";
+import { listerDescentes } from "../../../../services/descenteApi";
+import type { AgentResponse } from "../../../../types/agent";
+import type { Colonne } from "../../../../types/colonne";
+import type { DecisionResponse } from "../../../../types/decision";
+import type { SectionFiche } from "../../../../types/fiche";
+import type { OrdreMissionResponse } from "../../../../types/ordreMission";
+import type { DescenteResponse } from "../../../../types/descente";
+import { formaterDate } from "../../../../utils/date";
+import { STATUTS } from "../../../../utils/statuts";
 
 const colonnesAgents: Colonne<AgentResponse>[] = [
     { cle: "matricule", titre: "Matricule" },

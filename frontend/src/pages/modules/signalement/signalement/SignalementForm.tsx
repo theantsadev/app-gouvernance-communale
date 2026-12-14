@@ -1,16 +1,16 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import ChampFichier from "../../../components/ui/form/ChampFichier";
-import FormEntite from "../../../components/ui/form/FormEntite";
-import { ajouterPieceJointe } from "../../../services/pieceJointeApi";
-import { listerCanaux, listerFkt, listerServices } from "../../../services/referentielApi";
-import { creerSignalement } from "../../../services/signalementApi";
-import type { EntiteMeta } from "../../../types/entiteMeta";
-import type { DemandeurRequest, SignalementRequest, SignalementResponse } from "../../../types/signalement";
-import { versOptionsSelect } from "../../../utils/entiteMeta";
-import { texteVersPoint } from "../../../utils/point";
-import DemandeursSelection from "./DemandeursSelection";
-import "../../../assets/css/signalement-style.css";
+import ChampFichier from "../../../../components/ui/form/ChampFichier";
+import FormEntite from "../../../../components/ui/form/FormEntite";
+import { ajouterPieceJointe } from "../../../../services/pieceJointeApi";
+import { listerCanaux, listerFkt, listerServices } from "../../../../services/referentielApi";
+import { creerSignalement } from "../../../../services/signalementApi";
+import type { EntiteMeta } from "../../../../types/entiteMeta";
+import type { DemandeurRequest, SignalementRequest, SignalementResponse } from "../../../../types/signalement";
+import { versOptionsSelect } from "../../../../utils/entiteMeta";
+import { texteVersPoint } from "../../../../utils/point";
+import DemandeursSelection from "../DemandeursSelection";
+import "../../../../assets/css/signalement-style.css";
 
 type SignalementValeurs = {
     objet: string;

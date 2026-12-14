@@ -1,10 +1,10 @@
 import { Link } from "react-router";
-import Table from "../../../components/ui/table/Table";
-import { useActionLigne } from "../../../hooks/useActionLigne";
-import { useChargement } from "../../../hooks/useChargement";
-import { desactiverAgent, listerAgents } from "../../../services/agentApi";
-import type { AgentResponse } from "../../../types/agent";
-import type { Colonne } from "../../../types/colonne";
+import Table from "../../../../components/ui/table/Table";
+import { useActionLigne } from "../../../../hooks/useActionLigne";
+import { useChargement } from "../../../../hooks/useChargement";
+import { desactiverAgent, listerAgents } from "../../../../services/agentApi";
+import type { AgentResponse } from "../../../../types/agent";
+import type { Colonne } from "../../../../types/colonne";
 
 const AgentList = () => {
     const { donnees: agents, chargement, erreur, recharger } =

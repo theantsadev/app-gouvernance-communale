@@ -1,10 +1,10 @@
 import { useParams } from "react-router";
-import DevisLignesTable from "../../../components/devis/DevisLignesTable";
-import { consulterDevis } from "../../../services/devisApi";
-import type { TypeDecision } from "../../../types/decision";
-import { formaterMontant } from "../../../utils/montant";
-import { STATUTS } from "../../../utils/statuts";
-import DecisionObjet from "../socle/DecisionObjet";
+import DevisLignesTable from "../../../../components/devis/DevisLignesTable";
+import { consulterDevis } from "../../../../services/devisApi";
+import type { TypeDecision } from "../../../../types/decision";
+import { formaterMontant } from "../../../../utils/montant";
+import { STATUTS } from "../../../../utils/statuts";
+import DecisionObjet from "../../socle/DecisionObjet";
 
 type TypeDecisionDevis = Extract<TypeDecision, `DECISION_DEVIS_${string}`>;
 

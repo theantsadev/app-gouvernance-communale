@@ -1,10 +1,10 @@
 import { useNavigate, useParams } from "react-router";
-import FormEntite from "../../../components/ui/form/FormEntite";
-import { useChargement } from "../../../hooks/useChargement";
-import { consulterAgent, creerAgent, modifierAgent } from "../../../services/agentApi";
-import { listerFkt, listerServices } from "../../../services/referentielApi";
-import type { AgentRequest, AgentResponse } from "../../../types/agent";
-import { defEntite, versOptionsSelect } from "../../../utils/entiteMeta";
+import FormEntite from "../../../../components/ui/form/FormEntite";
+import { useChargement } from "../../../../hooks/useChargement";
+import { consulterAgent, creerAgent, modifierAgent } from "../../../../services/agentApi";
+import { listerFkt, listerServices } from "../../../../services/referentielApi";
+import type { AgentRequest, AgentResponse } from "../../../../types/agent";
+import { defEntite, versOptionsSelect } from "../../../../utils/entiteMeta";
 
 // Valeurs du formulaire : à plat (équivalent de l'entité)
 type AgentValeurs = {

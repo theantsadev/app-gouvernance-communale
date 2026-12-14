@@ -1,13 +1,13 @@
 import { useNavigate, useParams } from "react-router";
-import { useChargement } from "../../../hooks/useChargement";
-import { consulterOrdreMission } from "../../../services/ordreMissionApi";
-import { creerDescente } from "../../../services/descenteApi";
-import type { DescenteRequest } from "../../../types/descente";
-import type { OrdreMissionResponse } from "../../../types/ordreMission";
-import { STATUTS } from "../../../utils/statuts";
-import { texteVersPoint } from "../../../utils/point";
-import DescenteForm from "./DescenteForm";
-import type { DescenteSaisie } from "./DescenteForm";
+import { useChargement } from "../../../../hooks/useChargement";
+import { consulterOrdreMission } from "../../../../services/ordreMissionApi";
+import { creerDescente } from "../../../../services/descenteApi";
+import type { DescenteRequest } from "../../../../types/descente";
+import type { OrdreMissionResponse } from "../../../../types/ordreMission";
+import { STATUTS } from "../../../../utils/statuts";
+import { texteVersPoint } from "../../../../utils/point";
+import DescenteFormulaire from "../DescenteForm";
+import type { DescenteSaisie } from "../DescenteForm";
 
 const versRequete = (saisie: DescenteSaisie): DescenteRequest => ({
     idOrdreMission: saisie.idOrdreMission,
@@ -37,7 +37,7 @@ const DescenteMissionCreation = ({ idOrdreMission }: { idOrdreMission: string })
     }
 
     return (
-        <DescenteForm
+        <DescenteFormulaire
             envoyer={(saisie) => envoyer(versRequete(saisie))}
             annuler={() => navigate(`/ordres-mission/${ordre.idOrdreMission}`)}
             idOrdreMission={ordre.idOrdreMission}
@@ -47,10 +47,10 @@ const DescenteMissionCreation = ({ idOrdreMission }: { idOrdreMission: string })
     );
 };
 
-const DescenteCreation = () => {
+const DescenteForm = () => {
     const { idOrdreMission } = useParams();
     if (!idOrdreMission) return <p role="alert">Ordre de mission introuvable.</p>;
     return <DescenteMissionCreation key={idOrdreMission} idOrdreMission={idOrdreMission} />;
 };
 
-export default DescenteCreation;
+export default DescenteForm;

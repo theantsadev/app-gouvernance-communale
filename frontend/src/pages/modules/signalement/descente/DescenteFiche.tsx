@@ -1,15 +1,15 @@
 import { Link, useParams } from "react-router";
-import Carte from "../../../components/ui/carte/Carte";
-import Fiche from "../../../components/ui/fiche/Fiche";
-import PiecesJointes from "../../../components/pieceJointe/PiecesJointes";
-import VisaListe from "../../../components/visa/VisaListe";
-import { useChargement } from "../../../hooks/useChargement";
-import { listerVisas } from "../../../services/visaApi";
-import { consulterDescente } from "../../../services/descenteApi";
-import type { VisaResponse } from "../../../types/visa";
-import type { DescenteResponse } from "../../../types/descente";
-import type { SectionFiche } from "../../../types/fiche";
-import { formaterDate } from "../../../utils/date";
+import Carte from "../../../../components/ui/carte/Carte";
+import Fiche from "../../../../components/ui/fiche/Fiche";
+import PiecesJointes from "../../../../components/pieceJointe/PiecesJointes";
+import VisaListe from "../../../../components/visa/VisaListe";
+import { useChargement } from "../../../../hooks/useChargement";
+import { listerVisas } from "../../../../services/visaApi";
+import { consulterDescente } from "../../../../services/descenteApi";
+import type { VisaResponse } from "../../../../types/visa";
+import type { DescenteResponse } from "../../../../types/descente";
+import type { SectionFiche } from "../../../../types/fiche";
+import { formaterDate } from "../../../../utils/date";
 
 
 

@@ -1,5 +1,5 @@
 import { useParams } from "react-router";
-import VisaPage from "../../modules/socle/VisaPage";
+import VisaPage from "../../socle/VisaPage";
 
 const SignalementVisaFkt = () => {
     const { idSignalement } = useParams();

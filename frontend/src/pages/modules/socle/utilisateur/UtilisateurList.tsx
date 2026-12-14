@@ -1,14 +1,14 @@
 import { useState } from "react";
-import Table from "../../../components/ui/table/Table";
-import { useChargement } from "../../../hooks/useChargement";
+import Table from "../../../../components/ui/table/Table";
+import { useChargement } from "../../../../hooks/useChargement";
 import {
     desactiverUtilisateur,
     listerUtilisateurs,
     reinitialiserMotDePasse,
-} from "../../../services/utilisateurApi";
-import type { ApiError } from "../../../types/api";
-import type { Colonne } from "../../../types/colonne";
-import type { UtilisateurListeResponse } from "../../../types/utilisateur";
+} from "../../../../services/utilisateurApi";
+import type { ApiError } from "../../../../types/api";
+import type { Colonne } from "../../../../types/colonne";
+import type { UtilisateurListeResponse } from "../../../../types/utilisateur";
 
 type MotDePasseAffiche = { email: string; motDePasseTemporaire: string };
 

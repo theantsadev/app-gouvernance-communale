@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import { useFormContext } from "../../../components/ui/form/FormContext";
-import FormEntite from "../../../components/ui/form/FormEntite";
-import Table from "../../../components/ui/table/Table";
-import { creerDevis } from "../../../services/devisApi";
-import type { Colonne } from "../../../types/colonne";
-import { maintenantPourInput } from "../../../utils/date";
-import { defEntite } from "../../../utils/entiteMeta";
-import { erreurChamp, messageDuChamp } from "../../../utils/formulaire";
-import { arrondir, formaterMontant, versNombre } from "../../../utils/montant";
+import { useFormContext } from "../../../../components/ui/form/FormContext";
+import FormEntite from "../../../../components/ui/form/FormEntite";
+import Table from "../../../../components/ui/table/Table";
+import { creerDevis } from "../../../../services/devisApi";
+import type { Colonne } from "../../../../types/colonne";
+import { maintenantPourInput } from "../../../../utils/date";
+import { defEntite } from "../../../../utils/entiteMeta";
+import { erreurChamp, messageDuChamp } from "../../../../utils/formulaire";
+import { arrondir, formaterMontant, versNombre } from "../../../../utils/montant";
 
 // Affichage : unités proposées pour les lignes du devis.
 const UNITES_DEVIS = ["Kg", "m", "m²", "m³", "Sac", "Unité", "Forfait"];
@@ -227,10 +227,10 @@ const DevisFormulaire = ({ idSignalement }: { idSignalement: string }) => {
     );
 };
 
-const SignalementDevisForm = () => {
+const DevisForm = () => {
     const { idSignalement } = useParams();
     if (!idSignalement) return <p role="alert">Signalement introuvable.</p>;
     return <DevisFormulaire key={idSignalement} idSignalement={idSignalement} />;
 };
 
-export default SignalementDevisForm;
+export default DevisForm;

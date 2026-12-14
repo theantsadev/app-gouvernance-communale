@@ -1,20 +1,20 @@
 import { Link, useLocation, useParams } from "react-router";
-import Carte from "../../../components/ui/carte/Carte";
-import Fiche from "../../../components/ui/fiche/Fiche";
-import PiecesJointes from "../../../components/pieceJointe/PiecesJointes";
-import { useChargement } from "../../../hooks/useChargement";
-import { listerVisas } from "../../../services/visaApi";
-import { consulterSignalement } from "../../../services/signalementApi";
-import type { SignalementResponse } from "../../../types/signalement";
-import type { VisaResponse } from "../../../types/visa";
-import type { SectionFiche } from "../../../types/fiche";
-import { formaterDate, formaterDateHeure } from "../../../utils/date";
-import { listerDevis } from "../../../services/devisApi";
-import type { DevisResponse } from "../../../types/devis";
-import { listerInterventions } from "../../../services/interventionApi";
-import type { InterventionResponse } from "../../../types/intervention";
-import { formaterMontant } from "../../../utils/montant";
-import { STATUTS } from "../../../utils/statuts";
+import Carte from "../../../../components/ui/carte/Carte";
+import Fiche from "../../../../components/ui/fiche/Fiche";
+import PiecesJointes from "../../../../components/pieceJointe/PiecesJointes";
+import { useChargement } from "../../../../hooks/useChargement";
+import { listerVisas } from "../../../../services/visaApi";
+import { consulterSignalement } from "../../../../services/signalementApi";
+import type { SignalementResponse } from "../../../../types/signalement";
+import type { VisaResponse } from "../../../../types/visa";
+import type { SectionFiche } from "../../../../types/fiche";
+import { formaterDate, formaterDateHeure } from "../../../../utils/date";
+import { listerDevis } from "../../../../services/devisApi";
+import type { DevisResponse } from "../../../../types/devis";
+import { listerInterventions } from "../../../../services/interventionApi";
+import type { InterventionResponse } from "../../../../types/intervention";
+import { formaterMontant } from "../../../../utils/montant";
+import { STATUTS } from "../../../../utils/statuts";
 
 const sectionsSignalement = (
     visaFkt: VisaResponse | undefined,

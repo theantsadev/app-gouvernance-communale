@@ -1,17 +1,17 @@
 import { Link, useParams } from "react-router";
-import Fiche from "../../../components/ui/fiche/Fiche";
-import Table from "../../../components/ui/table/Table";
-import { useChargement } from "../../../hooks/useChargement";
-import { consulterIntervention } from "../../../services/interventionApi";
-import { listerOrdresMission } from "../../../services/ordreMissionApi";
-import type { AgentResponse } from "../../../types/agent";
-import type { Colonne } from "../../../types/colonne";
-import type { SectionFiche } from "../../../types/fiche";
-import type { InterventionResponse } from "../../../types/intervention";
-import type { OrdreMissionResponse } from "../../../types/ordreMission";
-import { formaterDate } from "../../../utils/date";
-import { formaterMontant } from "../../../utils/montant";
-import { STATUTS } from "../../../utils/statuts";
+import Fiche from "../../../../components/ui/fiche/Fiche";
+import Table from "../../../../components/ui/table/Table";
+import { useChargement } from "../../../../hooks/useChargement";
+import { consulterIntervention } from "../../../../services/interventionApi";
+import { listerOrdresMission } from "../../../../services/ordreMissionApi";
+import type { AgentResponse } from "../../../../types/agent";
+import type { Colonne } from "../../../../types/colonne";
+import type { SectionFiche } from "../../../../types/fiche";
+import type { InterventionResponse } from "../../../../types/intervention";
+import type { OrdreMissionResponse } from "../../../../types/ordreMission";
+import { formaterDate } from "../../../../utils/date";
+import { formaterMontant } from "../../../../utils/montant";
+import { STATUTS } from "../../../../utils/statuts";
 
 const colonnesAgents: Colonne<AgentResponse>[] = [
     { cle: "matricule", titre: "Matricule" },

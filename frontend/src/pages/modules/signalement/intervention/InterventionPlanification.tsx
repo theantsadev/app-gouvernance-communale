@@ -1,5 +1,5 @@
 import { useParams } from "react-router";
-import InterventionPlanificationPage from "../../modules/socle/InterventionPlanificationPage";
+import InterventionPlanificationPage from "../../socle/InterventionPlanificationPage";
 
 const InterventionPlanification = () => {
     const { idSignalement } = useParams();

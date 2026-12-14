@@ -1,16 +1,16 @@
 import { Link, useParams } from "react-router";
-import DevisLignesTable from "../../../components/devis/DevisLignesTable";
-import Fiche from "../../../components/ui/fiche/Fiche";
-import { useChargement } from "../../../hooks/useChargement";
-import { listerDecisions } from "../../../services/decisionApi";
-import { consulterDevis } from "../../../services/devisApi";
-import type { DecisionResponse, TypeDecision } from "../../../types/decision";
-import type { DevisResponse } from "../../../types/devis";
-import type { SectionFiche } from "../../../types/fiche";
-import { formaterDateHeure } from "../../../utils/date";
-import { formaterMontant } from "../../../utils/montant";
-import { STATUTS } from "../../../utils/statuts";
-import DecisionsListe from "../../../components/decision/DecisionsListe";
+import DevisLignesTable from "../../../../components/devis/DevisLignesTable";
+import Fiche from "../../../../components/ui/fiche/Fiche";
+import { useChargement } from "../../../../hooks/useChargement";
+import { listerDecisions } from "../../../../services/decisionApi";
+import { consulterDevis } from "../../../../services/devisApi";
+import type { DecisionResponse, TypeDecision } from "../../../../types/decision";
+import type { DevisResponse } from "../../../../types/devis";
+import type { SectionFiche } from "../../../../types/fiche";
+import { formaterDateHeure } from "../../../../utils/date";
+import { formaterMontant } from "../../../../utils/montant";
+import { STATUTS } from "../../../../utils/statuts";
+import DecisionsListe from "../../../../components/decision/DecisionsListe";
 
 
 
