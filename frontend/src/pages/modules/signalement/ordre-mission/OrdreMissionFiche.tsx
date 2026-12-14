@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router";
-import DecisionsListe from "../../../../components/decision/DecisionsListe";
+import DecisionsListe from "../../../../components/metier/decision/DecisionsListe";
 import Fiche from "../../../../components/ui/fiche/Fiche";
 import Table from "../../../../components/ui/table/Table";
 import { useChargement } from "../../../../hooks/useChargement";

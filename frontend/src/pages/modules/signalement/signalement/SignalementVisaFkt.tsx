@@ -1,12 +1,12 @@
 import { useParams } from "react-router";
-import VisaPage from "../../socle/VisaPage";
+import VisaFormulaire from "../../../../components/metier/visa/VisaFormulaire";
 
 const SignalementVisaFkt = () => {
     const { idSignalement } = useParams();
     if (!idSignalement) return <p role="alert">Signalement introuvable.</p>;
 
     return (
-        <VisaPage
+        <VisaFormulaire
             typeVisa="VISA_FKT"
             idObjet={idSignalement}
             titre="Viser le signalement"

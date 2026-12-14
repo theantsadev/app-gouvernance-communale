@@ -6,8 +6,8 @@ import type { DescenteRequest } from "../../../../types/descente";
 import type { OrdreMissionResponse } from "../../../../types/ordreMission";
 import { STATUTS } from "../../../../utils/statuts";
 import { texteVersPoint } from "../../../../utils/point";
-import DescenteFormulaire from "../DescenteForm";
-import type { DescenteSaisie } from "../DescenteForm";
+import DescenteFormulaire from "./components/DescenteFormulaire";
+import type { DescenteSaisie } from "./components/DescenteFormulaire";
 
 const versRequete = (saisie: DescenteSaisie): DescenteRequest => ({
     idOrdreMission: saisie.idOrdreMission,

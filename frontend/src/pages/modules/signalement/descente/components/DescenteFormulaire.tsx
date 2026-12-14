@@ -1,10 +1,10 @@
-import ChampCarte from "../../../components/ui/form/ChampCarte";
-import FormEntite from "../../../components/ui/form/FormEntite";
-import { useFormContext } from "../../../components/ui/form/FormContext";
-import { defEntite } from "../../../utils/entiteMeta";
-import { messageDuChamp } from "../../../utils/formulaire";
-import type { AgentResponse } from "../../../types/agent";
-import "../../../assets/css/signalement-style.css";
+import ChampCarte from "../../../../../components/ui/form/ChampCarte";
+import FormEntite from "../../../../../components/ui/form/FormEntite";
+import { useFormContext } from "../../../../../components/ui/form/FormContext";
+import { defEntite } from "../../../../../utils/entiteMeta";
+import { messageDuChamp } from "../../../../../utils/formulaire";
+import type { AgentResponse } from "../../../../../types/agent";
+import "../../../../../assets/css/signalement-style.css";
 
 export type DescenteSaisie = {
     idOrdreMission: string;
@@ -17,7 +17,7 @@ export type DescenteSaisie = {
     point: string;
 };
 
-export type DescenteFormProps = {
+export type DescenteFormulaireProps = {
     envoyer: (saisie: DescenteSaisie) => Promise<void>;
     annuler: () => void;
     agents: AgentResponse[];
@@ -68,13 +68,13 @@ const AgentsSelection = ({ agents }: { agents: AgentResponse[] }) => {
     );
 };
 
-const DescenteForm = ({
+const DescenteFormulaire = ({
     envoyer,
     annuler,
     agents,
     idOrdreMission,
     destinationOrdreMission,
-}: DescenteFormProps) => (
+}: DescenteFormulaireProps) => (
     <section className="signalement-page" aria-labelledby="descente-titre">
         <header className="signalement-entete">
             <h1 id="descente-titre">Enregistrer une descente — ordre de mission {idOrdreMission}</h1>
@@ -104,4 +104,4 @@ const DescenteForm = ({
     </section>
 );
 
-export default DescenteForm;
+export default DescenteFormulaire;

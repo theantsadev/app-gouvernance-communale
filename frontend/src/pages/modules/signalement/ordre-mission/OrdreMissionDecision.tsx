@@ -2,7 +2,7 @@ import { useParams } from "react-router";
 import { consulterOrdreMission } from "../../../../services/ordreMissionApi";
 import { formaterDate } from "../../../../utils/date";
 import { STATUTS } from "../../../../utils/statuts";
-import DecisionObjet from "../../socle/DecisionObjet";
+import DecisionObjet from "../../../../components/metier/decision/DecisionObjet";
 
 const OrdreMissionDecision = () => {
     const { idOrdreMission } = useParams();

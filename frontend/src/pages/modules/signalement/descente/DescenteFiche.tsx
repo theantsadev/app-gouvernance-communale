@@ -1,8 +1,8 @@
 import { Link, useParams } from "react-router";
 import Carte from "../../../../components/ui/carte/Carte";
 import Fiche from "../../../../components/ui/fiche/Fiche";
-import PiecesJointes from "../../../../components/pieceJointe/PiecesJointes";
-import VisaListe from "../../../../components/visa/VisaListe";
+import PiecesJointes from "../../../../components/metier/piece-jointe/PiecesJointes";
+import VisaListe from "../../../../components/metier/visa/VisaListe";
 import { useChargement } from "../../../../hooks/useChargement";
 import { listerVisas } from "../../../../services/visaApi";
 import { consulterDescente } from "../../../../services/descenteApi";

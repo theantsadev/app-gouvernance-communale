@@ -1,12 +1,12 @@
 import { useParams } from "react-router";
-import VisaPage from "../../socle/VisaPage";
+import VisaFormulaire from "../../../../components/metier/visa/VisaFormulaire";
 
 const DescenteVisaFkt = () => {
     const { idDescente } = useParams();
     if (!idDescente) return <p role="alert">Descente introuvable.</p>;
 
     return (
-        <VisaPage
+        <VisaFormulaire
             typeVisa="VISA_FKT_DESCENTE"
             idObjet={idDescente}
             titre="Viser la descente"

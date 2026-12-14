@@ -1,17 +1,17 @@
 import { useState } from "react";
-import { useActionLigne } from "../../hooks/useActionLigne";
-import { useChargement } from "../../hooks/useChargement";
+import { useActionLigne } from "../../../hooks/useActionLigne";
+import { useChargement } from "../../../hooks/useChargement";
 import {
     ajouterPieceJointe,
     listerPiecesJointes,
     retirerPieceJointe,
     telechargerPieceJointe,
-} from "../../services/pieceJointeApi";
-import type { Colonne } from "../../types/colonne";
-import type { PieceJointeResponse } from "../../types/pieceJointe";
-import { TYPES_PIECE_JOINTE, enregistrerFichier, formaterTaille } from "../../utils/fichier";
-import ChampFichier from "../ui/form/ChampFichier";
-import Table from "../ui/table/Table";
+} from "../../../services/pieceJointeApi";
+import type { Colonne } from "../../../types/colonne";
+import type { PieceJointeResponse } from "../../../types/pieceJointe";
+import { TYPES_PIECE_JOINTE, enregistrerFichier, formaterTaille } from "../../../utils/fichier";
+import ChampFichier from "../../ui/form/ChampFichier";
+import Table from "../../ui/table/Table";
 
 type PiecesJointesProps = {
     typeObjet: string;     // ex. "SIGNALEMENT"

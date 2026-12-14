@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { useNavigate } from "react-router";
-import ChampModeEtScan from "../../../components/form/ChampModeEtScan";
-import FormEntite from "../../../components/ui/form/FormEntite";
+import ChampModeEtScan from "../saisie/ChampModeEtScan";
+import FormEntite from "../../ui/form/FormEntite";
 import { enregistrerDecision } from "../../../services/decisionApi";
 import type { ResultatDecision, TypeDecision } from "../../../types/decision";
 import type { ModeSaisie } from "../../../types/saisie";
@@ -9,7 +9,7 @@ import { maintenantPourInput } from "../../../utils/date";
 import { defEntite } from "../../../utils/entiteMeta";
 import { erreurChamp } from "../../../utils/formulaire";
 
-type DecisionPageProps = {
+type DecisionFormulaireProps = {
     typeDecision: TypeDecision;  // ex. "DECISION_DEVIS_MAIRE"
     idObjet: string;             // l'objet décidé (devis, ordre de mission...)
     titre: string;               // ex. "Valider le devis"
@@ -45,7 +45,7 @@ const decisionMeta = defEntite<DecisionValeurs>({
     dateDecision: { label: "Date de décision", type: "datetime-local", required: true },
 });
 
-const DecisionPage = ({ typeDecision, idObjet, titre, libelleBouton, cheminRetour, contexte }: DecisionPageProps) => {
+const DecisionFormulaire = ({ typeDecision, idObjet, titre, libelleBouton, cheminRetour, contexte }: DecisionFormulaireProps) => {
     const navigate = useNavigate();
     const [mode, setMode] = useState<ModeSaisie | "">("");
     const [fichier, setFichier] = useState<File | null>(null);
@@ -98,4 +98,4 @@ const DecisionPage = ({ typeDecision, idObjet, titre, libelleBouton, cheminRetou
     );
 };
 
-export default DecisionPage;
+export default DecisionFormulaire;

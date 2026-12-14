@@ -1,7 +1,7 @@
-import Table from "../ui/table/Table";
-import type { Colonne } from "../../types/colonne";
-import type { DevisLigneResponse } from "../../types/devis";
-import { formaterMontant } from "../../utils/montant";
+import Table from "../../../../../components/ui/table/Table";
+import type { Colonne } from "../../../../../types/colonne";
+import type { DevisLigneResponse } from "../../../../../types/devis";
+import { formaterMontant } from "../../../../../utils/montant";
 
 const colonnes: Colonne<DevisLigneResponse>[] = [
     { cle: "designation", titre: "Désignation" },

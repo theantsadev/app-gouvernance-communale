@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { useChargement } from "../../../hooks/useChargement";
 import { listerDecisions } from "../../../services/decisionApi";
 import type { DecisionResponse, TypeDecision } from "../../../types/decision";
-import DecisionPage from "./DecisionPage";
+import DecisionFormulaire from "./DecisionFormulaire";
 
 type ObjetDecide = { idStatut: string; libelleStatut: string };
 
@@ -56,7 +56,7 @@ const DecisionObjet = <T extends ObjetDecide>({
     }
 
     return (
-        <DecisionPage
+        <DecisionFormulaire
             typeDecision={typeDecision}
             idObjet={idObjet}
             titre={titre}

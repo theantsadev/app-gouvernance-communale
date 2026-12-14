@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import FormEntite from "../../../components/ui/form/FormEntite";
-import { creerPlanification } from "../../../services/interventionApi";
-import type { EntiteMeta } from "../../../types/entiteMeta";
-import type { PlanificationRequest } from "../../../types/intervention";
-import AgentsSelection from "../signalement/AgentsSelection";
-import type { AgentResponse } from "../../../types/agent";
+import FormEntite from "../../../../../components/ui/form/FormEntite";
+import { creerPlanification } from "../../../../../services/interventionApi";
+import type { EntiteMeta } from "../../../../../types/entiteMeta";
+import type { PlanificationRequest } from "../../../../../types/intervention";
+import AgentsSelection from "../../../socle/agent/components/AgentsSelection";
+import type { AgentResponse } from "../../../../../types/agent";
 
 type PlanificationValeurs = {
     idObjet: string;
@@ -42,13 +42,13 @@ const versPlanificationRequest = (
     agentIds: agents.map((agent) => agent.idAgent)
 });
 
-type InterventionPlanificationProps = {
+type PlanificationFormulaireProps = {
     idObjet: string,
     typeObjet: string
 }
 
 
-const InterventionPlanificationPage = ({ idObjet, typeObjet }: InterventionPlanificationProps) => {
+const PlanificationFormulaire = ({ idObjet, typeObjet }: PlanificationFormulaireProps) => {
     const navigate = useNavigate();
     const [agents, setAgents] = useState<AgentResponse[]>([]);
 
@@ -87,4 +87,4 @@ const InterventionPlanificationPage = ({ idObjet, typeObjet }: InterventionPlani
     );
 };
 
-export default InterventionPlanificationPage;
+export default PlanificationFormulaire;

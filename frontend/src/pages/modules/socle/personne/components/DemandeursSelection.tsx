@@ -1,13 +1,13 @@
-import { useChargement } from "../../../hooks/useChargement";
-import { rechercherPersonnes } from "../../../services/signalementApi";
-import type { DemandeurRequest, PersonneResponse } from "../../../types/signalement";
-import type { EntiteMeta } from "../../../types/entiteMeta";
-import FormEntite from "../../../components/ui/form/FormEntite";
-import Table from "../../../components/ui/table/Table";
-import type { Colonne } from "../../../types/colonne";
+import { useChargement } from "../../../../../hooks/useChargement";
+import { rechercherPersonnes } from "../../../../../services/signalementApi";
+import type { DemandeurRequest, PersonneResponse } from "../../../../../types/signalement";
+import type { EntiteMeta } from "../../../../../types/entiteMeta";
+import FormEntite from "../../../../../components/ui/form/FormEntite";
+import Table from "../../../../../components/ui/table/Table";
+import type { Colonne } from "../../../../../types/colonne";
 import { useCallback, useEffect, useState } from "react";
-import Popup from "../../../components/ui/popup/Popup";
-import FormSection from "../../../components/ui/form/FormSection";
+import Popup from "../../../../../components/ui/popup/Popup";
+import FormSection from "../../../../../components/ui/form/FormSection";
 
 type DemandeursSelectionProps = {
     demandeurs: DemandeurRequest[];

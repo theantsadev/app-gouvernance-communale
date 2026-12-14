@@ -9,7 +9,7 @@ import type { EntiteMeta } from "../../../../types/entiteMeta";
 import type { DemandeurRequest, SignalementRequest, SignalementResponse } from "../../../../types/signalement";
 import { versOptionsSelect } from "../../../../utils/entiteMeta";
 import { texteVersPoint } from "../../../../utils/point";
-import DemandeursSelection from "../DemandeursSelection";
+import DemandeursSelection from "../../socle/personne/components/DemandeursSelection";
 import "../../../../assets/css/signalement-style.css";
 
 type SignalementValeurs = {

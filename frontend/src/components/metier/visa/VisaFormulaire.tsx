@@ -1,15 +1,15 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import ChampModeEtScan from "../../../components/form/ChampModeEtScan";
-import FormEntite from "../../../components/ui/form/FormEntite";
+import ChampModeEtScan from "../saisie/ChampModeEtScan";
+import FormEntite from "../../ui/form/FormEntite";
 import { enregistrerVisa } from "../../../services/visaApi";
 import type { ModeSaisie } from "../../../types/saisie";
-import type { TypeVisa } from "./../../../types/visa";
+import type { TypeVisa } from "../../../types/visa";
 import { maintenantPourInput } from "../../../utils/date";
 import { defEntite } from "../../../utils/entiteMeta";
 import { erreurChamp } from "../../../utils/formulaire";
 
-type VisaPageProps = {
+type VisaFormulaireProps = {
     typeVisa: TypeVisa;          // ex. "VISA_FKT"
     idObjet: string;             // l'objet visé (signalement, descente...)
     titre: string;               // ex. "Viser le signalement"
@@ -31,7 +31,7 @@ const visaMeta = defEntite<VisaValeurs>({
 });
 
 
-const VisaPage = ({ typeVisa, idObjet, titre, libelleBouton, cheminRetour }: VisaPageProps) => {
+const VisaFormulaire = ({ typeVisa, idObjet, titre, libelleBouton, cheminRetour }: VisaFormulaireProps) => {
     const navigate = useNavigate();
     const [mode, setMode] = useState<ModeSaisie | "">("");
     const [fichier, setFichier] = useState<File | null>(null);
@@ -78,4 +78,4 @@ const VisaPage = ({ typeVisa, idObjet, titre, libelleBouton, cheminRetour }: Vis
     );
 };
 
-export default VisaPage;
+export default VisaFormulaire;

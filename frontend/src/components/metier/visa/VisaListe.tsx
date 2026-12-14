@@ -1,5 +1,5 @@
-import type { VisaResponse } from "../../types/visa";
-import { formaterDateHeure } from "../../utils/date";
+import type { VisaResponse } from "../../../types/visa";
+import { formaterDateHeure } from "../../../utils/date";
 
 // Affichage : visas enregistrés sur un objet
 const VisaListe = ({ visas }: { visas: VisaResponse[] }) =>

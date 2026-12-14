@@ -1,6 +1,6 @@
-import type { DecisionResponse } from "../../types/decision";
-import { formaterDateHeure } from "../../utils/date";
-import { LIBELLES_DECISION } from "../../utils/decision";
+import type { DecisionResponse } from "../../../types/decision";
+import { formaterDateHeure } from "../../../utils/date";
+import { LIBELLES_DECISION } from "../../../utils/decision";
 
 // Affichage : décisions enregistrées sur un objet
 const DecisionsListe = ({ decisions }: { decisions: DecisionResponse[] }) =>
