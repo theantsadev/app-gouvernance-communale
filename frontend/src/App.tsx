@@ -1,30 +1,30 @@
 import { Route, Routes } from 'react-router'
-import Layout from './components/layout/Layout'
+import Layout from './components/ui/layout/Layout'
 import Content1 from './pages/Content1'
 import Error from './pages/Error'
 import LoginPage from './pages/modules/socle/auth/LoginPage'
-import RoleList from './pages/modules/socle/RoleList'
-import RolePermission from './pages/modules/socle/RolePermission'
-import UtilisateurForm from './pages/modules/socle/UtilisateurForm'
-import UtilisateurList from './pages/modules/socle/UtilisateurList'
-import AgentList from './pages/modules/socle/AgentList'
-import AgentForm from './pages/modules/socle/AgentForm'
-import SignalementForm from './pages/modules/signalement/SignalementForm'
-import SignalementFiche from './pages/modules/signalement/SignalementFiche'
-import SignalementVisaFkt from './pages/modules/signalement/SignalementVisaFkt'
-import SignalementQualification from './pages/modules/signalement/SignalementQualification'
-import SignalementDevisForm from './pages/modules/signalement/SignalementDevisForm'
-import DevisDecision from './pages/modules/signalement/DevisDecision'
-import DevisFiche from './pages/modules/signalement/DevisFiche'
-import InterventionPlanification from './pages/modules/signalement/InterventionPlanification'
-import InterventionCloture from './pages/modules/socle/InterventionCloture'
-import OrdreMissionForm from './pages/modules/signalement/OrdreMissionForm'
-import OrdreMissionFiche from './pages/modules/signalement/OrdreMissionFiche'
-import OrdreMissionDecision from './pages/modules/signalement/OrdreMissionDecision'
-import DescenteCreation from './pages/modules/signalement/DescenteCreation'
-import DescenteFiche from './pages/modules/signalement/DescenteFiche'
-import DescenteVisaFkt from './pages/modules/signalement/DescenteVisaFkt'
-import InterventionFiche from './pages/modules/signalement/InterventionFiche'
+import RoleList from './pages/modules/socle/role/RoleList'
+import RolePermission from './pages/modules/socle/role/RolePermission'
+import UtilisateurForm from './pages/modules/socle/utilisateur/UtilisateurForm'
+import UtilisateurList from './pages/modules/socle/utilisateur/UtilisateurList'
+import AgentList from './pages/modules/socle/agent/AgentList'
+import AgentForm from './pages/modules/socle/agent/AgentForm'
+import SignalementForm from './pages/modules/signalement/signalement/SignalementForm'
+import SignalementFiche from './pages/modules/signalement/signalement/SignalementFiche'
+import SignalementVisaFkt from './pages/modules/signalement/signalement/SignalementVisaFkt'
+import SignalementQualification from './pages/modules/signalement/signalement/SignalementQualification'
+import DevisForm from './pages/modules/signalement/devis/DevisForm'
+import DevisDecision from './pages/modules/signalement/devis/DevisDecision'
+import DevisFiche from './pages/modules/signalement/devis/DevisFiche'
+import InterventionPlanification from './pages/modules/signalement/intervention/InterventionPlanification'
+import InterventionCloture from './pages/modules/signalement/intervention/InterventionCloture'
+import OrdreMissionForm from './pages/modules/signalement/ordre-mission/OrdreMissionForm'
+import OrdreMissionFiche from './pages/modules/signalement/ordre-mission/OrdreMissionFiche'
+import OrdreMissionDecision from './pages/modules/signalement/ordre-mission/OrdreMissionDecision'
+import DescenteForm from './pages/modules/signalement/descente/DescenteForm'
+import DescenteFiche from './pages/modules/signalement/descente/DescenteFiche'
+import DescenteVisaFkt from './pages/modules/signalement/descente/DescenteVisaFkt'
+import InterventionFiche from './pages/modules/signalement/intervention/InterventionFiche'
 
 export default function App() {
   return (
@@ -55,7 +55,7 @@ export default function App() {
         <Route path="signalements/:idSignalement/qualifier" element={<SignalementQualification />} />
 
         {/* Devis : création sous le signalement, le reste sous le devis */}
-        <Route path="signalements/:idSignalement/devis/creer" element={<SignalementDevisForm />} />
+        <Route path="signalements/:idSignalement/devis/creer" element={<DevisForm />} />
         <Route path="devis/:idDevis" element={<DevisFiche />} />
         <Route path="devis/:idDevis/decision-maire" element={<DevisDecision typeDecision="DECISION_DEVIS_MAIRE" />} />
         <Route path="devis/:idDevis/decision-finance" element={<DevisDecision typeDecision="DECISION_DEVIS_FINANCE" />} />
@@ -69,7 +69,7 @@ export default function App() {
         <Route path="interventions/:idIntervention/ordres-mission/creer" element={<OrdreMissionForm />} />
         <Route path="ordres-mission/:idOrdreMission" element={<OrdreMissionFiche />} />
         <Route path="ordres-mission/:idOrdreMission/decision-maire" element={<OrdreMissionDecision />} />
-        <Route path="ordres-mission/:idOrdreMission/descentes/creer" element={<DescenteCreation />} />
+        <Route path="ordres-mission/:idOrdreMission/descentes/creer" element={<DescenteForm />} />
       </Route>
 
 
