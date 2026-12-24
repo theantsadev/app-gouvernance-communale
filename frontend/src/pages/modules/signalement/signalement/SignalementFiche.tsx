@@ -21,101 +21,101 @@ const sectionsSignalement = (
     devisListe: DevisResponse[],
     interventions: InterventionResponse[],
 ): SectionFiche<SignalementResponse>[] => [
-    {
-        titre: "Réception",
-        champs: [
-            { cle: "idSignalement", libelle: "Numéro d'arrivée" },
-            { cle: "libelleStatut", libelle: "Statut" },
-            { cle: "dateReception", libelle: "Date de réception", afficher: (s) => formaterDate(s.dateReception) },
-            { cle: "dateLettre", libelle: "Date de la lettre", afficher: (s) => s.dateLettre ? formaterDate(s.dateLettre) : null },
-            { cle: "libelleCanal", libelle: "Canal" },
-            { cle: "dateCreation", libelle: "Enregistré le", afficher: (s) => formaterDateHeure(s.dateCreation) },
-        ],
-    },
-    {
-        titre: "Demande",
-        champs: [
-            { cle: "objet", libelle: "Objet" },
-            { cle: "description", libelle: "Description" },
-            {
-                cle: "demandeurs",
-                libelle: "Demandeurs",
-                afficher: (s) => s.demandeurs.length === 0 ? null : (
-                    <ul>
-                        {s.demandeurs.map((demandeur) => (
-                            <li key={demandeur.idPersonne}>
-                                {demandeur.prenom} {demandeur.nom}
-                                {demandeur.telephone ? ` — ${demandeur.telephone}` : ""}
-                            </li>
-                        ))}
-                    </ul>
-                ),
-            },
-        ],
-    },
-    {
-        titre: "Localisation",
-        champs: [
-            { cle: "libelleFkt", libelle: "Fokontany" },
-            { cle: "quartier", libelle: "Quartier" },
-            { cle: "lot", libelle: "Lot" },
-            { cle: "point", libelle: "Point", afficher: (s) => s.point ? <Carte point={s.point} hauteur="16rem" /> : null },
-        ],
-    },
-    {
-        titre: "Traitement",
-        champs: [
-            { cle: "libelleService", libelle: "Service" },
-            { cle: "libelleTypeSignalement", libelle: "Type de signalement" },
-            { cle: "libelleUrgence", libelle: "Urgence" },
-            { cle: "libellesRisques", libelle: "Risques", afficher: (s) => s.libellesRisques.length > 0 ? s.libellesRisques.join(", ") : null },
-            {
-                cle: "visaFkt",
-                libelle: "Visa du chef FKT",
-                afficher: () => visaFkt
-                    ? `${visaFkt.signataireNom}${visaFkt.signataireFonction ? `, ${visaFkt.signataireFonction}` : ""} — ${formaterDateHeure(visaFkt.dateVisa)} (${visaFkt.mode === "PAPIER" ? "papier" : "électronique"})`
-                    : "Non visé",
-            },
-            {
-                cle: "devis",
-                libelle: "Devis",
-                afficher: () => devisListe.length === 0 ? "Aucun devis" : (
-                    <ul>
-                        {devisListe.map((devis) => (
-                            <li key={devis.idDevis}>
-                                <Link to={`/devis/${devis.idDevis}`}>Version {devis.version}</Link>
-                                {" — "}{devis.libelleStatut}{" — "}{formaterMontant(devis.montantTotal)} Ar
-                            </li>
-                        ))}
-                    </ul>
-                ),
-            },
-        ],
-    },
-    {
-        titre: "Interventions",
-        champs: [
-            {
-                cle: "idSignalement",
-                libelle: "Interventions",
-                afficher: () => interventions.length === 0
-                    ? "Aucune intervention"
-                    : (
+        {
+            titre: "Réception",
+            champs: [
+                { cle: "idSignalement", libelle: "Numéro d'arrivée" },
+                { cle: "libelleStatut", libelle: "Statut" },
+                { cle: "dateReception", libelle: "Date de réception", afficher: (s) => formaterDate(s.dateReception) },
+                { cle: "dateLettre", libelle: "Date de la lettre", afficher: (s) => s.dateLettre ? formaterDate(s.dateLettre) : null },
+                { cle: "libelleCanal", libelle: "Canal" },
+                { cle: "dateCreation", libelle: "Enregistré le", afficher: (s) => formaterDateHeure(s.dateCreation) },
+            ],
+        },
+        {
+            titre: "Demande",
+            champs: [
+                { cle: "objet", libelle: "Objet" },
+                { cle: "description", libelle: "Description" },
+                {
+                    cle: "demandeurs",
+                    libelle: "Demandeurs",
+                    afficher: (s) => s.demandeurs.length === 0 ? null : (
                         <ul>
-                            {interventions.map((intervention) => (
-                                <li key={intervention.idIntervention}>
-                                    <Link to={`/interventions/${intervention.idIntervention}`}>
-                                        {intervention.idIntervention}
-                                    </Link>
-                                    {" — "}{intervention.libelleStatut}{" — "}{formaterDate(intervention.datePrevue)}
+                            {s.demandeurs.map((demandeur) => (
+                                <li key={demandeur.idPersonne}>
+                                    {demandeur.prenom} {demandeur.nom}
+                                    {demandeur.telephone ? ` — ${demandeur.telephone}` : ""}
                                 </li>
                             ))}
                         </ul>
                     ),
-            },
-        ],
-    },
-];
+                },
+            ],
+        },
+        {
+            titre: "Localisation",
+            champs: [
+                { cle: "libelleFkt", libelle: "Fokontany" },
+                { cle: "quartier", libelle: "Quartier" },
+                { cle: "lot", libelle: "Lot" },
+                { cle: "point", libelle: "Point", afficher: (s) => s.point ? <Carte point={s.point} hauteur="16rem" /> : null },
+            ],
+        },
+        {
+            titre: "Traitement",
+            champs: [
+                { cle: "libelleService", libelle: "Service" },
+                { cle: "libelleTypeSignalement", libelle: "Type de signalement" },
+                { cle: "libelleUrgence", libelle: "Urgence" },
+                { cle: "libellesRisques", libelle: "Risques", afficher: (s) => s.libellesRisques.length > 0 ? s.libellesRisques.join(", ") : null },
+                {
+                    cle: "visaFkt",
+                    libelle: "Visa du chef FKT",
+                    afficher: () => visaFkt
+                        ? `${visaFkt.signataireNom}${visaFkt.signataireFonction ? `, ${visaFkt.signataireFonction}` : ""} — ${formaterDateHeure(visaFkt.dateVisa)} (${visaFkt.mode === "PAPIER" ? "papier" : "électronique"})`
+                        : "Non visé",
+                },
+                {
+                    cle: "devis",
+                    libelle: "Devis",
+                    afficher: () => devisListe.length === 0 ? "Aucun devis" : (
+                        <ul>
+                            {devisListe.map((devis) => (
+                                <li key={devis.idDevis}>
+                                    <Link to={`/devis/${devis.idDevis}`}>Version {devis.version}</Link>
+                                    {" — "}{devis.libelleStatut}{" — "}{formaterMontant(devis.montantTotal)} Ar
+                                </li>
+                            ))}
+                        </ul>
+                    ),
+                },
+            ],
+        },
+        {
+            titre: "Interventions",
+            champs: [
+                {
+                    cle: "idSignalement",
+                    libelle: "Interventions",
+                    afficher: () => interventions.length === 0
+                        ? "Aucune intervention"
+                        : (
+                            <ul>
+                                {interventions.map((intervention) => (
+                                    <li key={intervention.idIntervention}>
+                                        <Link to={`/interventions/${intervention.idIntervention}`}>
+                                            {intervention.idIntervention}
+                                        </Link>
+                                        {" — "}{intervention.libelleStatut}{" — "}{formaterDate(intervention.datePrevue)}
+                                    </li>
+                                ))}
+                            </ul>
+                        ),
+                },
+            ],
+        },
+    ];
 
 type ChargementFicheProps = {
     idSignalement: string;
@@ -143,7 +143,8 @@ const ChargementFiche = ({ idSignalement }: ChargementFicheProps) => {
     const peutModifier = signalement.modifiable;
     const peutEtablirDevis = signalement.idStatut === STATUTS.signalement.qualifie;
     const peutPlanifierIntervention = signalement.idStatut === STATUTS.signalement.depenseAutorisee
-        || (signalement.idStatut === STATUTS.signalement.qualifie && devisListe.length === 0);
+        || (signalement.idStatut === STATUTS.signalement.qualifie);
+
     const actions = (
         <>
             {peutModifier && (
