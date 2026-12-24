@@ -36,7 +36,7 @@ public class ReglePlanificationInterventionSignalement implements ReglePlanifica
         }
 
         if (signalement.getIdStatut() == null
-                || !Statuts.Signalement.DEPENSE_AUTORISEE.idStatut().equals(signalement.getIdStatut())) {
+                || !Statuts.Signalement.DEPENSE_AUTORISEE.idStatut().equals(signalement.getIdStatut()) || !Statuts.Signalement.QUALIFIE.idStatut().equals(signalement.getIdStatut())) {
             throw new RuntimeException(
                     "Le signalement n'est pas dans un statut permettant la planification de l'intervention.");
         }
