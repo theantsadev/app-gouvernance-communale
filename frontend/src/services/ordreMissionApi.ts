@@ -1,10 +1,12 @@
 // services/ordreMissionApi.ts
 import type { OrdreMissionRequest, OrdreMissionResponse } from "../types/ordreMission";
-import { apiFetch } from "./apiClient";
+import { creerApiRessource } from "./resourceApi";
+
+const ordreMissionApi = creerApiRessource("/api/socle/ordres-mission");
 
 //Intégration : établit un ordre de mission pour une intervention.
 export async function etablirOrdreMission(requete: OrdreMissionRequest): Promise<OrdreMissionResponse> {
-    return apiFetch<OrdreMissionResponse>("/api/socle/ordres-mission", {
+    return ordreMissionApi.fetch<OrdreMissionResponse>("", {
         method: "POST",
         body: JSON.stringify(requete),
     });
@@ -12,11 +14,11 @@ export async function etablirOrdreMission(requete: OrdreMissionRequest): Promise
 
 //Intégration : récupère un ordre de mission.
 export async function consulterOrdreMission(idOrdreMission: string): Promise<OrdreMissionResponse> {
-    return apiFetch<OrdreMissionResponse>(`/api/socle/ordres-mission/${idOrdreMission}`);
+    return ordreMissionApi.fetch<OrdreMissionResponse>(idOrdreMission);
 }
 
 //Intégration : récupère les ordres de mission d'une intervention.
 export async function listerOrdresMission(idIntervention: string): Promise<OrdreMissionResponse[]> {
     const parametres = new URLSearchParams({ idIntervention });
-    return apiFetch<OrdreMissionResponse[]>(`/api/socle/ordres-mission?${parametres}`);
+    return ordreMissionApi.fetch<OrdreMissionResponse[]>(`?${parametres}`);
 }
