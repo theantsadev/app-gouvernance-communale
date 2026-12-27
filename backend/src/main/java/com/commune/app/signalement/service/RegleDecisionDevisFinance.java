@@ -52,8 +52,10 @@ public class RegleDecisionDevisFinance implements RegleDecision {
             throw AuthException.statutIncompatible(
                     "Le devis doit être validé par le maire avant la décision de la Finance.");
         }
+
         Signalement signalement = signalementRepository.findPourModification(devis.getIdSignalement())
                 .orElseThrow(AuthException::signalementIntrouvable);
+
         if (!Statuts.Signalement.DEVIS_EN_VALIDATION.idStatut().equals(signalement.getIdStatut())) {
             throw AuthException.statutIncompatible(
                     "Le signalement n'est pas en attente de la décision de la Finance.");
@@ -64,13 +66,14 @@ public class RegleDecisionDevisFinance implements RegleDecision {
                 TypeObjet.DEVIS.name(), idObjet, ACTION_DECIDER, motif, idUtilisateur,
                 devis.getIdStatut(), devis.getIdStatut());
 
-        // Métier : favorable = Dépense autorisée, défavorable = Annulé.
+        // Métier : favorable = Dépense autorisée, défavorable = En attente.
         boolean favorable = resultat == ResultatDecision.FAVORABLE;
         String idStatutAvant = signalement.getIdStatut();
         String idStatutApres = favorable
                 ? Statuts.Signalement.DEPENSE_AUTORISEE.idStatut()
-                : Statuts.Signalement.ANNULE.idStatut();
+                : Statuts.Signalement.EN_ATTENTE.idStatut();
         signalement.changerStatut(idStatutApres, Temps.maintenant());
+
         signalementRepository.save(signalement);
         historiqueActionService.enregistrer(
                 TypeObjet.SIGNALEMENT.name(), signalement.getIdSignalement(),
