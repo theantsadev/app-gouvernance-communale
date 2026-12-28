@@ -1,7 +1,7 @@
 import type { ModeSaisie } from "./saisie";
 
 // À garder identique à l'énumération TypeVisa du back
-export type TypeVisa = "VISA_FKT" | "VISA_FKT_DESCENTE";
+export type TypeVisa = "VISA_FKT" | "VISA_FKT_DESCENTE" | "VISA_MAIRE_ORDRE_MISSION";
 
 export type VisaRequest = {
     typeVisa: TypeVisa;

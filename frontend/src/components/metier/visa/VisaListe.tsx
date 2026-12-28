@@ -1,5 +1,6 @@
 import type { VisaResponse } from "../../../types/visa";
 import { formaterDateHeure } from "../../../utils/date";
+import { LIBELLES_VISA } from "../../../utils/visa";
 
 // Affichage : visas enregistrés sur un objet
 const VisaListe = ({ visas }: { visas: VisaResponse[] }) =>
@@ -7,9 +8,7 @@ const VisaListe = ({ visas }: { visas: VisaResponse[] }) =>
         <ul>
             {visas.map((visa) => (
                 <li key={visa.idVisa}>
-                    {visa.typeVisa === "VISA_FKT_DESCENTE"
-                        ? "Décision du FKT"
-                        : "Visa de l'agent"} :{" "}
+                   {LIBELLES_VISA[visa.typeVisa]} :{" "}
                     {visa.signataireNom},{" "}
                     {formaterDateHeure(visa.dateVisa)} ({visa.mode === "PAPIER" ? "papier" : "électronique"})
                 </li>
