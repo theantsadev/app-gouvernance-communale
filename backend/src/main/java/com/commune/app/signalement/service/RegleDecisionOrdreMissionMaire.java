@@ -71,10 +71,14 @@ public class RegleDecisionOrdreMissionMaire implements RegleDecision {
         ordreMission.changerStatut(statutOrdreApres);
         ordreMissionRepository.save(ordreMission);
 
-        if (resultat == ResultatDecision.FAVORABLE) {
-            String statutSignalementAvant = signalement.getIdStatut();
-            String statutSignalementApres = Statuts.Signalement.ORDRE_MISSION_VISE.idStatut();
-            signalement.changerStatut(statutSignalementApres, Temps.maintenant());
+        boolean favorable = ResultatDecision.FAVORABLE.equals(resultat);
+
+        String statutSignalementAvant = signalement.getIdStatut();
+        String statutSignalementApres = Statuts.Signalement.ORDRE_MISSION_VISE.idStatut();
+        if (!favorable) {
+            statutSignalementApres = Statuts.Signalement.ANNULE.idStatut();
+        }
+        signalement.changerStatut(statutSignalementApres, Temps.maintenant());
             signalementRepository.save(signalement);
             historiqueActionService.enregistrer(
                     TypeObjet.SIGNALEMENT.name(),
@@ -84,7 +88,6 @@ public class RegleDecisionOrdreMissionMaire implements RegleDecision {
                     idUtilisateur,
                     statutSignalementAvant,
                     statutSignalementApres);
-        }
 
         historiqueActionService.enregistrer(
                 TypeObjet.ORDRE_MISSION.name(),
