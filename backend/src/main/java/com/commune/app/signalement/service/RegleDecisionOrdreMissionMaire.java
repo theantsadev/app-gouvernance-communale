@@ -3,10 +3,11 @@ package com.commune.app.signalement.service;
 import org.springframework.stereotype.Component;
 
 import com.commune.app.commun.AuthException;
+import com.commune.app.commun.ResultatDecision;
 import com.commune.app.commun.Statuts;
 import com.commune.app.commun.Temps;
+import com.commune.app.commun.TypeDecision;
 import com.commune.app.commun.TypeObjet;
-import com.commune.app.commun.TypeVisa;
 import com.commune.app.signalement.entity.Signalement;
 import com.commune.app.signalement.repository.SignalementRepository;
 import com.commune.app.socle.entity.Intervention;
@@ -14,18 +15,18 @@ import com.commune.app.socle.entity.OrdreMission;
 import com.commune.app.socle.repository.InterventionRepository;
 import com.commune.app.socle.repository.OrdreMissionRepository;
 import com.commune.app.socle.service.HistoriqueActionService;
-import com.commune.app.socle.service.RegleVisa;
+import com.commune.app.socle.service.RegleDecision;
 
-// Métier : visa du maire sur un ordre de mission.
+// Métier : décision du maire sur un ordre de mission.
 @Component
-public class RegleVisaMaireOrdreMission implements RegleVisa {
+public class RegleDecisionOrdreMissionMaire implements RegleDecision {
 
     private final OrdreMissionRepository ordreMissionRepository;
     private final InterventionRepository interventionRepository;
     private final SignalementRepository signalementRepository;
     private final HistoriqueActionService historiqueActionService;
 
-    public RegleVisaMaireOrdreMission(
+    public RegleDecisionOrdreMissionMaire(
             OrdreMissionRepository ordreMissionRepository,
             InterventionRepository interventionRepository,
             SignalementRepository signalementRepository,
@@ -36,25 +37,18 @@ public class RegleVisaMaireOrdreMission implements RegleVisa {
         this.historiqueActionService = historiqueActionService;
     }
 
-      @Override
-    public TypeVisa typeVisa() {
-        return TypeVisa.VISA_MAIRE_ORDRE_MISSION;
+    @Override
+    public TypeDecision typeDecision() {
+        return TypeDecision.DECISION_ORDRE_MISSION_MAIRE;
     }
 
     @Override
-    public void verifier(String idObjet) {
-    
-    }
-
-
-
-    @Override
-    public void appliquer(String idObjet, String idUtilisateur) {
-            OrdreMission ordreMission = ordreMissionRepository.findPourModification(idObjet)
+    public void appliquer(String idObjet, ResultatDecision resultat, String motif, String idUtilisateur) {
+        OrdreMission ordreMission = ordreMissionRepository.findPourModification(idObjet)
                 .orElseThrow(AuthException::ordreMissionIntrouvable);
         if (!Statuts.OrdreMission.ETABLI.idStatut().equals(ordreMission.getIdStatut())) {
             throw AuthException.statutIncompatible(
-                    "L'ordre de mission n'est pas en attente du visa du maire.");
+                    "L'ordre de mission n'est pas en attente de la décision du maire.");
         }
 
         Intervention intervention = interventionRepository.findById(ordreMission.getIdIntervention())
@@ -71,11 +65,13 @@ public class RegleVisaMaireOrdreMission implements RegleVisa {
         }
 
         String statutOrdreAvant = ordreMission.getIdStatut();
-        String statutOrdreApres = Statuts.OrdreMission.VISE.idStatut();
+        String statutOrdreApres = resultat == ResultatDecision.FAVORABLE
+                ? Statuts.OrdreMission.VISE.idStatut()
+                : Statuts.OrdreMission.REFUSE.idStatut();
         ordreMission.changerStatut(statutOrdreApres);
         ordreMissionRepository.save(ordreMission);
 
-        
+        if (resultat == ResultatDecision.FAVORABLE) {
             String statutSignalementAvant = signalement.getIdStatut();
             String statutSignalementApres = Statuts.Signalement.ORDRE_MISSION_VISE.idStatut();
             signalement.changerStatut(statutSignalementApres, Temps.maintenant());
@@ -84,21 +80,19 @@ public class RegleVisaMaireOrdreMission implements RegleVisa {
                     TypeObjet.SIGNALEMENT.name(),
                     signalement.getIdSignalement(),
                     "VISER_ORDRE_MISSION",
-                    "",
+                    motif,
                     idUtilisateur,
                     statutSignalementAvant,
                     statutSignalementApres);
+        }
 
-            historiqueActionService.enregistrer(
+        historiqueActionService.enregistrer(
                 TypeObjet.ORDRE_MISSION.name(),
                 ordreMission.getIdOrdreMission(),
-                "VISER_MAIRE",
-                "",
+                "DECIDER_MAIRE",
+                motif,
                 idUtilisateur,
                 statutOrdreAvant,
                 statutOrdreApres);
-        }
-
-        
-    
+    }
 }
