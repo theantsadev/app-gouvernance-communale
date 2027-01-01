@@ -79,8 +79,8 @@ public class RegleDecisionOrdreMissionMaire implements RegleDecision {
             statutSignalementApres = Statuts.Signalement.ANNULE.idStatut();
         }
         signalement.changerStatut(statutSignalementApres, Temps.maintenant());
-            signalementRepository.save(signalement);
-            historiqueActionService.enregistrer(
+        signalementRepository.save(signalement);
+        historiqueActionService.enregistrer(
                     TypeObjet.SIGNALEMENT.name(),
                     signalement.getIdSignalement(),
                     "VISER_ORDRE_MISSION",
