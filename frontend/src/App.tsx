@@ -20,7 +20,7 @@ import InterventionPlanification from './pages/modules/signalement/intervention/
 import InterventionCloture from './pages/modules/signalement/intervention/InterventionCloture'
 import OrdreMissionForm from './pages/modules/signalement/ordre-mission/OrdreMissionForm'
 import OrdreMissionFiche from './pages/modules/signalement/ordre-mission/OrdreMissionFiche'
-import OrdreMissionVisaMaire from './pages/modules/signalement/ordre-mission/OrdreMissionVisaMaire'
+import OrdreMissionDecision from './pages/modules/signalement/ordre-mission/OrdreMissionDecision'
 import DescenteForm from './pages/modules/signalement/descente/DescenteForm'
 import DescenteFiche from './pages/modules/signalement/descente/DescenteFiche'
 import DescenteVisaFkt from './pages/modules/signalement/descente/DescenteVisaFkt'
@@ -68,7 +68,7 @@ export default function App() {
 
         <Route path="interventions/:idIntervention/ordres-mission/creer" element={<OrdreMissionForm />} />
         <Route path="ordres-mission/:idOrdreMission" element={<OrdreMissionFiche />} />
-        <Route path="ordres-mission/:idOrdreMission/viser-maire" element={<OrdreMissionVisaMaire />} />
+        <Route path="ordres-mission/:idOrdreMission/decision-maire" element={<OrdreMissionDecision />} />
         <Route path="ordres-mission/:idOrdreMission/descentes/creer" element={<DescenteForm />} />
       </Route>
 

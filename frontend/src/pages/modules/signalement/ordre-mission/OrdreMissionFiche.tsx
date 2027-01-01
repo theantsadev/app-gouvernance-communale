@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router";
+import DecisionsListe from "../../../../components/metier/decision/DecisionsListe";
 import Fiche from "../../../../components/ui/fiche/Fiche";
 import Table from "../../../../components/ui/table/Table";
 import { useChargement } from "../../../../hooks/useChargement";
@@ -13,9 +14,6 @@ import type { OrdreMissionResponse } from "../../../../types/ordreMission";
 import type { DescenteResponse } from "../../../../types/descente";
 import { formaterDate } from "../../../../utils/date";
 import { STATUTS } from "../../../../utils/statuts";
-import VisaListe from "../../../../components/metier/visa/VisaListe";
-import type { VisaResponse } from "../../../../types/visa";
-import { listerVisas } from "../../../../services/visaApi";
 
 const colonnesAgents: Colonne<AgentResponse>[] = [
     { cle: "matricule", titre: "Matricule" },
@@ -25,7 +23,7 @@ const colonnesAgents: Colonne<AgentResponse>[] = [
 
 // Affichage : description de la fiche de l'ordre de mission
 const sectionsOrdre = (
-    visas: VisaResponse[],
+    decisions: DecisionResponse[],
     descentes: DescenteResponse[],
 ): SectionFiche<OrdreMissionResponse>[] => [
     {
@@ -78,34 +76,28 @@ const sectionsOrdre = (
         ],
     },
     {
-        titre: "Visas",
-        champs: [
-            {
-                cle: "visas",
-                libelle: "Visas enregistrés",
-                afficher: () => <VisaListe visas={visas} />,
-            },
-        ],
+        titre: "Décisions",
+        champs: [{ cle: "decisions", libelle: "Décisions enregistrées", afficher: () => <DecisionsListe decisions={decisions} /> }],
     },
 ];
 
 const ChargementFiche = ({ idOrdreMission }: { idOrdreMission: string }) => {
     const { donnees: ordre, chargement, erreur } = useChargement<OrdreMissionResponse | null>(
         () => consulterOrdreMission(idOrdreMission), null, [idOrdreMission]);
-    const { donnees: visas, chargement: chargementVisas, erreur: erreurVisas } =
-        useChargement<VisaResponse[]>(() => listerVisas("ORDRE_MISSION", idOrdreMission), [], [idOrdreMission]);
+    const { donnees: decisions, chargement: chargementDecisions, erreur: erreurDecisions } =
+        useChargement<DecisionResponse[]>(() => listerDecisions("ORDRE_MISSION", idOrdreMission), [], [idOrdreMission]);
     const { donnees: descentes, chargement: chargementDescentes, erreur: erreurDescentes } =
         useChargement<DescenteResponse[]>(() => listerDescentes(idOrdreMission), [], [idOrdreMission]);
 
-    const erreurChargement = erreur ?? erreurVisas ?? erreurDescentes;
+    const erreurChargement = erreur ?? erreurDecisions ?? erreurDescentes;
     if (erreurChargement) return <p role="alert">{erreurChargement.message}</p>;
-    if (chargement || chargementVisas || chargementDescentes || !ordre) return <p>Chargement...</p>;
+    if (chargement || chargementDecisions || chargementDescentes || !ordre) return <p>Chargement...</p>;
 
     const actions = (
         <>
             <Link className="btn" to={`/interventions/${ordre.idIntervention}`}>Retour à l'intervention</Link>
             {ordre.idStatut === STATUTS.ordreMission.etabli && (
-                <Link className="btn" to={`/ordres-mission/${ordre.idOrdreMission}/viser-maire`}>Visa du maire</Link>
+                <Link className="btn" to={`/ordres-mission/${ordre.idOrdreMission}/decision-maire`}>Décision du maire</Link>
             )}
             {ordre.idStatut === STATUTS.ordreMission.vise && (
                 <Link className="btn" to={`/ordres-mission/${ordre.idOrdreMission}/descentes/creer`}>
@@ -119,7 +111,7 @@ const ChargementFiche = ({ idOrdreMission }: { idOrdreMission: string }) => {
         <Fiche
             titre={`Ordre de mission ${ordre.idOrdreMission}`}
             donnees={ordre}
-            sections={sectionsOrdre(visas, descentes)}
+            sections={sectionsOrdre(decisions, descentes)}
             actions={actions}
         />
     );
