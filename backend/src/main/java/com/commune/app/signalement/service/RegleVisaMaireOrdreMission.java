@@ -75,16 +75,12 @@ public class RegleVisaMaireOrdreMission implements RegleVisa {
         ordreMission.changerStatut(statutOrdreApres);
         ordreMissionRepository.save(ordreMission);
 
-        boolean favorable = ResultatDecision.FAVORABLE.equals(resultat);
-
-        String statutSignalementAvant = signalement.getIdStatut();
-        String statutSignalementApres = Statuts.Signalement.ORDRE_MISSION_VISE.idStatut();
-        if (!favorable) {
-            statutSignalementApres = Statuts.Signalement.ANNULE.idStatut();
-        }
-        signalement.changerStatut(statutSignalementApres, Temps.maintenant());
-        signalementRepository.save(signalement);
-        historiqueActionService.enregistrer(
+        
+            String statutSignalementAvant = signalement.getIdStatut();
+            String statutSignalementApres = Statuts.Signalement.ORDRE_MISSION_VISE.idStatut();
+            signalement.changerStatut(statutSignalementApres, Temps.maintenant());
+            signalementRepository.save(signalement);
+            historiqueActionService.enregistrer(
                     TypeObjet.SIGNALEMENT.name(),
                     signalement.getIdSignalement(),
                     "VISER_ORDRE_MISSION",
