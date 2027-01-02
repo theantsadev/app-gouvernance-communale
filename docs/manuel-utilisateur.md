@@ -75,3 +75,21 @@ Depuis la fiche d'un signalement, sélectionnez **Voir le suivi** pour consulter
 les étapes enregistrées, leurs changements de statut, leur auteur et leur motif.
 La liste est affichée dans l'ordre chronologique. Sélectionnez **Retour à la
 fiche** pour revenir aux informations du signalement.
+
+## Consulter les statistiques des signalements
+
+Les utilisateurs autorisés par la permission **voir:statistique** (maire,
+secrétaire général et chefs de service) ouvrent **Gestion des signalements →
+Statistiques**. Les chefs de service voient uniquement les données de leur
+service; le maire et le secrétaire général consultent les données de la commune.
+
+La période de réception est initialisée au mois en cours. Les filtres permettent
+de choisir une période, un FKT, un type et un statut. Les indicateurs et
+graphiques sont recalculés à partir des signalements et interventions enregistrés.
+Les interventions planifiées sont comptées comme **En attente**; les interventions
+réalisées ou clôturées sont regroupées sous **Réalisées**.
+
+Le délai moyen concerne les signalements clôturés. Il est calculé entre le
+lendemain de la réception et la date de clôture, en jours du lundi au vendredi;
+les jours fériés ne sont pas déduits faute de calendrier des jours fériés dans
+l'application.

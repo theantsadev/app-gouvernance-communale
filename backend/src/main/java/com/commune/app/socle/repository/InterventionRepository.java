@@ -2,6 +2,7 @@ package com.commune.app.socle.repository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import jakarta.persistence.LockModeType;
 
@@ -20,6 +21,8 @@ public interface InterventionRepository extends JpaRepository<Intervention, Stri
     String genererId();
 
     List<Intervention> findByTypeObjetAndIdObjetOrderByDatePrevueAsc(String typeObjet, String idObjet);
+
+    List<Intervention> findByTypeObjetAndIdObjetIn(String typeObjet, Set<String> idsObjets);
 
     // Base : verrouille l'intervention jusqu'à la fin de la transaction.
     @Lock(LockModeType.PESSIMISTIC_WRITE)
