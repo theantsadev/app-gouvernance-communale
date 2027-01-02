@@ -19,19 +19,27 @@ import com.commune.app.socle.entity.ServiceCommunal;
 import com.commune.app.socle.entity.Statut;
 import com.commune.app.socle.entity.TypeSignalement;
 import com.commune.app.socle.entity.Urgence;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.Expression;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
+import jakarta.persistence.criteria.Subquery;
 import com.commune.app.socle.service.HistoriqueActionService;
 import com.commune.app.socle.service.ReferentielService;
 import com.commune.app.socle.repository.PointRepository;
 import com.commune.app.socle.repository.PersonneRepository;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import java.util.stream.Collectors;
 
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -192,9 +200,154 @@ public class SignalementService {
     @Transactional(readOnly = true)
     public SignalementResponse consulterSignalement(String idSignalement, String idServiceUtilisateur) {
         Signalement signalement = chargerSignalementDuPerimetre(idSignalement, idServiceUtilisateur);
+        return versSignalementResponse(signalement);
+    }
+
+    // Métier : recherche les signalements avec filtres, dans le périmètre du service utilisateur.
+    @Transactional(readOnly = true)
+    public List<SignalementResponse> rechercherSignalements(
+            String recherche,
+            String idStatut,
+            String idFkt,
+            String idTypeSignalement,
+            String idUrgence,
+            String idCanal,
+            LocalDate dateReceptionDebut,
+            LocalDate dateReceptionFin,
+            String idServiceUtilisateur) {
+        String motif = null;
+        if (recherche != null && !recherche.isBlank()) {
+            String texte = recherche.trim();
+            if (texte.length() < 2) {
+                throw AuthException.formulaire(
+                        "Saisissez au moins deux caractères pour rechercher un signalement.",
+                        "recherche");
+            }
+            if (texte.length() > 100) {
+                throw AuthException.formulaire(
+                        "La recherche ne doit pas dépasser 100 caractères.",
+                        "recherche");
+            }
+            motif = "%" + texte
+                    .replace("!", "!!")
+                    .replace("%", "!%")
+                    .replace("_", "!_") + "%";
+        }
+        if (dateReceptionDebut != null && dateReceptionFin != null
+                && dateReceptionDebut.isAfter(dateReceptionFin)) {
+            throw AuthException.formulaire(
+                    "La date de début doit être antérieure ou égale à la date de fin.",
+                    "dateReceptionDebut");
+        }
+
+        Specification<Signalement> specification = construireSpecification(
+                motif,
+                idStatut,
+                idFkt,
+                idTypeSignalement,
+                idUrgence,
+                idCanal,
+                dateReceptionDebut,
+                dateReceptionFin,
+                idServiceUtilisateur);
+        return signalementRepository.findAll(specification)
+                .stream()
+                .map(this::versSignalementResponse)
+                .toList();
+    }
+
+    private Specification<Signalement> construireSpecification(
+            String motif,
+            String idStatut,
+            String idFkt,
+            String idTypeSignalement,
+            String idUrgence,
+            String idCanal,
+            LocalDate dateReceptionDebut,
+            LocalDate dateReceptionFin,
+            String idServiceUtilisateur) {
+        String motifNormalise = motif == null ? null : motif.toLowerCase(Locale.ROOT);
+        return (signalement, requete, criteres) -> {
+            List<Predicate> conditions = new ArrayList<>();
+            ajouterEgalite(conditions, criteres, signalement, "idService", idServiceUtilisateur);
+            ajouterEgalite(conditions, criteres, signalement, "idStatut", idStatut);
+            ajouterEgalite(conditions, criteres, signalement, "idFkt", idFkt);
+            ajouterEgalite(conditions, criteres, signalement, "idTypeSignalement", idTypeSignalement);
+            ajouterEgalite(conditions, criteres, signalement, "idUrgence", idUrgence);
+            ajouterEgalite(conditions, criteres, signalement, "idCanal", idCanal);
+            if (dateReceptionDebut != null) {
+                conditions.add(criteres.greaterThanOrEqualTo(
+                        signalement.get("dateReception"),
+                        dateReceptionDebut));
+            }
+            if (dateReceptionFin != null) {
+                conditions.add(criteres.lessThanOrEqualTo(
+                        signalement.get("dateReception"),
+                        dateReceptionFin));
+            }
+            if (motifNormalise != null) {
+                conditions.add(construireConditionRecherche(
+                        signalement,
+                        requete.subquery(String.class),
+                        criteres,
+                        motifNormalise));
+            }
+
+            requete.orderBy(
+                    criteres.desc(signalement.get("dateReception")),
+                    criteres.desc(signalement.get("dateCreation")),
+                    criteres.asc(signalement.get("idSignalement")));
+            return criteres.and(conditions.toArray(Predicate[]::new));
+        };
+    }
+
+    private void ajouterEgalite(
+            List<Predicate> conditions,
+            CriteriaBuilder criteres,
+            Root<Signalement> signalement,
+            String attribut,
+            String valeur) {
+        if (valeur != null && !valeur.isBlank()) {
+            conditions.add(criteres.equal(signalement.get(attribut), valeur));
+        }
+    }
+
+    private Predicate construireConditionRecherche(
+            Root<Signalement> signalement,
+            Subquery<String> demandeurs,
+            CriteriaBuilder criteres,
+            String motif) {
+        Predicate champsSignalement = criteres.or(
+                contient(criteres, signalement.get("idSignalement"), motif),
+                contient(criteres, signalement.get("objet"), motif),
+                contient(criteres, signalement.get("description"), motif),
+                contient(criteres, signalement.get("quartier"), motif),
+                contient(criteres, signalement.get("lot"), motif));
+
+        var lien = demandeurs.from(SignalementPersonne.class);
+        var personne = demandeurs.from(Personne.class);
+        Predicate champsDemandeur = criteres.or(
+                contient(criteres, personne.get("nom"), motif),
+                contient(criteres, personne.get("prenom"), motif),
+                contient(criteres, personne.get("telephone"), motif));
+        demandeurs.select(lien.get("idSignalement"))
+                .where(
+                        criteres.equal(lien.get("idSignalement"), signalement.get("idSignalement")),
+                        criteres.equal(lien.get("idPersonne"), personne.get("idPersonne")),
+                        criteres.equal(lien.get("role"), ROLE_DEMANDEUR),
+                        champsDemandeur);
+        return criteres.or(champsSignalement, criteres.exists(demandeurs));
+    }
+
+    private Predicate contient(CriteriaBuilder criteres, Expression<String> champ, String motif) {
+        return criteres.like(criteres.lower(champ), motif, '!');
+    }
+
+    private SignalementResponse versSignalementResponse(Signalement signalement) {
         Statut statut = referentielService.findStatut(signalement.getIdStatut());
-        List<Personne> demandeurs = personneRepository.findDemandeursDuSignalement(idSignalement);
-        var point = pointRepository.lire(TypeObjet.SIGNALEMENT, idSignalement).orElse(null);
+        List<Personne> demandeurs =
+                personneRepository.findDemandeursDuSignalement(signalement.getIdSignalement());
+        var point = pointRepository.lire(TypeObjet.SIGNALEMENT, signalement.getIdSignalement()).orElse(null);
         return SignalementResponse.fromEntity(
                 signalement,
                 statut,
