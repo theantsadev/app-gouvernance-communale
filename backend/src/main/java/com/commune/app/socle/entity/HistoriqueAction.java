@@ -64,4 +64,44 @@ public class HistoriqueAction {
         this.idStatutApres = idStatutApres;
         this.idStatutAvant = idStatutAvant;
     }
+
+    public String getIdAction() {
+        return idAction;
+    }
+
+    public LocalDateTime getDateAction() {
+        return dateAction;
+    }
+
+    public String getTypeObjet() {
+        return typeObjet;
+    }
+
+    public String getIdObjet() {
+        return idObjet;
+    }
+
+    public String getAction() {
+        return action;
+    }
+
+    public String getMotif() {
+        return motif;
+    }
+
+    public String getDetails() {
+        return details;
+    }
+
+    public String getIdUtilisateur() {
+        return idUtilisateur;
+    }
+
+    public String getIdStatutApres() {
+        return idStatutApres;
+    }
+
+    public String getIdStatutAvant() {
+        return idStatutAvant;
+    }
 }
