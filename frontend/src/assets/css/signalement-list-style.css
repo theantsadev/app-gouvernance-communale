@@ -1,0 +1,161 @@
+.signalement-liste {
+    display: grid;
+    gap: 1rem;
+}
+
+.signalement-liste-entete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.signalement-liste-entete h1 {
+    margin: 0 0 0.35rem;
+    color: #172554;
+}
+
+.signalement-liste-entete p {
+    margin: 0;
+    color: #475569;
+}
+
+.signalement-liste-filtres {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    align-items: end;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    background: #fff;
+    box-shadow: 0 1px 3px #0f172a12;
+}
+
+.signalement-liste-filtres .form-champ span,
+.signalement-liste-periode legend {
+    color: #1e293b;
+    font-weight: 600;
+}
+
+.signalement-liste-periode {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.signalement-liste-periode legend {
+    margin-bottom: 0.4rem;
+}
+
+.signalement-liste-periode .form-champ span {
+    font-weight: 400;
+}
+
+.signalement-liste-actions-filtres {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+.signalement-liste-actions-filtres .form-bouton,
+.signalement-liste-reset {
+    width: auto;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border-radius: 0.35rem;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.signalement-liste-reset {
+    border: 1px solid #2563eb;
+    background: #fff;
+    color: #1d4ed8;
+}
+
+.signalement-liste-aide {
+    margin: 0;
+    color: #475569;
+}
+
+.signalement-liste-resultats {
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    background: #fff;
+}
+
+.signalement-liste-compteur {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    color: #1e3a8a;
+    font-weight: 600;
+}
+
+.signalement-liste-action {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid #bfdbfe;
+    border-radius: 0.35rem;
+    color: #1d4ed8;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.signalement-liste-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    color: #1e293b;
+    font-size: 0.9rem;
+}
+
+.signalement-liste-pagination nav {
+    display: flex;
+    gap: 0.35rem;
+}
+
+.signalement-liste-pagination button {
+    min-width: 2rem;
+    min-height: 2rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.35rem;
+    background: #fff;
+    color: #1e293b;
+    font: inherit;
+    cursor: pointer;
+}
+
+.signalement-liste-pagination button[aria-current="page"] {
+    border-color: #1d4ed8;
+    background: #1d4ed8;
+    color: #fff;
+}
+
+.signalement-liste-pagination button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+@media (min-width: 900px) {
+    .signalement-liste-filtres {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .signalement-liste-periode,
+    .signalement-liste-actions-filtres {
+        grid-column: span 2;
+    }
+}
