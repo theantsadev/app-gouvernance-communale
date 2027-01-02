@@ -1,4 +1,11 @@
-import type { PersonneResponse, QualificationRequest, SignalementFiltres, SignalementRequest, SignalementResponse } from "../types/signalement";
+import type {
+    PersonneResponse,
+    QualificationRequest,
+    SignalementFiltres,
+    SignalementRequest,
+    SignalementResponse,
+    SignalementSuiviResponse,
+} from "../types/signalement";
 import { creerApiRessource } from "./resourceApi";
 
 const signalementApi = creerApiRessource("/api/signalements");
@@ -27,6 +34,11 @@ export async function creerSignalement(requete: SignalementRequest): Promise<Sig
 //Intégration : récupère un signalement.
 export async function consulterSignalement(idSignalement: string): Promise<SignalementResponse> {
     return signalementApi.fetch<SignalementResponse>(idSignalement);
+}
+
+// Intégration : récupère l'historique d'un signalement.
+export async function listerSuiviSignalement(idSignalement: string): Promise<SignalementSuiviResponse[]> {
+    return signalementApi.fetch<SignalementSuiviResponse[]>(`${idSignalement}/suivi`);
 }
 
 //Intégration : qualifie (ou requalifie) un signalement.

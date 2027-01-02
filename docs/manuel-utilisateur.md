@@ -68,3 +68,10 @@ choisir le type correspondant au service, le niveau d'urgence et les risques.
 Les choix proposés proviennent des référentiels configurés pour le service.
 Dans une base de test, des valeurs d'exemple peuvent être chargées par
 l'administrateur avant les essais.
+
+## Consulter le suivi d'un signalement
+
+Depuis la fiche d'un signalement, sélectionnez **Voir le suivi** pour consulter
+les étapes enregistrées, leurs changements de statut, leur auteur et leur motif.
+La liste est affichée dans l'ordre chronologique. Sélectionnez **Retour à la
+fiche** pour revenir aux informations du signalement.

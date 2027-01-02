@@ -59,6 +59,19 @@ export type SignalementResponse = {
     point: PointGeographique | null;
 };
 
+export type SignalementSuiviResponse = {
+    idAction: string;
+    dateAction: string;
+    action: string;
+    libelleAction: string;
+    idStatutAvant: string | null;
+    libelleStatutAvant: string | null;
+    idStatutApres: string | null;
+    libelleStatutApres: string | null;
+    nomAuteur: string;
+    motif: string | null;
+};
+
 export type SignalementFiltres = {
     recherche?: string;
     idStatut?: string;

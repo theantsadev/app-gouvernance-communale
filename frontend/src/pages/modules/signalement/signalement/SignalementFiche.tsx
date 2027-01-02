@@ -147,6 +147,9 @@ const ChargementFiche = ({ idSignalement }: ChargementFicheProps) => {
 
     const actions = (
         <>
+            <Link className="btn" to={`/signalements/${signalement.idSignalement}/suivi`}>
+                Voir le suivi
+            </Link>
             {peutModifier && (
                 <>
                     {!visaFkt && (

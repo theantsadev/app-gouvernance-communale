@@ -430,7 +430,7 @@ public class SignalementService {
 
     // Métier : centralise la recherche d'un signalement, en refusant ceux d'un
     // autre service.
-    private Signalement chargerSignalementDuPerimetre(String idSignalement, String idServiceUtilisateur) {
+    Signalement chargerSignalementDuPerimetre(String idSignalement, String idServiceUtilisateur) {
         Signalement signalement = signalementRepository.findById(idSignalement)
                 .orElseThrow(AuthException::signalementIntrouvable);
         if (idServiceUtilisateur != null && !idServiceUtilisateur.equals(signalement.getIdService())) {
