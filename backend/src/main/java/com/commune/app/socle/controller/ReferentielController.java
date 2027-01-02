@@ -39,9 +39,10 @@ public class ReferentielController {
         return ResponseEntity.ok(referentielService.listerCanaux());
     }
 
-    // Intégration : exposition des types de signalement actifs d'un service.
+    // Intégration : exposition des types actifs, éventuellement limités à un service.
     @GetMapping("/type-signalement")
-    public ResponseEntity<List<OptionResponse>> listerTypesSignalement(@RequestParam String idService) {
+    public ResponseEntity<List<OptionResponse>> listerTypesSignalement(
+            @RequestParam(required = false) String idService) {
         return ResponseEntity.ok(referentielService.listerTypesSignalement(idService));
     }
 
@@ -55,5 +56,11 @@ public class ReferentielController {
     @GetMapping("/risque")
     public ResponseEntity<List<OptionResponse>> listerRisques() {
         return ResponseEntity.ok(referentielService.listerRisques());
+    }
+
+    // Intégration : exposition des statuts actifs d'un type d'objet.
+    @GetMapping("/statut")
+    public ResponseEntity<List<OptionResponse>> listerStatuts(@RequestParam String typeObjet) {
+        return ResponseEntity.ok(referentielService.listerStatuts(typeObjet));
     }
 }
