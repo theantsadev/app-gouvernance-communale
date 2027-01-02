@@ -13,6 +13,7 @@ import SignalementForm from './pages/modules/signalement/signalement/Signalement
 import SignalementFiche from './pages/modules/signalement/signalement/SignalementFiche'
 import SignalementList from './pages/modules/signalement/signalement/SignalementList'
 import SignalementSuivi from './pages/modules/signalement/signalement/SignalementSuivi'
+import StatistiquesSignalement from './pages/modules/signalement/statistiques/StatistiquesSignalement'
 import SignalementVisaFkt from './pages/modules/signalement/signalement/SignalementVisaFkt'
 import SignalementQualification from './pages/modules/signalement/signalement/SignalementQualification'
 import DevisForm from './pages/modules/signalement/devis/DevisForm'
@@ -50,6 +51,7 @@ export default function App() {
 
         {/* Signalements */}
         <Route path="signalements" element={<SignalementList />} />
+        <Route path="statistiques/signalements" element={<StatistiquesSignalement />} />
         <Route path="signalements/creer" element={<SignalementForm />} />
         <Route path="descentes/:idDescente" element={<DescenteFiche />} />
         <Route path="descentes/:idDescente/viser-fkt" element={<DescenteVisaFkt />} />
