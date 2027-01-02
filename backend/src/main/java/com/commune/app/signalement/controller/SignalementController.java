@@ -4,7 +4,9 @@ import com.commune.app.signalement.dto.PersonneResponse;
 import com.commune.app.signalement.dto.QualificationRequest;
 import com.commune.app.signalement.dto.SignalementRequest;
 import com.commune.app.signalement.dto.SignalementResponse;
+import com.commune.app.signalement.dto.SignalementSuiviResponse;
 import com.commune.app.signalement.service.SignalementService;
+import com.commune.app.signalement.service.SignalementSuiviService;
 import com.commune.app.socle.security.CustomUserDetails;
 import java.time.LocalDate;
 import java.util.List;
@@ -24,9 +26,13 @@ import org.springframework.web.bind.annotation.RestController;
 public class SignalementController {
 
     private final SignalementService signalementService;
+    private final SignalementSuiviService signalementSuiviService;
 
-    public SignalementController(SignalementService signalementService) {
+    public SignalementController(
+            SignalementService signalementService,
+            SignalementSuiviService signalementSuiviService) {
         this.signalementService = signalementService;
+        this.signalementSuiviService = signalementSuiviService;
     }
 
     @GetMapping("/personnes")
@@ -75,6 +81,16 @@ public class SignalementController {
             @PathVariable String idSignalement,
             @AuthenticationPrincipal CustomUserDetails customUserDetails) {
         return ResponseEntity.ok(signalementService.consulterSignalement(
+                idSignalement,
+                customUserDetails.getUtilisateur().getIdService()));
+    }
+
+    // Intégration : exposition de l'historique du signalement.
+    @GetMapping("/{idSignalement}/suivi")
+    public ResponseEntity<List<SignalementSuiviResponse>> listerSuivi(
+            @PathVariable String idSignalement,
+            @AuthenticationPrincipal CustomUserDetails customUserDetails) {
+        return ResponseEntity.ok(signalementSuiviService.listerSuivi(
                 idSignalement,
                 customUserDetails.getUtilisateur().getIdService()));
     }
