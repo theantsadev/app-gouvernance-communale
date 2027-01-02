@@ -10,8 +10,10 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
-public interface SignalementRepository extends JpaRepository<Signalement, String> {
+public interface SignalementRepository
+        extends JpaRepository<Signalement, String>, JpaSpecificationExecutor<Signalement> {
 
     @Query(value = "select generer_id('SIG', true, 4)", nativeQuery = true)
     String genererId();

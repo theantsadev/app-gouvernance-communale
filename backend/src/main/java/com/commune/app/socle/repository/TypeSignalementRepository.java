@@ -10,4 +10,6 @@ public interface TypeSignalementRepository extends JpaRepository<TypeSignalement
 
     // Base : types actifs d'un service, triés pour la liste déroulante.
     List<TypeSignalement> findByActifTrueAndService_IdServiceOrderByLibelleAsc(String idService);
+
+    List<TypeSignalement> findByActifTrueOrderByLibelleAsc();
 }
