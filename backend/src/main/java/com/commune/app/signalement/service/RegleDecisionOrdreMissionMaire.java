@@ -88,7 +88,7 @@ public class RegleDecisionOrdreMissionMaire implements RegleDecision {
                     idUtilisateur,
                     statutSignalementAvant,
                     statutSignalementApres);
-        }
+        
 
         historiqueActionService.enregistrer(
                 TypeObjet.ORDRE_MISSION.name(),
@@ -98,5 +98,7 @@ public class RegleDecisionOrdreMissionMaire implements RegleDecision {
                 idUtilisateur,
                 statutOrdreAvant,
                 statutOrdreApres);
-    }
+
+                }
 }
+

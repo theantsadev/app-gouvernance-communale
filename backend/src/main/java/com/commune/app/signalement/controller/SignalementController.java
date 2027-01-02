@@ -6,6 +6,7 @@ import com.commune.app.signalement.dto.SignalementRequest;
 import com.commune.app.signalement.dto.SignalementResponse;
 import com.commune.app.signalement.service.SignalementService;
 import com.commune.app.socle.security.CustomUserDetails;
+import java.time.LocalDate;
 import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -32,6 +33,30 @@ public class SignalementController {
     public ResponseEntity<List<PersonneResponse>> rechercherPersonnes(
             @RequestParam String recherche) {
         return ResponseEntity.ok(signalementService.rechercherPersonnes(recherche));
+    }
+
+    // Intégration : exposition de la recherche et des filtres des signalements.
+    @GetMapping
+    public ResponseEntity<List<SignalementResponse>> rechercherSignalements(
+            @RequestParam(required = false) String recherche,
+            @RequestParam(required = false) String idStatut,
+            @RequestParam(required = false) String idFkt,
+            @RequestParam(required = false) String idTypeSignalement,
+            @RequestParam(required = false) String idUrgence,
+            @RequestParam(required = false) String idCanal,
+            @RequestParam(required = false) LocalDate dateReceptionDebut,
+            @RequestParam(required = false) LocalDate dateReceptionFin,
+            @AuthenticationPrincipal CustomUserDetails utilisateur) {
+        return ResponseEntity.ok(signalementService.rechercherSignalements(
+                recherche,
+                idStatut,
+                idFkt,
+                idTypeSignalement,
+                idUrgence,
+                idCanal,
+                dateReceptionDebut,
+                dateReceptionFin,
+                utilisateur.getUtilisateur().getIdService()));
     }
 
     @PostMapping

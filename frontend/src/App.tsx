@@ -11,6 +11,7 @@ import AgentList from './pages/modules/socle/agent/AgentList'
 import AgentForm from './pages/modules/socle/agent/AgentForm'
 import SignalementForm from './pages/modules/signalement/signalement/SignalementForm'
 import SignalementFiche from './pages/modules/signalement/signalement/SignalementFiche'
+import SignalementList from './pages/modules/signalement/signalement/SignalementList'
 import SignalementVisaFkt from './pages/modules/signalement/signalement/SignalementVisaFkt'
 import SignalementQualification from './pages/modules/signalement/signalement/SignalementQualification'
 import DevisForm from './pages/modules/signalement/devis/DevisForm'
@@ -47,6 +48,7 @@ export default function App() {
         <Route path="agents/:idAgent/modifier" element={<AgentForm />} />
 
         {/* Signalements */}
+        <Route path="signalements" element={<SignalementList />} />
         <Route path="signalements/creer" element={<SignalementForm />} />
         <Route path="descentes/:idDescente" element={<DescenteFiche />} />
         <Route path="descentes/:idDescente/viser-fkt" element={<DescenteVisaFkt />} />

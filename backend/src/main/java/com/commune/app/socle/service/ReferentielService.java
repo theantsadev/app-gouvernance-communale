@@ -111,7 +111,10 @@ public class ReferentielService {
     // Métier : types de signalement actifs d'un service, pour la liste déroulante.
     @Transactional(readOnly = true)
     public List<OptionResponse> listerTypesSignalement(String idService) {
-        return typeSignalementRepository.findByActifTrueAndService_IdServiceOrderByLibelleAsc(idService)
+        List<TypeSignalement> types = idService == null || idService.isBlank()
+                ? typeSignalementRepository.findByActifTrueOrderByLibelleAsc()
+                : typeSignalementRepository.findByActifTrueAndService_IdServiceOrderByLibelleAsc(idService);
+        return types
                 .stream()
                 .map(type -> new OptionResponse(type.getIdTypeSignalement(), type.getLibelle()))
                 .toList();
@@ -131,6 +134,15 @@ public class ReferentielService {
         return risqueRepository.findByActifTrueOrderByLibelleAsc()
                 .stream()
                 .map(risque -> new OptionResponse(risque.getIdRisque(), risque.getLibelle()))
+                .toList();
+    }
+
+    // Métier : statuts actifs d'un type d'objet pour les listes déroulantes.
+    @Transactional(readOnly = true)
+    public List<OptionResponse> listerStatuts(String typeObjet) {
+        return statutRepository.findByTypeObjetAndActifTrueOrderByCodeAsc(typeObjet)
+                .stream()
+                .map(statut -> new OptionResponse(statut.getIdStatut(), statut.getLibelle()))
                 .toList();
     }
 

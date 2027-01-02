@@ -59,6 +59,16 @@ export type SignalementResponse = {
     point: PointGeographique | null;
 };
 
+export type SignalementFiltres = {
+    recherche?: string;
+    idStatut?: string;
+    idFkt?: string;
+    idTypeSignalement?: string;
+    idUrgence?: string;
+    idCanal?: string;
+    dateReceptionDebut?: string;
+    dateReceptionFin?: string;
+};
 
 export type QualificationRequest = {
     idTypeSignalement: string;
