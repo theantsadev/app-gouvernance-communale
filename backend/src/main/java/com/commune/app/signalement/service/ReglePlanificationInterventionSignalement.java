@@ -43,7 +43,7 @@ public class ReglePlanificationInterventionSignalement implements ReglePlanifica
         signalement.changerStatut(Statuts.Signalement.INTERVENTION_PLANIFIEE.idStatut(), LocalDateTime.now());
         signalementRepository.save(signalement);
 
-        historiqueActionService.enregistrer(idObjet, typeObjet().name(), ACTION_PLANIFIER,
+        historiqueActionService.enregistrer(typeObjet().name(), idObjet, ACTION_PLANIFIER,
                 "Planification de l'intervention pour le signalement", idUtilisateur,
                 Statuts.Signalement.DEPENSE_AUTORISEE.idStatut(),
                 Statuts.Signalement.INTERVENTION_PLANIFIEE.idStatut());
