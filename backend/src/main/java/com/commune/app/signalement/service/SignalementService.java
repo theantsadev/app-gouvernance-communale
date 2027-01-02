@@ -256,7 +256,7 @@ public class SignalementService {
                 .toList();
     }
 
-    private Specification<Signalement> construireSpecification(
+    Specification<Signalement> construireSpecification(
             String motif,
             String idStatut,
             String idFkt,
